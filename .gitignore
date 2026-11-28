@@ -8,3 +8,4 @@ paper/*.synctex.gz
 paper/*.toc
 .DS_Store
 visual-paper/build/tmp/
+paper/main.tex
