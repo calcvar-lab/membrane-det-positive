@@ -1,0 +1,15 @@
+% Figure fig:edge (Subsection 10.3)
+\begin{tikzpicture}[scale=1.7,font=\small]
+\coordinate (O) at (0,0);
+\draw[densely dashed] (-1.5,0.9)--(O)--(1.8,0.6);
+\draw[thick,domain=-0.985:0.985,samples=120,variable=\r] plot
+  ({exp(2*(\r-1)/(\r+1))*1.2 - exp(2*(-\r-1)/(1-\r))*1.0},
+   {exp(2*(\r-1)/(\r+1))*0.4 + exp(2*(-\r-1)/(1-\r))*0.6});
+\draw[thick] (1.2,0.4)--(1.8,0.6);
+\draw[thick] (-1.0,0.6)--(-1.5,0.9);
+\fill (1.2,0.4) circle (0.025) node[below right] {$\xi^2_i$};
+\fill (-1.0,0.6) circle (0.025) node[below left] {$-\xi^2_j$};
+\fill (O) circle (0.025) node[below] {$0$};
+\node at (0.35,0.62) {$G_\sigma$};
+\node at (-0.55,0.18) {$\eta_\sigma$};
+\end{tikzpicture}

@@ -1,0 +1,187 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Recovery sequences for immersions}\label{sec:recovery}
+\subsection{Interchange of infimum and integral}\label{subsec:interchange}
+Let $X$ be a compact metric space, let $m\in\NN^\ast$, and let $\Lambda:X\to2^{\RR^m}$ be a multifunction. We say
+that $\Lambda$ is \emph{lower semicontinuous} if for every closed set $F\subset\RR^m$, every $x\in X$ and every
+sequence $\{x_n\}_{n\in\NN}\subset X$ with $\lim_{n\to\infty}x_n=x$
+\[
+\p{\forall n\in\NN\quad\Lambda(x_n)\subset F}\quad\Longrightarrow\quad\Lambda(x)\subset F .
+\]
+Since $X$ is metric, $\Lambda$ is lower semicontinuous if and only if
+$\{x\in X:\ \Lambda(x)\cap V\ne\emptyset\}$ is open for every open set $V\subset\RR^m$. For every finite Borel
+measure $\mu$ on $X$, we set
+\[
+C_\mu(X;\Lambda):=\left\{\phi\in C(X;\RR^m):\ \mu\p{\{x\in X:\ \phi(x)\notin\Lambda(x)\}}=0\right\}.
+\]
+A function $f:X\times\RR^m\to[0,\infty]$ is a \emph{Carath\'eodory integrand} if $f(\cdot,\zeta)$ is Borel for
+every $\zeta\in\RR^m$ and $f(x,\cdot)$ is continuous for every $x\in X$.
+
+\begin{theorem}[Michael {\cite{michael56}}]\label{th:michael}
+Let $X$ be a compact metric space, let $m\in\NN^\ast$, and let $\Lambda:X\to2^{\RR^m}$ be a lower semicontinuous
+multifunction such that $\Lambda(x)$ is nonempty, closed and convex for every $x\in X$. For every $x_0\in X$ and
+every $\zeta_0\in\Lambda(x_0)$, there exists $g\in C(X;\RR^m)$ such that $g(x_0)=\zeta_0$ and $g(x)\in\Lambda(x)$
+for every $x\in X$.
+\end{theorem}
+
+\begin{theorem}[{\cite[Corollary~5.4]{oah-jpm03}}]\label{th:interchange}
+Let $X$ be a compact metric space, let $\mu$ be a finite Borel measure on $X$, let $m\in\NN^\ast$, and let
+$f:X\times\RR^m\to[0,\infty]$ be a Carath\'eodory integrand. Let $\{\Gamma_n\}_{n\in\NN}$ be a sequence of lower
+semicontinuous multifunctions $\Gamma_n:X\to2^{\RR^m}$ such that, for every $n\in\NN$ and every $x\in X$, the
+set $\Gamma_n(x)$ is nonempty, closed and convex and $\Gamma_n(x)\subset\Gamma_{n+1}(x)$. Assume that for every
+$n\in\NN$ and every $\phi,\hat\phi\in C_\mu(X;\Gamma_n)$
+\[
+\int_X\sup_{\alpha\in[0,1]}f\big(x,\alpha\phi(x)+(1-\alpha)\hat\phi(x)\big)\,d\mu(x)<\infty .
+\]
+Define $\Lambda:X\to2^{\RR^m}$ by $\Lambda(x):=\bigcup_{n\in\NN}\Gamma_n(x)$ for every $x\in X$. Then
+\[
+\inf_{\phi\in C_\mu(X;\Lambda)}\int_Xf(x,\phi(x))\,d\mu(x)=\int_X\inf_{\zeta\in\Lambda(x)}f(x,\zeta)\,d\mu(x).
+\]
+\end{theorem}
+
+The proof in \cite{oah-jpm03} uses Theorem~\ref{th:michael} to show that, for every $n\in\NN$ and $\mu$-a.e.
+$x\in X$, the set $\{\phi(x):\ \phi\in C_\mu(X;\Gamma_n)\}$ is dense in $\Gamma_n(x)$, and it glues selections by the
+convex combinations $\theta\phi+(1-\theta)\hat\phi$ with $\theta\in C(X;[0,1])$.
+
+\begin{proposition}\label{prop:W0interchange}
+Let $W:\MM^{3\times3}\to[0,\infty]$ be continuous and satisfy \ref{H2} and \ref{H3}. Let $X$ be a compact metric
+space, let $\mu$ be a finite Borel measure on $X$, and let $F\in C(X;\MM^{3\times2})$ with $F(X)\subset\MM_\ast$.
+For every $j\in\NN$ and every $x\in X$, set
+\[
+\Lambda_j(x):=\left\{\zeta\in\RR^3:\ \det(F(x)\mid\zeta)\ge\frac1{j+1}\right\}.
+\]
+Then
+\[
+\int_XW_0(F(x))\,d\mu(x)=\inf_{j\in\NN}\ \inf_{\phi\in C_\mu(X;\Lambda_j)}\int_XW(F(x)\mid\phi(x))\,d\mu(x).
+\]
+\end{proposition}
+
+\begin{proof}
+For every $j\in\NN$ and every $x\in X$, set
+\[
+h_j(x):=\inf_{\zeta\in\Lambda_j(x)}W(F(x)\mid\zeta).
+\]
+
+\smallskip\noindent\emph{Step 1.} We prove that, for every $j\in\NN$, $\Lambda_j$ is lower semicontinuous and,
+for every $x\in X$, the set $\Lambda_j(x)$ is nonempty, closed and convex. Let $j\in\NN$ and $x\in X$. By
+\eqref{eq:det-join}, $\Lambda_j(x)=\{\zeta\in\RR^3:\ \langle F_1(x)\land F_2(x),\zeta\rangle\ge\frac1{j+1}\}$, which is a
+closed half-space since $F(x)\in\MM_\ast$. Let $V\subset\RR^3$ be open and $\zeta\in\Lambda_j(x)\cap V$. There exists
+$s\in\left]0,\infty\right[$ such that $\zeta_s:=(1+s)\zeta\in V$, and
+\[
+\det(F(x)\mid\zeta_s)\ge\frac{1+s}{j+1}>\frac1{j+1}.
+\]
+By continuity of $F$, there exists a neighbourhood $O\subset X$ of $x$ such that $\zeta_s\in\Lambda_j(x')\cap V$ for
+every $x'\in O$. Hence $\{x'\in X:\ \Lambda_j(x')\cap V\ne\emptyset\}$ is open.
+
+\smallskip\noindent\emph{Step 2.} We prove that for every $j\in\NN$
+\[
+\inf_{\phi\in C_\mu(X;\Lambda_j)}\int_XW(F(x)\mid\phi(x))\,d\mu(x)=\int_Xh_j(x)\,d\mu(x).
+\]
+Let $j\in\NN$. The function $(x,\zeta)\mapsto W(F(x)\mid\zeta)$ is a Carath\'eodory integrand on $X\times\RR^3$. Let
+$\phi,\hat\phi\in C_\mu(X;\Lambda_j)$. Since $\Lambda_j(x)$ is convex for every $x\in X$, for $\mu$-a.e. $x\in X$ and
+every $\alpha\in[0,1]$
+\[
+\big(F(x)\mid\alpha\phi(x)+(1-\alpha)\hat\phi(x)\big)\in\mathds A_{1/(j+1)} .
+\]
+By \ref{H3} and the boundedness of $F$, $\phi$ and $\hat\phi$ on the compact set $X$, the integrand of
+Theorem~\ref{th:interchange} is bounded $\mu$-a.e. Theorem~\ref{th:interchange} with $\Gamma_n:=\Lambda_j$ for
+every $n\in\NN$ gives the claim.
+
+\smallskip\noindent\emph{Step 3.} We prove that
+$\lim_{j\to\infty}\int_Xh_j(x)\,d\mu(x)=\int_XW_0(F(x))\,d\mu(x)$, which, with Step~2, proves the
+proposition. Let $x\in X$. For every $j\in\NN$, $\Lambda_j(x)\subset\Lambda_{j+1}(x)$, so that
+$h_{j+1}(x)\le h_j(x)$, and $\bigcup_{j\in\NN}\Lambda_j(x)=\{\zeta\in\RR^3:\ \det(F(x)\mid\zeta)>0\}$. By \ref{H2}
+\[
+\lim_{j\to\infty}h_j(x)=\inf\{W(F(x)\mid\zeta):\ \zeta\in\RR^3\ \ \det(F(x)\mid\zeta)>0\}=W_0(F(x)).
+\]
+By Step~1 and Theorem~\ref{th:michael}, there exists $g\in C(X;\RR^3)$ with $g(x)\in\Lambda_0(x)$ for every
+$x\in X$. Then $h_0\le W(F\mid g)$ on $X$, which is bounded on $X$ by \ref{H3} with $\delta=1$. The monotone
+convergence theorem for nonincreasing sequences with integrable first term gives the claim.
+\end{proof}
+
+\subsection{The upper bound on immersions}\label{subsec:immersions}
+We set
+\[
+C^1_\ast(S;\RR^3):=\left\{\psi\in C^1(\RR^2;\RR^3)\cap\Lip(\RR^2;\RR^3):\ \nabla\psi(\overline S)\subset\MM_\ast\right\},
+\]
+regarded as a subset of $W^{1,p}(S;\RR^3)$, the weak gradient being the derivative.
+We set $\overline\I_{\rm diff}:=\overline\I^{\,C^1_\ast(S;\RR^3)}$.
+
+\begin{proposition}\label{prop:immersion}
+Let $W:\MM^{3\times3}\to[0,\infty]$ be continuous and satisfy \ref{H2} and \ref{H3}. For every
+$\psi\in C^1_\ast(S;\RR^3)$
+\[
+\limsup_{\eps\to0}\I_\eps(\psi)\le\I(\psi).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\psi\in C^1_\ast(S;\RR^3)$.
+
+\smallskip\noindent\emph{Step 1.} We prove that for every $\phi\in C^\infty_c(\RR^2;\RR^3)$ and every
+$a\in\left]0,\infty\right[$ such that $\det(\nabla\psi(x)\mid\phi(x))\ge a$ for every $x\in\overline S$
+\[
+\limsup_{\eps\to0}\I_\eps(\psi)\le\int_SW(\nabla\psi(x)\mid\phi(x))\,dx .
+\]
+Let $\phi$ and $a$ be such. For every $\eps\in\left]0,\infty\right[$, define $u_\eps\in W^{1,p}(\Sl;\RR^3)$ by
+$u_\eps(x,t):=\psi(x)+\eps t\phi(x)$ for every $(x,t)\in\Sl$. Since $\int_It\,dt=0$, for every
+$\eps\in\left]0,\infty\right[$ and every $(x,t)\in\Sl$
+\[
+\pi u_\eps=\psi\quad\text{and}\quad(\nabla u_\eps)_\eps(x,t)=\big(\nabla\psi(x)+\eps t\nabla\phi(x)\mid\phi(x)\big).
+\]
+When $\eps\to0$, $(\nabla u_\eps)_\eps(x,t)$ converges to $(\nabla\psi(x)\mid\phi(x))$ uniformly in
+$(x,t)\in\Sl$. Hence there exists $\eps_0\in\left]0,\infty\right[$ such that $(\nabla u_\eps)_\eps(x,t)\in\mathds A_{a/2}$
+for every $\eps\in\left]0,\eps_0\right]$ and every $(x,t)\in\Sl$. By \ref{H3}, there exists $M\in\left[0,\infty\right[$ such that
+$W((\nabla u_\eps)_\eps(x,t))\le M$ for every $\eps\in\left]0,\eps_0\right]$ and every $(x,t)\in\Sl$. The
+continuity of $W$ and the dominated convergence theorem give
+\[
+\limsup_{\eps\to0}\I_\eps(\psi)\le\lim_{\eps\to0}J_\eps(u_\eps)=\int_SW(\nabla\psi(x)\mid\phi(x))\,dx .
+\]
+
+\smallskip\noindent\emph{Step 2.} We prove that for every $g\in C(\RR^2;\RR^3)$ and every $a\in\left]0,\infty\right[$
+such that $\det(\nabla\psi(x)\mid g(x))\ge a$ for every $x\in\overline S$
+\[
+\limsup_{\eps\to0}\I_\eps(\psi)\le\int_SW(\nabla\psi(x)\mid g(x))\,dx .
+\]
+Let $g$ and $a$ be such. There exists a sequence $\{\phi_n\}_{n\in\NN}\subset C^\infty_c(\RR^2;\RR^3)$ which converges
+to $g$ uniformly on $\overline S$. Since $\nabla\psi$ is bounded on $\overline S$, there exists $n_0\in\NN$ such that
+$\det(\nabla\psi(x)\mid\phi_n(x))\ge\frac a2$ for every $n\ge n_0$ and every $x\in\overline S$. Step~1, then the
+dominated convergence theorem based on \ref{H3} with $\delta=\frac a2$, give
+\[
+\limsup_{\eps\to0}\I_\eps(\psi)\le\lim_{n\to\infty}\int_SW(\nabla\psi(x)\mid\phi_n(x))\,dx
+=\int_SW(\nabla\psi(x)\mid g(x))\,dx .
+\]
+
+\smallskip\noindent\emph{Step 3.} We prove the proposition. Apply Proposition~\ref{prop:W0interchange} with
+$X:=\overline S$, $\mu:=\dx^2\llcorner S$ and $F:=\nabla\psi$, and let $\{\Lambda_j\}_{j\in\NN}$ be the corresponding
+multifunctions. Let $j\in\NN$ and $\phi\in C_\mu(\overline S;\Lambda_j)$. By the Tietze extension theorem, there
+exists $g\in C(\RR^2;\RR^3)$ with $g=\phi$ on $\overline S$. The continuous function
+$x\mapsto\det(\nabla\psi(x)\mid g(x))$ is at least $\frac1{j+1}$ a.e. in the open set $S$, hence everywhere in
+$\overline S$. Step~2 gives
+\[
+\limsup_{\eps\to0}\I_\eps(\psi)\le\int_SW(\nabla\psi(x)\mid\phi(x))\,dx .
+\]
+Taking the infimum over all $j\in\NN$ and all $\phi\in C_\mu(\overline S;\Lambda_j)$, Proposition~\ref{prop:W0interchange}
+gives the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:limsupdiff}
+Let $W:\MM^{3\times3}\to[0,\infty]$ be continuous and satisfy \ref{H2} and \ref{H3}. For every
+$\psi\in W^{1,p}(S;\RR^3)$
+\[
+\p{\Gamma\text{-}\limsup_{\eps\to0}\I_\eps}(\psi)\le\overline\I_{\rm diff}(\psi).
+\]
+\end{proposition}
+
+\begin{proof}
+Define $F:W^{1,p}(S;\RR^3)\to[0,\infty]$ by $F(\psi):=\p{\Gamma\text{-}\limsup_{\eps\to0}\I_\eps}(\psi)$ for every
+$\psi\in W^{1,p}(S;\RR^3)$. Let $\psi\in C^1_\ast(S;\RR^3)$. With the constant family $v_\eps:=\psi$ for every
+$\eps\in\left]0,\infty\right[$, Proposition~\ref{prop:immersion} gives $F(\psi)\le\I(\psi)$. A diagonal argument shows
+that, for every $\psi\in W^{1,p}(S;\RR^3)$ and every sequence $\{\psi_n\}_{n\in\NN}\subset W^{1,p}(S;\RR^3)$ with
+$\psi_n\to\psi$
+\[
+F(\psi)\le\liminf_{n\to\infty}F(\psi_n).
+\]
+Hence, for every $\psi\in W^{1,p}(S;\RR^3)$ and every $\{\psi_n\}_{n\in\NN}\subset C^1_\ast(S;\RR^3)$ with
+$\psi_n\to\psi$, $F(\psi)\le\liminf_{n\to\infty}\I(\psi_n)$. Taking the infimum over all such sequences gives the
+claim.
+\end{proof}

@@ -1,0 +1,377 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The equality \texorpdfstring{$\overline\I=\overline\I_{\rm diff}$}{of the relaxations}}\label{sec:equality}
+\subsection{Locally injective piecewise affine maps}\label{subsec:affli}
+A \emph{triangle} is the closed convex hull $V\subset\RR^2$ of three affinely independent points of $\RR^2$, its
+\emph{vertices}. A finite family $\{V_j\}_{j\in J}$ of triangles is a \emph{regular mesh} if, for all $j,l\in J$ with
+$j\ne l$, $\inte V_j\cap\inte V_l=\emptyset$ and $V_j\cap V_l$ is the convex hull of the common vertices of $V_j$
+and $V_l$. We denote by $\Affc(\RR^2;\RR^3)$ the set of the continuous maps $\psi:\RR^2\to\RR^3$ for which there
+exists a regular mesh $\{V_j\}_{j\in J}$ such that $\psi$ is affine on $\inte V_j$ for every $j\in J$ and $\psi=0$
+on $\RR^2\setminus\bigcup_{j\in J}V_j$. A map $\psi:\RR^2\to\RR^3$ is \emph{locally injective} on a set
+$E\subset\RR^2$ if every $x\in E$ has a neighbourhood on which $\psi$ is injective. We set
+\[
+\Affli(S;\RR^3):=\left\{\psi\in\Affc(\RR^2;\RR^3):\ \psi\text{ is locally injective on }\overline S\right\},
+\]
+regarded as a subset of $W^{1,p}(S;\RR^3)$, the weak gradient being the derivative a.e., and
+$\overline\I_{\rm aff}:=\overline\I^{\,\Affli(S;\RR^3)}$.
+
+The two approximation theorems below are proved in Sections~\ref{sec:density} and~\ref{sec:bbb}. In both,
+$p\in\left[1,\infty\right[$ is allowed.
+
+\begin{theorem}[Ben Belgacem--Bennequin]\label{th:bbb}
+Let $S\subset\RR^2$ be a bounded open set and $\psi\in\Affli(S;\RR^3)$. There exist $\delta\in\left]0,\infty\right[$
+and a sequence $\{\psi_n\}_{n\in\NN}$ of Lipschitz maps $\psi_n\in C^1(\RR^2;\RR^3)$ such that
+$\nabla\psi_n(\overline S)\subset\MM_\delta$ for every $n\in\NN$ and
+$\lim_{n\to\infty}\Vert\psi_n-\psi\Vert_{W^{1,p}(S;\RR^3)}=0$.
+\end{theorem}
+
+\begin{theorem}\label{th:density}
+Let $S\subset\RR^2$ be a bounded open Lipschitz domain. For every $\psi\in W^{1,p}(S;\RR^3)$, there exists
+$\{\psi_n\}_{n\in\NN}\subset\Affli(S;\RR^3)$ such that $\lim_{n\to\infty}\Vert\psi_n-\psi\Vert_{W^{1,p}(S;\RR^3)}=0$.
+\end{theorem}
+
+\subsection{From immersions to piecewise affine maps}\label{subsec:transfer}
+\begin{lemma}\label{lem:bbbtransfer}
+Let $W:\MM^{3\times3}\to[0,\infty]$ be continuous and satisfy \ref{H1} and \ref{H3}. For every
+$\psi\in\Affli(S;\RR^3)$ and every $\eta\in\left]0,\infty\right[$, there exists $\phi\in C^1_\ast(S;\RR^3)$ such that
+$\Vert\phi-\psi\Vert_{L^p(S;\RR^3)}\le\eta$ and $\I(\phi)\le\I(\psi)+\eta$.
+\end{lemma}
+
+\begin{proof}
+Let $\psi\in\Affli(S;\RR^3)$, and let $\delta$ and $\{\psi_n\}_{n\in\NN}$ be given by Theorem~\ref{th:bbb}. For every
+$n\in\NN$, $\psi_n\in C^1_\ast(S;\RR^3)$. Moreover, $\psi_n\to\psi$ and, up to a subsequence, which we do not
+relabel, $\lim_{n\to\infty}\nabla\psi_n(x)=\nabla\psi(x)$ for a.e. $x\in S$. By Lemma~\ref{lem:W0}~\ref{W0:cont}
+and~\ref{W0:growth}, for a.e. $x\in S$ and every $n\in\NN$
+\[
+\lim_{k\to\infty}W_0(\nabla\psi_k(x))=W_0(\nabla\psi(x))\quad\text{and}\quad
+W_0(\nabla\psi_n(x))\le c_\delta\p{1+\vert\nabla\psi_n(x)\vert^p},
+\]
+and the right-hand side of the inequality converges in $L^1(S)$ when $n\to\infty$. The generalized dominated
+convergence theorem gives $\lim_{n\to\infty}\I(\psi_n)=\I(\psi)$, and $\phi:=\psi_n$ is suitable for every
+sufficiently large $n\in\NN$.
+\end{proof}
+
+\begin{proposition}\label{prop:diffaff}
+Let $W:\MM^{3\times3}\to[0,\infty]$ be continuous and satisfy \ref{H1} and \ref{H3}. Then
+$\overline\I_{\rm diff}(\psi)\le\overline\I_{\rm aff}(\psi)$ for every $\psi\in W^{1,p}(S;\RR^3)$.
+\end{proposition}
+
+\begin{proof}
+Let $\psi\in W^{1,p}(S;\RR^3)$ and $\{\psi_n\}_{n\in\NN}\subset\Affli(S;\RR^3)$ with $\psi_n\to\psi$. By
+Lemma~\ref{lem:bbbtransfer} with $\eta:=\frac1{n+1}$, for every $n\in\NN$, there exists
+$\phi_n\in C^1_\ast(S;\RR^3)$ such that
+\[
+\Vert\phi_n-\psi_n\Vert_{L^p(S;\RR^3)}\le\frac1{n+1}\quad\text{and}\quad\I(\phi_n)\le\I(\psi_n)+\frac1{n+1}.
+\]
+Hence $\phi_n\to\psi$ and $\overline\I_{\rm diff}(\psi)\le\liminf_{n\to\infty}\I(\psi_n)$. Taking the infimum over all
+such sequences gives the claim.
+\end{proof}
+
+\subsection{The rank-one convex envelope}\label{subsec:R}
+For every function $h:\MM^{3\times2}\to[0,\infty]$, every $\xi\in\MM^{3\times2}$, every $a\in\RR^2$, every
+$b\in\RR^3$ and every $t\in[0,1]$, we set
+\[
+\Theta_h(\xi;a,b,t):=(1-t)\,h(\xi-t\,a\otimes b)+t\,h(\xi+(1-t)\,a\otimes b)
+\]
+and
+\[
+\K h(\xi):=\inf\left\{\Theta_h(\xi;a,b,t):\ a\in\RR^2\ \  b\in\RR^3\ \  t\in[0,1]\right\}.
+\]
+For every function $h:\MM^{3\times2}\to[0,\infty]$, we set $\R_0h:=h$ and $\R_{i+1}h:=\K\R_ih$ for every
+$i\in\NN$, and we denote by $\R h$ the supremum of the rank-one convex functions $g:\MM^{3\times2}\to[0,\infty]$
+with $g\le h$. With $t=0$, $\K h\le h$.
+
+\begin{proposition}\label{prop:RW0}
+\begin{hyproman}
+\item\label{R:KS} For every function $h:\MM^{3\times2}\to[0,\infty]$, the function $\R h$ is rank-one convex,
+$\R h\le h$, and $\R h(\xi)=\inf_{i\in\NN}\R_ih(\xi)$ for every $\xi\in\MM^{3\times2}$.
+\item\label{R:usc} Let $W:\MM^{3\times3}\to[0,\infty]$ be continuous and satisfy \ref{H1}. For every
+$i\in\NN$, the function $\R_iW_0$ is upper semicontinuous.
+\item\label{R:growth} Let $W:\MM^{3\times3}\to[0,\infty]$ satisfy \ref{H3}. The function $\R W_0$ is continuous,
+and there exists $c\in\left]0,\infty\right[$ such that $\R W_0(\xi)\le c(1+\vert\xi\vert^p)$ for every
+$\xi\in\MM^{3\times2}$.
+\end{hyproman}
+\end{proposition}
+
+\begin{proof}
+\ref{R:KS} Let $h:\MM^{3\times2}\to[0,\infty]$. A supremum of rank-one convex functions is rank-one convex, and
+$\R h\le h$.
+
+We prove that $\R h\le\inf_{i\in\NN}\R_ih$. Let $g:\MM^{3\times2}\to[0,\infty]$ be rank-one convex with $g\le h$.
+Let $i\in\NN$ with $g\le\R_ih$. For every $\xi\in\MM^{3\times2}$, every $a\in\RR^2$, every $b\in\RR^3$ and every
+$t\in[0,1]$
+\[
+g(\xi)\le\Theta_g(\xi;a,b,t)\le\Theta_{\R_ih}(\xi;a,b,t),
+\]
+so that $g\le\R_{i+1}h$. By induction on $i$, $g\le\R_ih$ for every $i\in\NN$.
+
+We prove that $\inf_{i\in\NN}\R_ih\le\R h$. Set $r(\xi):=\inf_{i\in\NN}\R_ih(\xi)$ for every
+$\xi\in\MM^{3\times2}$, so that $r\le\R_0h=h$. Let $\xi\in\MM^{3\times2}$, $a\in\RR^2$, $b\in\RR^3$ and $t\in[0,1]$.
+For every $j\in\NN$
+\[
+r(\xi)\le\R_{j+1}h(\xi)\le\Theta_{\R_jh}(\xi;a,b,t).
+\]
+Since $\R_{j+1}h\le\R_jh$ for every $j\in\NN$, letting $j\to\infty$ gives $r(\xi)\le\Theta_r(\xi;a,b,t)$. Hence $r$ is
+rank-one convex, and $r\le\R h$.
+
+\smallskip
+\ref{R:usc} By Lemma~\ref{lem:W0}~\ref{W0:cont}, $\R_0W_0=W_0$ is continuous. Let $i\in\NN$ such that $\R_iW_0$ is
+upper semicontinuous. For every $a\in\RR^2$, every $b\in\RR^3$ and every $t\in[0,1]$, the function
+$\xi\mapsto\Theta_{\R_iW_0}(\xi;a,b,t)$ is upper semicontinuous, and so is their infimum $\R_{i+1}W_0$.
+
+\smallskip
+\ref{R:growth} Let $\xi\in\MM^{3\times2}$, let $\nu,\nu'\in\RR^3$ be orthogonal unit vectors, and set
+$s:=3(1+\vert\xi\vert)$. For every $\sigma,\tau\in\{-1,1\}$, set
+$\eta^{\sigma\tau}:=\xi+\sigma s\,e_1\otimes\nu+\tau s\,e_2\otimes\nu'$. Let $\sigma,\tau\in\{-1,1\}$. Then
+\[
+\eta^{\sigma\tau}_1\land\eta^{\sigma\tau}_2=\sigma\tau s^2\,\nu\land\nu'+\tau s\,\xi_1\land\nu'
++\sigma s\,\nu\land\xi_2+\xi_1\land\xi_2,
+\]
+so that
+\begin{align*}
+\vert\eta^{\sigma\tau}_1\land\eta^{\sigma\tau}_2\vert&\ge s^2-2s\vert\xi\vert-\vert\xi\vert^2\ge1,\\
+\vert\eta^{\sigma\tau}\vert&\le\vert\xi\vert+2s\le7(1+\vert\xi\vert).
+\end{align*}
+Hence $\eta^{\sigma\tau}\in\MM_1$. Two midpoint inequalities for the rank-one convex function $\R W_0$, in the
+directions $e_1\otimes\nu$ and $e_2\otimes\nu'$, and the inequality $\R W_0\le W_0$ give
+\[
+\R W_0(\xi)\le\frac14\sum_{\sigma\in\{-1,1\}}\ \sum_{\tau\in\{-1,1\}}W_0(\eta^{\sigma\tau})
+\le c_1\p{1+7^p(1+\vert\xi\vert)^p}\le c_1(1+14^p)(1+\vert\xi\vert^p),
+\]
+where $c_1$ is the constant of Lemma~\ref{lem:W0}~\ref{W0:growth} with $\alpha=1$, whose proof uses only \ref{H3}.
+Hence $\R W_0$ is finite and rank-one convex, so that it is separately convex, hence locally Lipschitz
+\cite[Theorem~2.31]{dacorogna08}.
+\end{proof}
+
+\subsection{Laminations}\label{subsec:laminations}
+\begin{lemma}\label{lem:lamdata}
+Let $f:\MM^{3\times2}\to[0,\infty]$ be upper semicontinuous, let $\xi\in\MM_\ast$ with $\K f(\xi)<\infty$, and let
+$\eps\in\left]0,\infty\right[$. Then one of the following holds:
+\begin{hyproman}
+\item\label{lamdata:triv} the inequality $f(\xi)\le\K f(\xi)+\eps$ holds;
+\item\label{lamdata:lam} there exist $a\in\RR^2\setminus\{0\}$, $b\in\RR^3$ with $\langle\xi_1\land\xi_2,b\rangle\ne0$, and
+$t\in[0,1]$ such that $f(\xi-t\,a\otimes b)<\infty$, $f(\xi+(1-t)\,a\otimes b)<\infty$ and
+\[
+\Theta_f(\xi;a,b,t)\le\K f(\xi)+\eps .
+\]
+\end{hyproman}
+\end{lemma}
+
+\begin{proof}
+By the definition of $\K f(\xi)$, there exist $a\in\RR^2$, $b\in\RR^3$ and $t\in[0,1]$ such that
+$\Theta_f(\xi;a,b,t)\le\K f(\xi)+\frac\eps2$.
+
+If $t\in\{0,1\}$, $a=0$ or $b=0$, then $\Theta_f(\xi;a,b,t)=f(\xi)$, and \ref{lamdata:triv} holds.
+
+Assume from now on that $t\in\left]0,1\right[$, $a\ne0$ and $b\ne0$. Since $\Theta_f(\xi;a,b,t)<\infty$ and
+$t\in\left]0,1\right[$, the values $f(\xi-t\,a\otimes b)$ and $f(\xi+(1-t)\,a\otimes b)$ are finite. The set
+$\{b'\in\RR^3:\ \langle\xi_1\land\xi_2,b'\rangle\ne0\}$ is dense in $\RR^3$, since $\xi_1\land\xi_2\ne0$. Since $f$ is
+upper semicontinuous, there exists $b'\in\RR^3$ with $\langle\xi_1\land\xi_2,b'\rangle\ne0$ such that
+\[
+f(\xi-t\,a\otimes b')\le f(\xi-t\,a\otimes b)+\tfrac\eps2\quad\text{and}\quad
+f(\xi+(1-t)\,a\otimes b')\le f(\xi+(1-t)\,a\otimes b)+\tfrac\eps2 .
+\]
+Then \ref{lamdata:lam} holds with $(a,b',t)$.
+\end{proof}
+
+\begin{lemma}\label{lem:lamstep}
+Let $W:\MM^{3\times3}\to[0,\infty]$ be continuous and satisfy \ref{H1} and \ref{H3}. For every $i\in\NN$,
+every $\psi\in\Affli(S;\RR^3)$ and every $\eta\in\left]0,\infty\right[$, there exists $w\in\Affli(S;\RR^3)$ such that
+$\Vert w-\psi\Vert_{L^p(S;\RR^3)}\le\eta$ and
+\[
+\int_S\R_iW_0(\nabla w(x))\,dx\le\int_S\R_{i+1}W_0(\nabla\psi(x))\,dx+\eta .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $i\in\NN$, $\psi\in\Affli(S;\RR^3)$ and $\eta\in\left]0,\infty\right[$. Set $f:=\R_iW_0$, so that $\K f=\R_{i+1}W_0$.
+By Proposition~\ref{prop:RW0}~\ref{R:usc}, $f$ is upper semicontinuous. There exist a regular mesh
+$\{V_j\}_{j\in J}$ and families $\{c_j\}_{j\in J}\subset\RR^3$ and $\{\xi^j\}_{j\in J}\subset\MM^{3\times2}$ such that
+for every $j\in J$ and every $x\in\inte V_j$
+\[
+\psi(x)=c_j+\xi^jx ,
+\]
+and $\psi=0$ on $\RR^2\setminus\bigcup_{j\in J}V_j$. Since $\psi$ is locally injective on $\overline S$,
+$\overline S\subset\bigcup_{j\in J}V_j$. Since the edges of the triangles are negligible, for every function
+$h:\MM^{3\times2}\to[0,\infty]$
+\begin{equation}\label{eq:affsum}
+\int_Sh(\nabla\psi(x))\,dx=\sum_{j\in J}\vert S\cap V_j\vert\,h(\xi^j).
+\end{equation}
+Set $J_S:=\{j\in J:\ S\cap\inte V_j\ne\emptyset\}$. Let $j\in J_S$. Then $\vert S\cap V_j\vert>0$, and $\psi$ is
+injective on a ball contained in $\inte V_j$, so that $\xi^j\in\MM_\ast$. If $\K f(\xi^j)=\infty$ for some $j\in J_S$,
+then the right-hand side of the inequality of the lemma is infinite by \eqref{eq:affsum}, and $w:=\psi$ is
+suitable. Assume from now on that $\K f(\xi^j)<\infty$ for every $j\in J_S$.
+
+\smallskip\noindent\emph{Step 1.} Lamination on a triangle. Let $V\subset\RR^2$ be a triangle, and let
+$T:\RR^2\to\RR^2$ be an invertible affine map with $V=T(\Delta)$, where $\Delta:=\conv\{0,e_1,e_1+e_2\}$. Let
+$a\in\RR^2\setminus\{0\}$, $b\in\RR^3$, $t\in[0,1]$, $n,k\in\NN^\ast$ and $d_0\in\left]0,\infty\right[$ with $\frac4k\le d_0$. For every
+$r\in\RR$, denote by $\{r\}\in[0,1[$ the fractional part of $r$. For every $r\in\RR$ and every $z\in\RR^2$, set
+\begin{align*}
+s_n(r)&:=-\tfrac1n\min\big\{t\{nr\},\,(1-t)(1-\{nr\})\big\},\\
+\rho(z)&:=\min\{1-z_1,\,z_1-z_2,\,z_2\},\\
+G(z)&:=\max\big\{s_n(\langle a,Tz\rangle),\,-(\rho(z)-d_0)^+\big\},
+\end{align*}
+let $I_{1/k}G:\RR^2\to\RR$ be the continuous function which is affine on each triangle of the Kuhn triangulation
+of mesh $\frac1k$ and equal to $G$ at its vertices, and define $\phi:\RR^2\to\RR^3$ by
+$\phi(x):=(I_{1/k}G)(T^{-1}x)\,b$ for every $x\in\RR^2$. Then:
+\begin{hypabc}
+\item\label{lam:aff} for every triangle $\Delta'$ of the image by $T$ of the Kuhn triangulation of mesh $\frac1k$, there
+exists $\lambda\in\RR^2$ such that $\phi$ is affine on $\Delta'$ with gradient $\lambda\otimes b$;
+\item\label{lam:small} the map $\phi$ satisfies $\vert\phi(x)\vert\le\frac{\vert b\vert}n$ for every $x\in\RR^2$ and is $K$-Lipschitz, where
+$K\in\left[0,\infty\right[$ depends only on $T$, $a$ and $b$;
+\item\label{lam:zero} the map $\phi$ vanishes on $(\RR^2\setminus\inte V)\cup\{x\in\RR^2:\ \rho(T^{-1}x)<\frac{d_0}2\}$;
+\item\label{lam:grad} let $K_a:=\max\{\vert\langle a,Lz\rangle\vert:\ z\in\RR^2\ \ \vert z\vert_\infty\le1\}$, where $L$ is the linear
+part of $T$, and let $\delta\in\left]0,\infty\right[$ with $nK_a<k\delta$. Then $\nabla\phi(x)\in\{-t\,a\otimes b,\ (1-t)\,a\otimes b\}$
+for a.e. $x\in V\setminus B$, where
+\begin{align*}
+B&:=\Big\{x\in V:\ \rho(T^{-1}x)<d_0+\tfrac1n+\tfrac2k\Big\}\cup\big\{x\in V:\ \kappa_n(x)<\delta\big\},\\
+\kappa_n(x)&:=\min\big\{\{n\langle a,x\rangle\},\ 1-\{n\langle a,x\rangle\},\ \big\vert\{n\langle a,x\rangle\}-(1-t)\big\vert\big\}
+\quad\text{for every }x\in\RR^2 .
+\end{align*}
+\end{hypabc}
+The set $B$ depends on $d_0$, $\delta$, $n$ and $k$. Every triangle of the Kuhn triangulation of mesh $\frac1k$ has
+diameter $\frac1k$ for $\vert\cdot\vert_\infty$, and $\rho$ is $2$-Lipschitz for $\vert\cdot\vert_\infty$. Hence, if $x\in V\setminus B$ lies in
+the interior of the image $\Delta'$ by $T$ of such a triangle, then $\rho\circ T^{-1}\ge d_0+\frac1n$ on $\Delta'$, so that
+$G=s_n(\langle a,T\cdot\rangle)$ on $T^{-1}(\Delta')$, and $\{n\langle a,\cdot\rangle\}$ does not cross $0$ or $1-t$ on $\Delta'$, since its
+oscillation on $\Delta'$ is at most $\frac{nK_a}k<\delta$. Therefore $I_{1/k}G=G$ on $T^{-1}(\Delta')$, which gives \ref{lam:grad}.
+Moreover, $\lim_{k\to\infty}\vert\{x\in V:\ \rho(T^{-1}x)<d_0+\frac1n+\frac2k\}\vert=\vert\{x\in V:\ \rho(T^{-1}x)\le d_0+\frac1n\}\vert$, and,
+since $a\ne0$, the equidistribution of $\{x\mapsto\{n\langle a,x\rangle\}\}_{n\in\NN^\ast}$ gives
+\[
+\lim_{n\to\infty}\big\vert\{x\in V:\ \kappa_n(x)<\delta\}\big\vert=\vert V\vert\,\Big\vert\Big\{r\in[0,1[:\ \min\{r,1-r,\vert r-(1-t)\vert\}<\delta\Big\}\Big\vert\le4\delta\vert V\vert .
+\]
+Hence
+\begin{equation}\label{eq:Blimit}
+\lim_{d_0\to0}\ \limsup_{\delta\to0}\ \limsup_{n\to\infty}\ \limsup_{k\to\infty}\vert B\vert=0 .
+\end{equation}
+Let $\xi\in\MM^{3\times2}$ and $E:=S\cap\inte V$, and assume that
+\[
+C_f:=\sup\left\{f(\xi+\lambda\otimes b):\ \lambda\in\RR^2\ \ \vert\lambda\otimes b\vert\le K\right\}<\infty .
+\]
+Since $\vert\{x\in E:\ \{n\langle a,x\rangle\}<1-t\}\vert-(1-t)\vert E\vert$ tends to $0$ when $n\to\infty$, \ref{lam:grad}
+gives
+\begin{equation}\label{eq:lamenergy}
+\int_Ef(\xi+\nabla\phi(x))\,dx\le\Theta_f(\xi;a,b,t)\,\vert E\vert+C_f\vert B\vert+\varrho_n ,
+\end{equation}
+where $\{\varrho_n\}_{n\in\NN^\ast}\subset[0,\infty[$ satisfies $\lim_{n\to\infty}\varrho_n=0$ and does not depend
+on $k$ and $d_0$.
+
+\smallskip\noindent\emph{Step 2.} Choice of the laminations. Set
+$\eps:=\frac\eta{2\#J(1+\vert S\vert)}$. For every $j\in J\setminus J_S$, set $b_j:=0$. Let $j\in J_S$, and apply
+Lemma~\ref{lem:lamdata} to $f$ at $\xi^j$ with $\eps$.
+\begin{itemize}
+\item If Lemma~\ref{lem:lamdata}~\ref{lamdata:triv} holds, set $b_j:=0$. Then
+\[
+\int_{S\cap\inte V_j}f(\xi^j)\,dx\le\K f(\xi^j)\,\vert S\cap V_j\vert+\frac\eta{2\#J}.
+\]
+\item Otherwise, let $(a_j,b_j,t_j)$ be given by Lemma~\ref{lem:lamdata}~\ref{lamdata:lam}, and set
+$s_j:=\langle\xi^j_1\land\xi^j_2,b_j\rangle^{-1}$. For every $\lambda\in\RR^2$, \eqref{eq:det-join} gives
+$\det(\xi^j+\lambda\otimes b_j\mid s_jb_j)=s_j\det(\xi^j\mid b_j)=1$, so that
+\[
+f(\xi^j+\lambda\otimes b_j)\le W_0(\xi^j+\lambda\otimes b_j)\le W(\xi^j+\lambda\otimes b_j\mid s_jb_j).
+\]
+By \ref{H3} with $\delta=1$, the right-hand side is bounded on $\{\lambda\in\RR^2:\ \vert\lambda\otimes b_j\vert\le K_j\}$, where
+$K_j$ is the constant of \ref{lam:small} associated with $V_j$, $a_j$ and $b_j$. Hence \eqref{eq:lamenergy} applies to $V_j$,
+$\xi^j$ and $(a_j,b_j,t_j)$.
+\end{itemize}
+For every $j\in J$, let $\phi_j$ be the map of Step~1 associated with $V_j$, $(a_j,b_j,t_j)$ and parameters
+$(n,k,d_0)$ common to all $j\in J$ (with $\phi_j=0$ if $b_j=0$). By \eqref{eq:lamenergy}, \eqref{eq:Blimit} and
+Lemma~\ref{lem:lamdata}, there exist $d_0$, then $\delta$, then $n$, then $k$ with $nK_{a_j}<k\delta$ for every $j\in J$ such
+that $b_j\ne0$, such that for every $j\in J_S$
+\[
+\int_{S\cap\inte V_j}f(\xi^j+\nabla\phi_j(x))\,dx\le\K f(\xi^j)\,\vert S\cap V_j\vert+\frac\eta{\#J}
+\quad\text{and}\quad\frac{\max_{j\in J}\vert b_j\vert}n\,\vert S\vert^{\frac1p}\le\eta .
+\]
+
+\smallskip\noindent\emph{Step 3.} Definition of $w$. Set $w:=\psi+\sum_{j\in J}\phi_j$. By \ref{lam:aff} and
+\ref{lam:zero}, $w\in\Affc(\RR^2;\RR^3)$ for the mesh formed by the images of the Kuhn triangles. We prove that
+$w$ is locally injective on $\overline S$. For every $j\in J$, let $T_j$ be the affine map of Step~1 associated with $V_j$, and set
+\[
+N:=\left\{x\in\RR^2:\ \exists j\in J\quad x\in V_j\ \ \rho(T_j^{-1}x)<\tfrac{d_0}2\right\}.
+\]
+Let $x\in\overline S$. Since $\psi$ is injective on a disk centred at $x$ and $\psi=0$ on
+$\RR^2\setminus\bigcup_{j\in J}V_j$, this disk contains no nonempty open set on which $\psi=0$, so that
+$x\in\inte\big(\bigcup_{j\in J}V_j\big)$. Hence either $x$ lies on the boundary of some triangle of the mesh, and then
+$x\in\inte N$, or $x\in\inte V_j$ for some $j\in J$.
+\begin{itemize}
+\item If $x\in\inte N$, then $w=\psi$ on $\inte N$ by \ref{lam:zero}, and $\psi$ is injective on a neighbourhood of
+$x$.
+\item If $x\in\inte V_j$ for some $j\in J$, then $w(y)=c_j+\xi^jy+g_j(y)\,b_j$ for every $y\in\inte V_j$, where
+$g_j:\RR^2\to\RR$. Let $y,y'\in\inte V_j$ with $w(y)=w(y')$. Then $\xi^j(y-y')=(g_j(y')-g_j(y))\,b_j$. Since $\xi^j$ is
+injective and $b_j\notin\Ima\xi^j$ if $b_j\ne0$, $y=y'$.
+\end{itemize}
+Finally, $\Vert w-\psi\Vert_{L^p(S;\RR^3)}\le\eta$ by \ref{lam:small}, and Step~2 and \eqref{eq:affsum} give the
+inequality of the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:laminate}
+Let $W:\MM^{3\times3}\to[0,\infty]$ be continuous and satisfy \ref{H1} and \ref{H3}. For every
+$\psi\in\Affli(S;\RR^3)$
+\[
+\overline\I_{\rm aff}(\psi)\le\int_S\R W_0(\nabla\psi(x))\,dx .
+\]
+\end{proposition}
+
+\begin{proof}
+\smallskip\noindent\emph{Step 1.} We prove by induction on $i\in\NN$ that, for every $i\in\NN$, every
+$\psi\in\Affli(S;\RR^3)$ and every $\eta\in\left]0,\infty\right[$, there exists $w\in\Affli(S;\RR^3)$ such that
+\begin{equation}\label{eq:Pi}
+\Vert w-\psi\Vert_{L^p(S;\RR^3)}\le\eta\quad\text{and}\quad\I(w)\le\int_S\R_iW_0(\nabla\psi(x))\,dx+\eta .
+\end{equation}
+For $i=0$, $w:=\psi$ is suitable. Let $i\in\NN$ such that the claim holds for $i$, and let
+$\psi\in\Affli(S;\RR^3)$ and $\eta\in\left]0,\infty\right[$. By Lemma~\ref{lem:lamstep}, there exists
+$w_1\in\Affli(S;\RR^3)$ such that
+\[
+\Vert w_1-\psi\Vert_{L^p(S;\RR^3)}\le\frac\eta2\quad\text{and}\quad
+\int_S\R_iW_0(\nabla w_1(x))\,dx\le\int_S\R_{i+1}W_0(\nabla\psi(x))\,dx+\frac\eta2 .
+\]
+The claim for $i$, applied to $w_1$ and $\frac\eta2$, gives $w\in\Affli(S;\RR^3)$ which satisfies \eqref{eq:Pi} with $i+1$
+in place of $i$.
+
+\smallskip\noindent\emph{Step 2.} We prove the proposition. Let $\psi\in\Affli(S;\RR^3)$. By Step~1,
+$\overline\I_{\rm aff}(\psi)\le\int_S\R_iW_0(\nabla\psi(x))\,dx$ for every $i\in\NN$. By \eqref{eq:affsum} and
+Lemma~\ref{lem:W0}~\ref{W0:infty}, $\int_SW_0(\nabla\psi(x))\,dx<\infty$. The monotone convergence theorem for
+nonincreasing sequences with integrable first term and Proposition~\ref{prop:RW0}~\ref{R:KS} give
+\[
+\inf_{i\in\NN}\int_S\R_iW_0(\nabla\psi(x))\,dx=\int_S\R W_0(\nabla\psi(x))\,dx.\qedhere
+\]
+\end{proof}
+
+\subsection{The equality}\label{subsec:equalityproof}
+\begin{theorem}\label{th:equality}
+Let $S\subset\RR^2$ be a bounded open Lipschitz domain and let $W:\MM^{3\times3}\to[0,\infty]$ be
+continuous and satisfy \ref{H1} and \ref{H3}. Then $\overline\I(\psi)=\overline\I_{\rm diff}(\psi)$ for every
+$\psi\in W^{1,p}(S;\RR^3)$.
+\end{theorem}
+
+\begin{proof}
+Define $\I^{\R}:W^{1,p}(S;\RR^3)\to[0,\infty]$ by $\I^{\R}(\psi):=\int_S\R W_0(\nabla\psi(x))\,dx$ for every
+$\psi\in W^{1,p}(S;\RR^3)$, and set $\mathcal D:=\Affli(S;\RR^3)$. We prove that
+\[
+\overline\I\ \overset{(a)}{\le}\ \overline\I_{\rm diff}\ \overset{(b)}{\le}\ \overline\I_{\rm aff}
+\ \overset{(c)}{\le}\ \overline{\I^{\R}}^{\,\mathcal D}\ \overset{(d)}{\le}\ \overline{\I^{\R}}^{\,W^{1,p}(S;\RR^3)}
+\ \overset{(e)}{\le}\ \overline\I
+\qquad\text{on }W^{1,p}(S;\RR^3).
+\]
+\begin{hypabc}
+\item\label{eq:a} This follows from $C^1_\ast(S;\RR^3)\subset W^{1,p}(S;\RR^3)$.
+\item\label{eq:b} This is Proposition~\ref{prop:diffaff}.
+\item\label{eq:c} By Proposition~\ref{prop:laminate}, $\overline\I_{\rm aff}\le\I^{\R}$ on $\mathcal D$. By
+\eqref{eq:relaxlsc}, $\overline\I_{\rm aff}(\psi)\le\liminf_{n\to\infty}\I^{\R}(\psi_n)$ for every
+$\psi\in W^{1,p}(S;\RR^3)$ and every $\{\psi_n\}_{n\in\NN}\subset\mathcal D$ with $\psi_n\to\psi$.
+\item\label{eq:d} Let $\psi\in W^{1,p}(S;\RR^3)$. By Theorem~\ref{th:density}, there exists
+$\{\psi_n\}_{n\in\NN}\subset\mathcal D$ with $\lim_{n\to\infty}\Vert\psi_n-\psi\Vert_{W^{1,p}(S;\RR^3)}=0$. By
+Proposition~\ref{prop:RW0}~\ref{R:growth} and the generalized dominated convergence theorem, up to a
+subsequence, which we do not relabel, $\lim_{n\to\infty}\I^{\R}(\psi_n)=\I^{\R}(\psi)$. Hence
+$\overline{\I^{\R}}^{\,\mathcal D}\le\I^{\R}$ on $W^{1,p}(S;\RR^3)$, and \eqref{eq:relaxlsc} gives \ref{eq:d}.
+\item\label{eq:e} Since $\R W_0\le W_0$, $\I^{\R}\le\I$ on $W^{1,p}(S;\RR^3)$.\qedhere
+\end{hypabc}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:reduced}]
+Let $\psi\in W^{1,p}(S;\RR^3)$. Propositions~\ref{prop:Ibar}, \ref{prop:liminf} and~\ref{prop:limsupdiff} and
+Theorem~\ref{th:equality} give
+\begin{align*}
+\int_S\Z W_0(\nabla\psi(x))\,dx&=\overline\I(\psi)\le\p{\Gamma\text{-}\liminf_{\eps\to0}\I_\eps}(\psi),\\
+\p{\Gamma\text{-}\limsup_{\eps\to0}\I_\eps}(\psi)&\le\overline\I_{\rm diff}(\psi)=\overline\I(\psi)
+=\int_S\Z W_0(\nabla\psi(x))\,dx.\qedhere
+\end{align*}
+\end{proof}

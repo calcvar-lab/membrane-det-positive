@@ -1,0 +1,203 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The cell envelope of \texorpdfstring{$W_0$}{W0}}\label{sec:cell}
+\subsection{Properties of \texorpdfstring{$\Z f$}{Zf}}\label{subsec:Zprop}
+For every function $f:\MM^{m\times N}\to[0,\infty]$, we set
+$\dom f:=\{F\in\MM^{m\times N}:\ f(F)<\infty\}$.
+
+\begin{proposition}[{\cite[Proposition~3 and Lemma~13]{oah-jpm-homog}}]\label{prop:Zfacts}
+Let $f:\MM^{m\times N}\to[0,\infty]$ be a function.
+\begin{hyproman}
+\item\label{Zf:rank1} For every $F\in\inte(\dom\Z f)$, every $t\in\left]0,1\right[$, every
+$a\in\RR^N$ with $\vert a\vert=1$ and every $b\in\RR^m$
+\[
+\Z f(F)\le t\,\Z f(F+(1-t)\,a\otimes b)+(1-t)\,\Z f(F-t\,a\otimes b).
+\]
+Moreover, $\Z f$ is locally Lipschitz on $\inte(\dom\Z f)$.
+\item\label{Zf:mean} For every nonempty bounded open set $U\subset\RR^N$ with $\vert\partial U\vert=0$,
+every $\phi\in\Aff_0(U;\RR^m)$ and every $F\in\MM^{m\times N}$
+\[
+\Z f(F)\le\fint_U\Z f(F+\nabla\phi(y))\,dy .
+\]
+\item\label{Zf:finite} Assume that $N\le m$ and that $f(\zeta)<\infty$ for every injective
+$\zeta\in\MM^{m\times N}$. Then $\Z f(F)<\infty$ for every $F\in\MM^{m\times N}$.
+\end{hyproman}
+\end{proposition}
+
+\begin{lemma}\label{lem:affapprox}
+Let $F\in\MM^{3\times2}$ and $\phi\in W^{1,\infty}_0(Y_2;\RR^3)$. There exist a compact set
+$K\subset\MM^{3\times2}$ and a sequence $\{\phi_n\}_{n\in\NN}\subset\Aff_0(Y_2;\RR^3)$ such that
+\begin{align*}
+&F+\nabla\phi_n(y)\in K\quad\text{for every }n\in\NN\text{ and a.e. }y\in Y_2,\\
+&\lim_{n\to\infty}\nabla\phi_n(y)=\nabla\phi(y)\quad\text{for a.e. }y\in Y_2 .
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Let $L\in\left[0,\infty\right[$ be a Lipschitz constant of $\phi$ and $c:=(\frac12,\frac12)$.
+
+\smallskip\noindent\emph{Step 1.} Dilation. For every $\lambda\in\left]\frac12,1\right[$, define
+$\phi^\lambda:\RR^2\to\RR^3$ by $\phi^\lambda(x):=\lambda\phi\big(c+\frac{x-c}\lambda\big)$ for every $x\in\RR^2$. Then
+$\phi^\lambda$ is $L$-Lipschitz and $\phi^\lambda=0$ on $\RR^2\setminus(c+\lambda Y_2)$. The continuity of dilations in
+$L^1(\RR^2;\MM^{3\times2})$ gives
+\[
+\lim_{\lambda\to1}\Vert\nabla\phi^\lambda-\nabla\phi\Vert_{L^1(Y_2;\MM^{3\times2})}=0 .
+\]
+
+\smallskip\noindent\emph{Step 2.} Mollification. Let $\rho\in C^\infty_c(B_1(0);[0,\infty[)$ with
+$\int_{\RR^2}\rho(x)\,dx=1$, and, for every $r\in\left]0,\infty\right[$, define $\rho_r:\RR^2\to[0,\infty[$ by
+$\rho_r(x):=r^{-2}\rho(\frac xr)$ for every $x\in\RR^2$. Let $\lambda\in\left]\frac12,1\right[$. For every
+$r\in\left]0,\frac{1-\lambda}2\right[$, the map $\phi^\lambda*\rho_r$ is smooth and $L$-Lipschitz, and vanishes outside a
+compact subset of $Y_2$. Moreover
+\[
+\lim_{r\to0}\Vert\nabla(\phi^\lambda*\rho_r)-\nabla\phi^\lambda\Vert_{L^1(Y_2;\MM^{3\times2})}=0 .
+\]
+
+\smallskip\noindent\emph{Step 3.} Interpolation. Let $u\in C^\infty_c(Y_2;\RR^3)$ be $L$-Lipschitz and let
+$\omega:[0,\infty[\to[0,\infty[$ be a modulus of continuity of $\nabla u$. For every $j\in\NN^\ast$, let $h:=\frac1j$,
+let $\T_h$ be the family of the triangles $z+h\conv\{0,e_1,e_1+e_2\}$ and $z+h\conv\{0,e_2,e_1+e_2\}$, where
+$z\in h\ZZ^2\cap[0,1-h]^2$, and let $I_hu:\RR^2\to\RR^3$ be the continuous map which is affine on each triangle of $\T_h$, equal to $u$ at
+the vertices of these triangles, and equal to $0$ on $\RR^2\setminus Y_2$. Then $I_hu\in\Aff_0(Y_2;\RR^3)$.
+Let $z\in h\ZZ^2\cap[0,1-h]^2$. On $z+h\conv\{0,e_1,e_1+e_2\}$, the columns of $\nabla I_hu$ are
+\[
+\frac{u(z+he_1)-u(z)}h\quad\text{and}\quad\frac{u(z+he_1+he_2)-u(z+he_1)}h,
+\]
+which are averages of $\partial_1u$ and $\partial_2u$ on segments of this triangle. The same holds on
+$z+h\conv\{0,e_2,e_1+e_2\}$. Hence on the interior of every triangle of $\T_h$
+\[
+\vert\nabla I_hu\vert\le\sqrt2L\quad\text{and}\quad\vert\nabla I_hu-\nabla u\vert\le\sqrt2\,\omega(\sqrt2h).
+\]
+
+\smallskip\noindent\emph{Step 4.} Definition of $\phi_n$. By Steps~1--3, for every $n\in\NN$, there exist
+$\lambda_n\in\left]\frac12,1\right[$, then $r_n\in\left]0,\frac{1-\lambda_n}2\right[$, then $j_n\in\NN^\ast$ such that
+$\phi_n:=I_{1/j_n}(\phi^{\lambda_n}*\rho_{r_n})$ satisfies
+\[
+\Vert\nabla\phi_n-\nabla\phi\Vert_{L^1(Y_2;\MM^{3\times2})}\le\frac1{n+1}.
+\]
+For every $n\in\NN$, $\phi_n\in\Aff_0(Y_2;\RR^3)$ and $\vert\nabla\phi_n\vert\le\sqrt2L$ a.e. in $Y_2$. Up to a
+subsequence, which we do not relabel, $\lim_{n\to\infty}\nabla\phi_n(y)=\nabla\phi(y)$ for a.e. $y\in Y_2$, and
+$K:=\{G\in\MM^{3\times2}:\ \vert G-F\vert\le\sqrt2L\}$ is suitable.
+\end{proof}
+
+\begin{proposition}\label{prop:Z}
+Let $f:\MM^{3\times2}\to[0,\infty]$ be a function such that $\Z f(F)<\infty$ for every
+$F\in\MM^{3\times2}$. Then $\Z f$ is continuous, quasiconvex and rank-one convex, and $\Q f=\Z f$.
+\end{proposition}
+
+\begin{proof}
+Since $\dom\Z f=\MM^{3\times2}$, $\Z f$ is locally Lipschitz on $\MM^{3\times2}$ by
+Proposition~\ref{prop:Zfacts}~\ref{Zf:rank1}, hence continuous.
+
+\smallskip
+We prove that $\Z f$ is quasiconvex. Let $F\in\MM^{3\times2}$ and $\phi\in W^{1,\infty}_0(Y_2;\RR^3)$, and let
+$K$ and $\{\phi_n\}_{n\in\NN}$ be given by Lemma~\ref{lem:affapprox}. By
+Proposition~\ref{prop:Zfacts}~\ref{Zf:mean} with $U:=Y_2$, for every $n\in\NN$
+\[
+\Z f(F)\le\int_{Y_2}\Z f(F+\nabla\phi_n(y))\,dy .
+\]
+For every $n\in\NN$, the integrand is bounded a.e. by $\max_K\Z f$, which is finite since $\Z f$ is continuous
+and finite. The integrands converge to $\Z f(F+\nabla\phi(y))$ for a.e. $y\in Y_2$. The dominated convergence
+theorem gives $\Z f(F)\le\int_{Y_2}\Z f(F+\nabla\phi(y))\,dy$.
+
+\smallskip
+A finite Borel quasiconvex function is rank-one convex \cite[Theorem~5.3]{dacorogna08}. Since $\Z f$ is
+continuous, $\Z f$ is rank-one convex.
+
+\smallskip
+It remains to prove that $\Q f=\Z f$. Since $\Z f$ is Borel and quasiconvex, and $\Z f\le f$, we have
+$\Z f\le\Q f$. Let $g:\MM^{3\times2}\to[0,\infty]$ be Borel and quasiconvex with $g\le f$. For every
+$F\in\MM^{3\times2}$ and every $\phi\in\Aff_0(Y_2;\RR^3)\subset W^{1,\infty}_0(Y_2;\RR^3)$
+\[
+g(F)\le\int_{Y_2}g(F+\nabla\phi(y))\,dy\le\int_{Y_2}f(F+\nabla\phi(y))\,dy .
+\]
+Taking the infimum over all $\phi\in\Aff_0(Y_2;\RR^3)$ gives $g\le\Z f$. Hence $\Q f\le\Z f$.
+\end{proof}
+
+\subsection{Growth of \texorpdfstring{$\Z W_0$}{ZW0}}\label{subsec:ZW0}
+\begin{proposition}\label{prop:ZW0growth}
+Let $W:\MM^{3\times3}\to[0,\infty]$ satisfy \ref{H3}. There exists $c\in\left]0,\infty\right[$ such that
+$\Z W_0(\xi)\le c(1+\vert\xi\vert^p)$ for every $\xi\in\MM^{3\times2}$.
+\end{proposition}
+
+\begin{proof}
+The proof of Lemma~\ref{lem:W0}~\ref{W0:growth} uses only \ref{H3}. Hence, for every $\alpha\in\left]0,\infty\right[$,
+there exists $c_\alpha\in\left]0,\infty\right[$ such that for every $\xi\in\MM_\alpha$
+\begin{equation}\label{eq:W0loc}
+W_0(\xi)\le c_\alpha(1+\vert\xi\vert^p).
+\end{equation}
+
+\smallskip\noindent\emph{Step 1.} We prove that $\Z W_0$ is finite and that for every $\xi\in\MM^{3\times2}$, every
+$a\in\RR^2$ and every $b\in\RR^3$
+\begin{equation}\label{eq:midpoint}
+\Z W_0(\xi)\le\tfrac12\,\Z W_0(\xi+a\otimes b)+\tfrac12\,\Z W_0(\xi-a\otimes b).
+\end{equation}
+Let $\zeta\in\MM^{3\times2}$ be injective. Then $\zeta\in\MM_\alpha$ with $\alpha:=\vert\zeta_1\land\zeta_2\vert>0$, and
+\eqref{eq:W0loc} gives $W_0(\zeta)<\infty$. By Proposition~\ref{prop:Zfacts}~\ref{Zf:finite}, $\Z W_0$ is finite.
+By Proposition~\ref{prop:Z}, $\Z W_0$ is rank-one convex, which gives \eqref{eq:midpoint}.
+
+\smallskip\noindent\emph{Step 2.} We prove that there exists $\gamma\in\left]0,\infty\right[$ such that for every
+$\xi\in\MM^{3\times2}$ with $\min\{\vert\xi_1+\xi_2\vert,\vert\xi_1-\xi_2\vert\}\ge1$
+\begin{equation}\label{eq:Zinter}
+\Z W_0(\xi)\le\gamma(1+\vert\xi\vert^p).
+\end{equation}
+Let $\xi$ be such a matrix and $\nu\in\RR^3$ a unit vector with $\langle\nu,\xi_1\rangle=\langle\nu,\xi_2\rangle=0$.
+Applying \eqref{eq:midpoint} with $(a,b)=(e_1,\nu)$, and then with $(a,b)=(e_2,\nu)$ at the matrices
+$\xi+e_1\otimes\nu$ and $\xi-e_1\otimes\nu$, and using $\Z W_0\le W_0$, we obtain
+\[
+\Z W_0(\xi)\le\frac14\sum_{\sigma\in\{-1,1\}}\ \sum_{\tau\in\{-1,1\}}W_0(\xi_1+\sigma\nu\mid\xi_2+\tau\nu).
+\]
+Let $\sigma,\tau\in\{-1,1\}$. Then
+\[
+(\xi_1+\sigma\nu)\land(\xi_2+\tau\nu)=\xi_1\land\xi_2+(\tau\xi_1-\sigma\xi_2)\land\nu .
+\]
+The first term is parallel to $\nu$, the second is orthogonal to $\nu$, and
+$\vert(\tau\xi_1-\sigma\xi_2)\land\nu\vert=\vert\tau\xi_1-\sigma\xi_2\vert\ge1$. Hence
+$(\xi_1+\sigma\nu\mid\xi_2+\tau\nu)\in\MM_1$, and \eqref{eq:W0loc} with $\alpha=1$ gives
+\[
+W_0(\xi_1+\sigma\nu\mid\xi_2+\tau\nu)\le c_1\p{1+(\vert\xi\vert+2)^p}\le c_1(1+3^p)(1+\vert\xi\vert^p).
+\]
+Hence \eqref{eq:Zinter} holds with $\gamma:=c_1(1+3^p)$.
+
+\smallskip\noindent\emph{Step 3.} We prove that the proposition holds with $c:=\gamma(1+2^p)$. Let
+$\xi\in\MM^{3\times2}$ and $\nu\in\RR^3$ a unit vector with $\langle\nu,\xi_1\rangle=\langle\nu,\xi_2\rangle=0$.
+Averaging \eqref{eq:midpoint} with $(a,b)=(e_2,\nu)$ and with $(a,b)=(e_1,\nu)$, we obtain
+\[
+\Z W_0(\xi)\le\frac14\p{\Z W_0(\xi_1\mid\xi_2+\nu)+\Z W_0(\xi_1\mid\xi_2-\nu)+\Z W_0(\xi_1+\nu\mid\xi_2)
++\Z W_0(\xi_1-\nu\mid\xi_2)}.
+\]
+Set $\eta:=(\xi_1\mid\xi_2+\nu)$. Then $\vert\eta_1+\eta_2\vert^2=\vert\xi_1+\xi_2\vert^2+1\ge1$ and
+$\vert\eta_1-\eta_2\vert^2=\vert\xi_1-\xi_2\vert^2+1\ge1$. The same holds for the three other matrices of the
+right-hand side. By \eqref{eq:Zinter}, each term of the right-hand side is at most
+$\gamma(1+(\vert\xi\vert+1)^p)\le\gamma(1+2^p)(1+\vert\xi\vert^p)$.
+\end{proof}
+
+\begin{corollary}\label{cor:ZW0}
+Let $W:\MM^{3\times3}\to[0,\infty]$ satisfy \ref{H3}. Then $\Z W_0$ is finite, continuous, quasiconvex
+and rank-one convex, and $\Q W_0=\Z W_0$.
+\end{corollary}
+
+\begin{proof}
+This follows from Propositions~\ref{prop:ZW0growth} and~\ref{prop:Z}.
+\end{proof}
+
+\subsection{Relaxation}\label{subsec:relax}
+Let $\Omega\subset\RR^2$ be a bounded open set and let $f:\MM^{3\times2}\to[0,\infty]$ be Borel. For
+every $u\in W^{1,p}(\Omega;\RR^3)$, we set
+\[
+\overline{I}^{\,w}_f(u):=\inf\left\{\liminf_{n\to\infty}\int_\Omega f(\nabla u_n(x))\,dx:\
+\{u_n\}_{n\in\NN}\subset W^{1,p}(\Omega;\RR^3)\ \ u_n\wto u\text{ in }W^{1,p}(\Omega;\RR^3)\right\}.
+\]
+
+\begin{theorem}[{\cite{oah-jpm07,oah-jpm08a}}]\label{th:relax}
+Let $\Omega\subset\RR^2$ be a nonempty bounded open Lipschitz domain and let
+$f:\MM^{3\times2}\to[0,\infty]$ be Borel. Assume that there exist $c,C\in\left]0,\infty\right[$ such that for
+every $\xi\in\MM^{3\times2}$
+\begin{align*}
+f(\xi)&\ge C\vert\xi\vert^p,\\
+\Z f(\xi)&\le c(1+\vert\xi\vert^p).
+\end{align*}
+Then $\overline{I}^{\,w}_f(u)=\int_\Omega\Z f(\nabla u(x))\,dx$ for every $u\in W^{1,p}(\Omega;\RR^3)$.
+\end{theorem}
+
+The proof in \cite{oah-jpm07} combines Proposition~\ref{prop:Z}, the lower semicontinuity theorem of
+Acerbi and Fusco \cite[Theorem~II.4]{acerbi-fusco84} applied to $\Z f$, and the approximation of
+$W^{1,p}(\Omega;\RR^3)$ by piecewise affine maps.

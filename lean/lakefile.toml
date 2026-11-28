@@ -1,0 +1,30 @@
+name = "membranedetpos"
+version = "0.1.0"
+defaultTargets = ["MembraneDetPos"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.0"
+
+# Main theorem: statement and final assembly.
+[[lean_lib]]
+name = "MembraneDetPos"
+
+# Copied unchanged from the formalization of arXiv:0901.3688 (chapters 1, 2, 4, 5).
+[[lean_lib]]
+name = "BenBelgacemBennequin"
+
+# Copied unchanged from the formalization of chapters 3 and 5 of arXiv:0901.3688
+# (J.-P. Mandallena) together with its bridges.
+[[lean_lib]]
+name = "Det3D2D"
+
+# Copied unchanged from the formalization of "Homogenization of nonconvex unbounded integrals
+# beyond convex growth" (only the modules used here), with that project's options.
+[[lean_lib]]
+name = "Homogenization"
+leanOptions = { autoImplicit = true, pp.unicode.fun = true, relaxedAutoImplicit = false, maxSynthPendingDepth = 3, weak.linter.mathlibStandardSet = true, weak.linter.style.header = false }

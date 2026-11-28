@@ -1,0 +1,574 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The theorem of Ben Belgacem and Bennequin}\label{sec:bbb}
+This section proves Theorem~\ref{th:bbb}. The edges of a locally injective piecewise affine map are smoothed
+by an explicit construction, and then its vertices by two classical theorems on plane curves. We set
+$\SS^1:=\RR/2\pi\ZZ$, endowed with the distance $\vert\omega-\omega'\vert_{\SS^1}:=\min_{k\in\ZZ}\vert\omega-\omega'+2k\pi\vert$,
+and for every $\theta\in\RR$
+\[
+e(\theta):=(\cos\theta,\sin\theta)\in\RR^2\quad\text{and}\quad e_0(\theta):=(\cos\theta,\sin\theta,0)\in\RR^3 .
+\]
+For every map
+$F:\RR^2\to\RR^3$ and every $x\in\RR^2$ such that $F$ is differentiable at $x$, we set
+$J_2F(x):=\vert\partial_1F(x)\land\partial_2F(x)\vert$. We fix $\chi\in C^\infty(\RR;[0,1])$ with $\chi=0$ on $\left]-\infty,0\right]$ and
+$\chi=1$ on $\left[1,\infty\right[$.
+
+\subsection{Smoothing of a conical vertex}\label{subsec:cone}
+Let $k\in\NN^\ast$. A \emph{regular closed curve} in $\RR^k$ is a map $c\in C^1(\SS^1;\RR^k)$ such that $c'(\theta)\ne0$
+for every $\theta\in\SS^1$. The \emph{rotation index} of a regular closed curve $c$ in $\RR^2$ is the degree of the map
+$\vert c'\vert^{-1}c':\SS^1\to\SS^1$. A \emph{regular homotopy} is a map $H:[0,1]\times\SS^1\to\RR^k$ such that $H$ and
+$\partial_\theta H$ are continuous and $\partial_\theta H(t,\theta)\ne0$ for every $(t,\theta)\in[0,1]\times\SS^1$. We use two
+classical theorems:
+\begin{itemize}
+\item (Hopf \cite{hopf35}) the rotation index of an injective regular closed curve in $\RR^2$ belongs to $\{-1,1\}$;
+\item (Whitney--Graustein \cite{whitney37}) for all regular closed curves $c$ and $c'$ in $\RR^2$ with the same rotation
+index, there exists a regular homotopy $H$ with $H(0,\cdot)=c$ and $H(1,\cdot)=c'$.
+\end{itemize}
+On the sphere, set
+\begin{align*}
+\mathcal C&:=\left\{c\in C^1(\SS^1;\SS^2):\ \forall\theta\in\SS^1\quad c'(\theta)\ne0\right\},\\
+\mathcal Q&:=\left\{Q\in C^1([0,1]\times\SS^1;\SS^2):\ \forall(t,\theta)\in[0,1]\times\SS^1\quad\partial_\theta Q(t,\theta)\ne0\right\},
+\end{align*}
+and, for all $c,c'\in\mathcal C$, write $c\sim c'$ if there exists $Q\in\mathcal Q$ with $Q(0,\cdot)=c$ and
+$Q(1,\cdot)=c'$.
+
+\begin{lemma}\label{lem:timesmooth}
+Let $k\in\NN^\ast$ and let $H:[0,1]\times\SS^1\to\RR^k$ be a regular homotopy. There exist $\eta\in\left]0,\frac12\right[$
+and a regular homotopy $\tilde H\in C^1([0,1]\times\SS^1;\RR^k)$ such that $\tilde H(t,\cdot)=H(0,\cdot)$ for every
+$t\in[0,\eta]$ and $\tilde H(t,\cdot)=H(1,\cdot)$ for every $t\in[1-\eta,1]$.
+\end{lemma}
+
+\begin{proof}
+Set $m_0:=\min_{[0,1]\times\SS^1}\vert\partial_\theta H\vert>0$. By the uniform continuity of $\partial_\theta H$ on the
+compact set $[0,1]\times\SS^1$, there exist $K\in\NN^\ast$ and $0=t_0<t_1<\dots<t_K=1$ such that the curves $c_l:=H(t_l,\cdot)$,
+defined for every $l\in\{0,\dots,K\}$, satisfy for every $l\in\{0,\dots,K-1\}$
+\[
+\sup_{\theta\in\SS^1}\vert c'_{l+1}(\theta)-c'_l(\theta)\vert\le\frac{m_0}2 .
+\]
+For every $l\in\{0,\dots,K-1\}$, every $t\in[t_l,t_{l+1}]$ and every $\theta\in\SS^1$, set
+\[
+\tilde H(t,\theta):=\big(1-\chi_l(t)\big)c_l(\theta)+\chi_l(t)\,c_{l+1}(\theta)\quad\text{where}\quad
+\chi_l(t):=\chi\Big(\frac{3(t-t_l)}{t_{l+1}-t_l}-1\Big).
+\]
+Then $\vert\partial_\theta\tilde H\vert\ge\vert c'_l\vert-\vert c'_{l+1}-c'_l\vert\ge\frac{m_0}2$ on $[t_l,t_{l+1}]\times\SS^1$. The
+restriction of $\tilde H$ to every $[t_l,t_{l+1}]\times\SS^1$ is of class $C^1$, and $\partial_t\tilde H=0$ near
+$\{t_l\}\times\SS^1$ for every $l\in\{0,\dots,K\}$, so that $\tilde H\in C^1([0,1]\times\SS^1;\RR^k)$. The lemma
+holds with $\eta:=\frac13\min\{t_1-t_0,\,t_K-t_{K-1}\}$.
+\end{proof}
+
+\begin{lemma}\label{lem:equator}
+Let $q\in\mathcal C$ be injective. Then $e_0\sim q$.
+\end{lemma}
+
+\begin{proof}
+\smallskip\noindent\emph{Step 1.} We prove that $\sim$ is an equivalence relation on $\mathcal C$ and that for every
+$R\in\SO(3)$ and all $c,c'\in\mathcal C$
+\begin{equation}\label{eq:simrot}
+c\sim Rc\quad\text{and}\quad\big(c\sim c'\ \Longrightarrow\ Rc\sim Rc'\big).
+\end{equation}
+Let $c\in\mathcal C$. The map $(t,\theta)\mapsto c(\theta)$ belongs to $\mathcal Q$, so that $c\sim c$. If $Q\in\mathcal Q$, then
+$(t,\theta)\mapsto Q(1-t,\theta)$ belongs to $\mathcal Q$, so that $\sim$ is symmetric. Let $Q_1,Q_2\in\mathcal Q$ with $Q_1(1,\cdot)=Q_2(0,\cdot)$. Define
+$Q:[0,1]\times\SS^1\to\SS^2$ by
+\[
+Q(t,\theta):=\begin{cases}Q_1(\chi(6t-1),\theta)&\text{if }t\in[0,\frac12],\\ Q_2(\chi(6t-4),\theta)&\text{if }t\in\left]\frac12,1\right].\end{cases}
+\]
+Then $Q(t,\cdot)=Q_1(1,\cdot)$ for every $t\in[\frac13,\frac23]$, so that $Q\in\mathcal Q$, with $Q(0,\cdot)=Q_1(0,\cdot)$ and
+$Q(1,\cdot)=Q_2(1,\cdot)$. Hence $\sim$ is transitive.
+
+Let $R\in\SO(3)$. Since $\SO(3)$ is a connected Lie group, there exists $\varrho\in C^\infty([0,1];\SO(3))$ with
+$\varrho(0)=\mathrm{Id}$ and $\varrho(1)=R$. For every $c\in\mathcal C$, the map $(t,\theta)\mapsto\varrho(t)c(\theta)$ belongs to
+$\mathcal Q$, so that $c\sim Rc$. For every $Q\in\mathcal Q$, $RQ\in\mathcal Q$, which gives the implication of
+\eqref{eq:simrot}.
+
+\smallskip\noindent\emph{Step 2.} We prove that there exists $\iota\in\{-1,1\}$ such that $q\sim e_0(\iota\,\cdot)$. Since $q$ is
+injective and $\SS^1$ is compact, $q$ is a homeomorphism from $\SS^1$ onto $q(\SS^1)$. The complement of two points is
+connected in $\SS^2$ and not in $\SS^1$, so that $q(\SS^1)\ne\SS^2$. Let $e_3:=(0,0,1)$, $a\in\SS^2\setminus q(\SS^1)$ and
+$R\in\SO(3)$ with $Ra=e_3$. By \eqref{eq:simrot}, $q\sim Rq$, and $e_3\notin Rq(\SS^1)$.
+
+Define $\Pi:\SS^2\setminus\{e_3\}\to\RR^2$ by $\Pi(y):=(1-y_3)^{-1}(y_1,y_2)$ for every $y\in\SS^2\setminus\{e_3\}$. It is a
+$C^\infty$ diffeomorphism and $\Pi\circ e_0=e$. Hence $\Pi\circ Rq$ is an injective regular closed curve in $\RR^2$, and,
+by the theorem of Hopf, its rotation index $\iota$ belongs to $\{-1,1\}$. The rotation index of $e(\iota\,\cdot)$ is also
+$\iota$. The theorem of Whitney and Graustein and Lemma~\ref{lem:timesmooth} give a regular homotopy
+$H\in C^1([0,1]\times\SS^1;\RR^2)$ with $H(0,\cdot)=\Pi\circ Rq$ and $H(1,\cdot)=e(\iota\,\cdot)$. Then
+$\Pi^{-1}\circ H\in\mathcal Q$, so that $Rq\sim\Pi^{-1}\circ e(\iota\,\cdot)=e_0(\iota\,\cdot)$. By Step~1, $q\sim e_0(\iota\,\cdot)$.
+
+\smallskip\noindent\emph{Step 3.} We prove the lemma. If $\iota=1$, Step~2 and the symmetry of $\sim$ give
+$e_0\sim q$. Assume from now on that $\iota=-1$. The matrix $R_0:=\diag(1,-1,-1)$ belongs to $\SO(3)$ and
+$R_0e_0(-\theta)=e_0(\theta)$ for every $\theta\in\SS^1$. By \eqref{eq:simrot}, $e_0(-\,\cdot)\sim e_0$. By Step~2 and
+Step~1, $e_0\sim e_0(-\,\cdot)\sim q$.
+\end{proof}
+
+\begin{lemma}\label{lem:conical}
+Let $f:\RR^2\to\RR^3$ be positively homogeneous of degree one and of class $C^1$ on $\RR^2\setminus\{0\}$, with
+$f(y)\ne0$ for every $y\in\RR^2\setminus\{0\}$. Let $A_0:\RR^2\to\RR^3$ be linear, and let $Q\in\mathcal Q$ be such that
+for every $\theta\in\SS^1$
+\[
+Q(0,\theta)=A_0e(\theta)\quad\text{and}\quad Q(1,\theta)=\frac{f(e(\theta))}{\vert f(e(\theta))\vert}.
+\]
+There exist $\delta\in\left]0,\infty\right[$ and $C\in\left[0,\infty\right[$ such that, for every $R\in\left]0,\infty\right[$,
+there exist $r_0\in\left]0,R\right[$ and $F\in C^1(\RR^2;\RR^3)$ with
+\begin{hyproman}
+\item the map $F$ satisfies $F=A_0$ on $B_{r_0}(0)$ and $F=f$ on $\{y\in\RR^2:\ \vert y\vert\ge R\}$;
+\item the inequalities $J_2F(y)\ge\delta$ and $\vert\nabla F(y)\vert\le C$ hold for every $y\in\RR^2$.
+\end{hyproman}
+\end{lemma}
+
+\begin{proof}
+\smallskip\noindent\emph{Step 1.} A homotopy of cones. For every $\theta\in\SS^1$ and every $t\in[0,1]$, set
+$a(\theta):=\vert f(e(\theta))\vert>0$ and $V(t,\theta):=a(\theta)^tQ(t,\theta)$. Then $V\in C^1([0,1]\times\SS^1;\RR^3)$,
+$V(0,\cdot)=A_0e$ and $V(1,\cdot)=f\circ e$. Since $\vert Q\vert=1$, $Q\perp\partial_\theta Q$, and $\partial_\theta Q\ne0$, so
+that on $[0,1]\times\SS^1$
+\[
+V\land\partial_\theta V=a^{2t}\,Q\land\partial_\theta Q\ne0 .
+\]
+By compactness of $[0,1]\times\SS^1$, the numbers
+\[
+m:=\min_{[0,1]\times\SS^1}\vert V\land\partial_\theta V\vert\quad\text{and}\quad
+M:=\max_{[0,1]\times\SS^1}\p{\vert\partial_tV\land\partial_\theta V\vert+\vert V\vert+\vert\partial_tV\vert+\vert\partial_\theta V\vert}
+\]
+satisfy $m\in\left]0,\infty\right[$ and $M\in\left[0,\infty\right[$.
+
+\smallskip\noindent\emph{Step 2.} Definition of $F$. Let $\Lambda_0\in\left]1,\infty\right[$ with $\Lambda_0\ge\frac{2\Vert\chi'\Vert_\infty M}m$. Let
+$R\in\left]0,\infty\right[$ and $r_0:=Re^{-\Lambda_0}\in\left]0,R\right[$. Define $\tau:\left]0,\infty\right[\to[0,1]$ and
+$F:\RR^2\to\RR^3$ by $F(0):=0$ and for every $r\in\left]0,\infty\right[$ and every $\theta\in\SS^1$
+\[
+\tau(r):=\chi\Big(\frac{\log(r/R)+\Lambda_0}{\Lambda_0}\Big)\quad\text{and}\quad F(re(\theta)):=rV(\tau(r),\theta).
+\]
+Then $\tau=0$ on $\left]0,r_0\right]$, $\tau=1$ on $[R,\infty[$ and for every $r\in\left]0,\infty\right[$
+\[
+\vert r\tau'(r)\vert\le\frac{\Vert\chi'\Vert_\infty}{\Lambda_0}\le\frac m{2M}.
+\]
+Hence $F=A_0$ on $B_{r_0}(0)$ and $F=f$ on $\{y\in\RR^2:\ \vert y\vert\ge R\}$. The map $F$ is of class $C^1$ on
+$\RR^2\setminus\{0\}$ and linear on $B_{r_0}(0)$, hence $F\in C^1(\RR^2;\RR^3)$.
+
+\smallskip\noindent\emph{Step 3.} We prove that the lemma holds with $\delta:=\frac m2$ and $C:=4M$, which do not
+depend on $R$. Let $r\in\left]0,\infty\right[$ and $\theta\in\SS^1$, and set $t:=\tau(r)$. Then
+\[
+\partial_rF(re(\theta))=V(t,\theta)+r\tau'(r)\,\partial_tV(t,\theta)\quad\text{and}\quad
+\partial_\theta F(re(\theta))=r\,\partial_\theta V(t,\theta),
+\]
+so that
+\[
+J_2F(re(\theta))=\big\vert\big(V+r\tau'\partial_tV\big)\land\partial_\theta V\big\vert(t,\theta)\ge m-\vert r\tau'(r)\vert M\ge\frac m2
+\]
+and $\vert\partial_rF(re(\theta))\vert+\frac1r\vert\partial_\theta F(re(\theta))\vert\le2M$. On $B_{r_0}(0)$, $J_2F=J_2A_0\ge m$.
+\end{proof}
+
+\begin{theorem}\label{th:cone}
+Let $f:\RR^2\to\RR^3$ be positively homogeneous of degree one and of class $C^1$ on $\RR^2\setminus\{0\}$, with
+$J_2f(y)>0$ for every $y\in\RR^2\setminus\{0\}$, and let $r\in\left]0,\infty\right[$ be such that $f$ is injective on
+$B_r(0)$. There exist $\delta\in\left]0,\infty\right[$ and $C\in\left[0,\infty\right[$ such that, for every
+$R\in\left]0,\infty\right[$, there exist $r_0\in\left]0,R\right[$ and $F\in C^1(\RR^2;\RR^3)$ with
+\begin{hyproman}
+\item the map $F$ satisfies $F(y)=(y_1,y_2,0)$ for every $y\in B_{r_0}(0)$ and $F=f$ on $\{y\in\RR^2:\ \vert y\vert\ge R\}$;
+\item the inequalities $J_2F(y)\ge\delta$ and $\vert\nabla F(y)\vert\le C$ hold for every $y\in\RR^2$.
+\end{hyproman}
+\end{theorem}
+
+\begin{proof}
+Set $\gamma:=f\circ e:\SS^1\to\RR^3$, so that $f(\rho e(\theta))=\rho\gamma(\theta)$ for every
+$\rho\in\left]0,\infty\right[$ and every $\theta\in\SS^1$.
+
+\smallskip
+We prove that $f$ is injective and that $\gamma(\theta)\ne0$ for every $\theta\in\SS^1$. Let $y,y'\in\RR^2$ with
+$f(y)=f(y')$. For every $\lambda\in\left]0,\infty\right[$, $f(\lambda y)=f(\lambda y')$. For every sufficiently small
+$\lambda\in\left]0,\infty\right[$, $\lambda y,\lambda y'\in B_r(0)$, so that $\lambda y=\lambda y'$, and $y=y'$. Since $f(0)=0$,
+$\gamma(\theta)=f(e(\theta))\ne0$ for every $\theta\in\SS^1$.
+
+\smallskip
+We prove that $q:=\vert\gamma\vert^{-1}\gamma$ is injective and belongs to $\mathcal C$. Set
+$a:=\vert\gamma\vert$. Let $\theta,\theta'\in\SS^1$ with $q(\theta)=q(\theta')$. Then
+\[
+f\Big(\frac{e(\theta)}{a(\theta)}\Big)=q(\theta)=q(\theta')=f\Big(\frac{e(\theta')}{a(\theta')}\Big),
+\]
+so that $\frac{e(\theta)}{a(\theta)}=\frac{e(\theta')}{a(\theta')}$ and $\theta=\theta'$. For every $\rho\in\left]0,\infty\right[$ and
+every $\theta\in\SS^1$, $\partial_\rho f(\rho e(\theta))=\gamma(\theta)$ and $\frac1\rho\partial_\theta f(\rho e(\theta))=\gamma'(\theta)$,
+so that $J_2f>0$ gives
+\[
+0\ne\gamma\land\gamma'=a^2\,q\land q'\qquad\text{on }\SS^1 ,
+\]
+and $q$ is regular.
+
+\smallskip
+By Lemma~\ref{lem:equator}, $e_0\sim q$: there exists $Q\in\mathcal Q$ with $Q(0,\cdot)=e_0$ and $Q(1,\cdot)=q$. Set
+$A_0(y):=(y_1,y_2,0)$ for every $y\in\RR^2$. Then $A_0\circ e=e_0$, and Lemma~\ref{lem:conical} gives the theorem.
+\end{proof}
+
+\begin{remark}\label{rem:linkC}
+The injectivity of $f$ near $0$ is used only through the injectivity of the curve $q$, which allows
+the use of the theorem of Hopf. The proof of \cite[\S4.2]{oah-jpm-arxiv0901} assumed instead that
+the image under $f$ of a disk centred at $0$ is a graph above some plane. This fails in general, for
+instance for the cone over a C-shaped spherical polygon, which is the image of a locally injective
+continuous piecewise affine map.
+\end{remark}
+
+\subsection{Reduction}\label{subsec:bbbreduction}
+Let $S\subset\RR^2$ be a bounded open set and $\psi\in\Affli(S;\RR^3)$.
+
+\smallskip\noindent\emph{A neighbourhood of injectivity.} For every $x\in\RR^2$ and every $r\in\left]0,\infty\right[$
+such that $\psi$ is injective on $B_r(x)$, $\psi$ is locally injective on $B_{r/2}(x)$. Hence there exists an open set
+$U\subset\RR^2$ with $\overline S\subset U$ such that $\psi$ is locally injective on $U$.
+
+\smallskip\noindent\emph{Refinement of the mesh.} Subdividing every triangle of a regular mesh for $\psi$ into four
+triangles by the midpoints of its edges gives a regular mesh for $\psi$ whose triangles have half the diameter. Since
+$\dist(\overline S,\RR^2\setminus U)>0$, finitely many subdivisions give a regular mesh $\{T_i\}_{i\in I_1}$ for $\psi$ such that,
+with
+\[
+I:=\{i\in I_1:\ T_i\cap\overline S\ne\emptyset\},
+\]
+$T_i\subset U$ for every $i\in I$. Set
+\[
+\Omega_0:=\inte\Big(\bigcup_{i\in I}T_i\Big).
+\]
+
+\smallskip\noindent\emph{We prove that $\overline S\subset\Omega_0$.} Let $x\in\overline S$, and let $r\in\left]0,\infty\right[$ be such that
+$\psi$ is injective on $B_r(x)$. Since $\psi=0$ on $\RR^2\setminus\bigcup_{i\in I_1}T_i$, the open set
+$B_r(x)\setminus\bigcup_{i\in I_1}T_i$ is empty, so that $B_r(x)\subset\bigcup_{i\in I_1}T_i$. Since the mesh is finite, there exists
+$r'\in\left]0,r\right]$ such that
+\[
+B_{r'}(x)\subset\bigcup_{i\in I_x}T_i\quad\text{with}\quad I_x:=\{i\in I_1:\ x\in T_i\}\subset I .
+\]
+Hence $x\in\Omega_0$.
+
+\smallskip\noindent\emph{Notation.} Let $i\in I$. The map $\psi$ is affine and locally injective on $\inte T_i\subset U$, so
+that its gradient $\xi_i\in\MM^{3\times2}$ on $\inte T_i$ is injective. Set
+\begin{equation}\label{eq:delta1}
+\delta_1:=\min_{i\in I}\vert\xi_{i,1}\land\xi_{i,2}\vert>0 ,
+\end{equation}
+let $\mathcal E$ be the set of the segments $T_i\cap T_j$ with $i,j\in I$ and $i\ne j$ which are edges of $T_i$, and let
+$\mathcal V$ be the set of the vertices of the triangles of $\{T_i\}_{i\in I}$ which belong to $\Omega_0$. For every
+$\sigma\in\mathcal E$, denote by $\sigma^\circ$ the segment $\sigma$ without its endpoints. Then
+\begin{equation}\label{eq:Omegadec}
+\Omega_0=\bigcup_{i\in I}\inte T_i\ \cup\ \bigcup_{\sigma\in\mathcal E}\sigma^\circ\ \cup\ \mathcal V .
+\end{equation}
+
+\subsection{Smoothing of the edges}\label{subsec:edges}
+\smallskip\noindent\emph{Local form along an edge.} Let $\sigma\in\mathcal E$, and let $i,j\in I$ with $i\ne j$ be such that
+$\sigma=T_i\cap T_j$. Let $s^-,s^+\in\RR^2$ be the endpoints of $\sigma$ and $\ell_\sigma:=\vert s^+-s^-\vert$.
+Let $e_1^\sigma:=\ell_\sigma^{-1}(s^+-s^-)$, let $e_2^\sigma\in\RR^2$ be the unit vector orthogonal to $e_1^\sigma$ pointing into
+$T_i$, and, for every $(x_1,x_2)\in\RR^2$, write $[x_1,x_2]_\sigma:=s^-+x_1e_1^\sigma+x_2e_2^\sigma$. Set
+\[
+\xi^1:=\xi_ie_1^\sigma=\xi_je_1^\sigma\quad\xi^2_i:=\xi_ie_2^\sigma\quad\text{and}\quad\xi^2_j:=\xi_je_2^\sigma .
+\]
+Then for every $[x_1,x_2]_\sigma\in T_i\cup T_j$
+\begin{equation}\label{eq:edgeform}
+\psi([x_1,x_2]_\sigma)=\psi(s^-)+x_1\xi^1+\eta_\sigma(x_2)\quad\text{where}\quad
+\eta_\sigma(r):=\begin{cases}r\xi^2_i&\text{if }r\in\left[0,\infty\right[,\\ r\xi^2_j&\text{if }r\in\left]-\infty,0\right[.\end{cases}
+\end{equation}
+
+\smallskip\noindent\emph{Absence of folds.} Set $n^+:=\xi^1\land\xi^2_i$ and $n^-:=\xi^1\land\xi^2_j$. Since $(e_1^\sigma,e_2^\sigma)$ is
+orthonormal, \eqref{eq:delta1} gives $\vert n^+\vert\ge\delta_1$ and $\vert n^-\vert\ge\delta_1$. We prove that
+$n^-\ne-\kappa n^+$ for every $\kappa\in\left]0,\infty\right[$. Assume that $n^-=-\kappa n^+$ for some
+$\kappa\in\left]0,\infty\right[$. Then $\xi^1\land(\xi^2_j+\kappa\xi^2_i)=0$, so that $\xi^2_j=-\kappa\xi^2_i+\alpha\xi^1$ for some
+$\alpha\in\RR$. Let $x_1\in\left]0,\ell_\sigma\right[$. By \eqref{eq:edgeform}, for every sufficiently small
+$r\in\left]0,\infty\right[$, the distinct points
+\[
+[x_1,-r]_\sigma\in T_j\quad\text{and}\quad[x_1-\alpha r,\kappa r]_\sigma\in T_i
+\]
+have the same image under $\psi$, which contradicts the local injectivity of $\psi$ at $[x_1,0]_\sigma$. Hence
+\begin{equation}\label{eq:nu}
+\nu_\sigma:=\frac{n^+}{\vert n^+\vert}+\frac{n^-}{\vert n^-\vert}\ne0\quad
+\mu_\sigma:=\min\{\langle n^+,\nu_\sigma\rangle,\langle n^-,\nu_\sigma\rangle\}>0\quad\text{and}\quad\langle\nu_\sigma,\xi^1\rangle=0 .
+\end{equation}
+
+\smallskip\noindent\emph{Profiles.} Define $g:[-1,1]\to[0,1]$ by $g(-1):=0$ and $g(r):=\exp\frac{2(r-1)}{r+1}$ for every $r\in\left]-1,1\right]$.
+Then $g\in C^1([-1,1])$, $g'(-1)=0$, $g(1)=1$ and for every $r\in\left]-1,1\right]$
+\[
+g'(r)=\frac4{(r+1)^2}\,g(r)\quad\text{and}\quad(\log g')'(r)=\frac{2(1-r)}{(1+r)^2}\ge0 .
+\]
+Hence $g'$ is nondecreasing on $[-1,1]$, $g'\le g'(1)=1$, and $g'(r)\ge g'(0)=4e^{-2}$ for every $r\in[0,1]$, so that for
+every $r\in[-1,1]$
+\[
+g'(r)+g'(-r)\ge4e^{-2}.
+\]
+Set $\beta_\sigma:=\vert\xi^2_i\vert+\vert\xi^2_j\vert$, and define $G_\sigma:\RR\to\RR^3$ by
+\[
+G_\sigma(r):=\begin{cases}\eta_\sigma(r)&\text{if }r\in\RR\setminus[-1,1],\\ g(r)\xi^2_i-g(-r)\xi^2_j&\text{if }r\in[-1,1].\end{cases}
+\]
+\begin{figure}[t]
+\centering
+\input{figures/edge}
+\caption{Smoothing of an edge $\sigma\in\mathcal E$, in the plane spanned by $\xi^2_i$ and $\xi^2_j$: the corner
+$\eta_\sigma$ (dashed) and the curve $G_\sigma$, which coincide on $\RR\setminus[-1,1]$.}
+\label{fig:edge}
+\end{figure}
+The values and the derivatives of the two expressions coincide at $r=\pm1$ (Figure~\ref{fig:edge}), so that $G_\sigma\in C^1(\RR;\RR^3)$ and
+$G'_\sigma(r)=g'(r)\xi^2_i+g'(-r)\xi^2_j$ for every $r\in[-1,1]$. For every $r\in\RR$
+\begin{equation}\label{eq:Gbounds}
+\vert G'_\sigma(r)\vert\le\beta_\sigma\quad\vert G_\sigma(r)-rG'_\sigma(r)\vert\le2\beta_\sigma\quad\text{and}\quad
+\vert G_\sigma(r)-\eta_\sigma(r)\vert\le2\beta_\sigma .
+\end{equation}
+
+\smallskip\noindent\emph{Widths.} Define
+$\varrho:[0,\infty[\to[0,\infty[$ by $\varrho(\varsigma):=\int_0^\varsigma(1-\chi(t-1))\,dt$ for every $\varsigma\in[0,\infty[$.
+Then $\varrho$ is concave, $0\le\varrho'\le1$, $\varrho(\varsigma)=\varsigma$ for every $\varsigma\in[0,1]$, $\varrho(\varsigma)\le\min\{\varsigma,2\}$
+for every $\varsigma\in[0,\infty[$, and $\varrho$ is constant on $[2,\infty[$. By concavity, for every $d\in[0,\infty[$, the
+function $\varepsilon'\mapsto\varepsilon'\varrho(\frac d{\varepsilon'})$ is nondecreasing on $\left]0,\infty\right[$. Let
+$c\in\left]0,\infty\right[$. For every $\varepsilon'\in\left]0,\frac{\ell_\sigma}4\right[$ and every $x_1\in\left]0,\ell_\sigma\right[$, set
+\[
+d_\sigma(x_1):=\min\{x_1,\ell_\sigma-x_1\}\quad\text{and}\quad
+f^\sigma_{\varepsilon'}(x_1):=c\,\varepsilon'\varrho\Big(\frac{d_\sigma(x_1)}{\varepsilon'}\Big).
+\]
+Then $f^\sigma_{\varepsilon'}\in C^1(\left]0,\ell_\sigma\right[)$, since it is constant near $\frac{\ell_\sigma}2$, and, for all
+$\varepsilon',\varepsilon''\in\left]0,\frac{\ell_\sigma}4\right[$ with $\varepsilon''\le\varepsilon'$ and every $x_1\in\left]0,\ell_\sigma\right[$
+\begin{equation}\label{eq:widths}
+\begin{aligned}
+&0<f^\sigma_{\varepsilon'}(x_1)\le\min\{c\,d_\sigma(x_1),\,2c\varepsilon'\}\quad\text{and}\quad\vert(f^\sigma_{\varepsilon'})'(x_1)\vert\le c,\\
+&f^\sigma_{\varepsilon'}(x_1)=c\,d_\sigma(x_1)\ \text{ if }d_\sigma(x_1)\le\varepsilon'\quad\text{and}\quad
+f^\sigma_{\varepsilon''}(x_1)\le f^\sigma_{\varepsilon'}(x_1).
+\end{aligned}
+\end{equation}
+
+\smallskip\noindent\emph{Choice of the constants.} Let $\alpha_{\min}>0$ be the smallest angle of the triangles of the
+family $\{T_i\}_{i\in I}$, and let $c_0\in\left]0,\infty\right[$ be the constant given in the proof of \ref{edge:inj} below, which
+depends only on $\psi$ and on the mesh. Let $c\in\left]0,c_0\right]$ be such that $\arctan c<\frac{\alpha_{\min}}3$ and, for
+every $\sigma\in\mathcal E$
+\[
+2c\beta_\sigma^2\vert\nu_\sigma\vert\le2e^{-2}\mu_\sigma .
+\]
+For every $\sigma\in\mathcal E$, define the open rhombus
+\[
+R_\sigma:=\left\{[x_1,x_2]_\sigma:\ x_1\in\left]0,\ell_\sigma\right[\ \ \vert x_2\vert<c\,d_\sigma(x_1)\right\}.
+\]
+Let $\sigma\in\mathcal E$. Since the base angles $\arctan c$ of $R_\sigma$ are smaller than the angles of $T_i$ and $T_j$,
+$R_\sigma\subset\inte(T_i\cup T_j)$, and $\overline{R_\sigma}$ contains no vertex other than $s^-$ and $s^+$. Let
+$\sigma,\sigma'\in\mathcal E$ with $\sigma\ne\sigma'$. If $R_\sigma\cap R_{\sigma'}\ne\emptyset$, then $\sigma$ and $\sigma'$ are edges of a
+common triangle and have a common vertex, and $R_\sigma$ and $R_{\sigma'}$ lie near this vertex in the sectors of
+half-angle $\arctan c$ around $\sigma$ and $\sigma'$. Since $\alpha_{\min}>2\arctan c$, these sectors are disjoint. Hence
+$R_\sigma\cap R_{\sigma'}=\emptyset$.
+
+For every $s\in\mathcal V$, set
+\[
+I_s:=\{i\in I:\ s\in T_i\}\quad\text{and}\quad\mathcal E_s:=\{\sigma\in\mathcal E:\ s\in\sigma\}.
+\]
+Since $\mathcal V$ is finite, there exists
+$\varepsilon_1\in\left]0,\min_{\sigma\in\mathcal E}\frac{\ell_\sigma}4\right[$ such that for all $s,s'\in\mathcal V$ with $s\ne s'$ and every
+$\sigma\in\mathcal E\setminus\mathcal E_s$
+\begin{equation}\label{eq:eps1}
+B_{\varepsilon_1}(s)\subset\Omega_0\cap\bigcup_{i\in I_s}T_i,\quad B_{\varepsilon_1}(s)\cap B_{\varepsilon_1}(s')=\emptyset\quad\text{and}\quad
+B_{\varepsilon_1}(s)\cap R_\sigma=\emptyset ,
+\end{equation}
+and $\psi$ is injective on $B_{\varepsilon_1}(s)$ for every $s\in\mathcal V$. For every $n\in\NN^\ast$, set $\varepsilon_n:=\frac{\varepsilon_1}n$ (Figure~\ref{fig:vertex}).
+
+\begin{figure}[t]
+\centering
+\input{figures/vertex}
+\caption{Neighbourhood of a vertex $s\in\mathcal V$: the segments of $\mathcal E_s$, the rhombi $R_\sigma$ (dotted), the
+bands $U^\sigma_n\subset R_\sigma$ (blue) and the disks $B_{\varepsilon_n}(s)\subset B_{\varepsilon_1}(s)$.}
+\label{fig:vertex}
+\end{figure}
+
+\smallskip\noindent\emph{Definition of $\hat\phi_n$.} For every $\sigma\in\mathcal E$ and every $n\in\NN^\ast$, set
+$f^\sigma_n:=f^\sigma_{\varepsilon_n}$
+\[
+U^\sigma_n:=\left\{[x_1,x_2]_\sigma:\ x_1\in\left]0,\ell_\sigma\right[\ \ \vert x_2\vert<f^\sigma_n(x_1)\right\}\subset R_\sigma ,
+\]
+and for every $x_1\in\left]0,\ell_\sigma\right[$ and every $x_2\in\RR$
+\[
+\Phi^\sigma_n([x_1,x_2]_\sigma):=\psi(s^-)+x_1\xi^1+f^\sigma_n(x_1)\,G_\sigma\Big(\frac{x_2}{f^\sigma_n(x_1)}\Big).
+\]
+Let $n\in\NN^\ast$. Since $U^\sigma_n\subset R_\sigma$ for every $\sigma\in\mathcal E$ and the rhombi of the family
+$\{R_\sigma\}_{\sigma\in\mathcal E}$ are pairwise disjoint, the map $\hat\phi_n:\Omega_0\to\RR^3$ is well defined by
+\[
+\hat\phi_n:=\Phi^\sigma_n\ \text{ on }U^\sigma_n\text{ for every }\sigma\in\mathcal E\quad\text{and}\quad
+\hat\phi_n:=\psi\ \text{ on }\Omega_0\setminus U_n\quad\text{where}\quad U_n:=\bigcup_{\sigma\in\mathcal E}U^\sigma_n .
+\]
+
+\smallskip\noindent\emph{Properties of $\hat\phi_n$.} For every $n\in\NN^\ast$:
+\begin{hyproman}
+\item\label{edge:C1} the map $\hat\phi_n$ is continuous on $\Omega_0$ and of class $C^1$ on $\Omega_0\setminus\mathcal V$;
+\item\label{edge:jac} the inequality $J_2\hat\phi_n(x)\ge\delta_2$ holds for every $x\in\Omega_0\setminus\mathcal V$, where
+\[
+\delta_2:=\min\Big\{\delta_1,\ \min_{\sigma\in\mathcal E}\frac{2e^{-2}\mu_\sigma}{\vert\nu_\sigma\vert}\Big\};
+\]
+\item\label{edge:bound} there exists $C_0\in\left[0,\infty\right[$, independent of $n$, such that
+$\vert\nabla\hat\phi_n(x)\vert\le C_0$ for every $x\in\Omega_0\setminus\mathcal V$, and for every $x\in\Omega_0$
+\[
+\vert\hat\phi_n(x)-\psi(x)\vert\le4c\varepsilon_n\max_{\sigma\in\mathcal E}\beta_\sigma ;
+\]
+moreover, $\vert U_n\vert\le4c\varepsilon_n\sum_{\sigma\in\mathcal E}\ell_\sigma$;
+\item\label{edge:stat} for every $s\in\mathcal V$, $\hat\phi_n=\hat\phi_1$ on $B_{\varepsilon_n}(s)$, and for every
+$\lambda\in\left]0,\infty\right[$ and every $y\in\RR^2$ with $\vert y\vert<\varepsilon_1$ and $\vert\lambda y\vert<\varepsilon_1$
+\[
+\hat\phi_1(s+\lambda y)-\psi(s)=\lambda\big(\hat\phi_1(s+y)-\psi(s)\big);
+\]
+\item\label{edge:inj} for every $s\in\mathcal V$, $\hat\phi_1$ is injective on $B_{\varepsilon_1}(s)$.
+\end{hyproman}
+
+\smallskip\noindent\emph{Proof of \ref{edge:C1}.} Let $n\in\NN^\ast$, $\sigma\in\mathcal E$ and $i,j\in I$ with $i\ne j$ and
+$\sigma=T_i\cap T_j$. Since $G_\sigma=\eta_\sigma$ on
+$\RR\setminus[-1,1]$ and $\eta_\sigma$ is positively homogeneous of degree one, \eqref{eq:edgeform} gives
+\[
+\Phi^\sigma_n=\psi\qquad\text{on }\left\{[x_1,x_2]_\sigma\in T_i\cup T_j:\ x_1\in\left]0,\ell_\sigma\right[\right\}\setminus U^\sigma_n .
+\]
+The map $\Phi^\sigma_n$ is of class $C^1$ on $\{[x_1,x_2]_\sigma:\ x_1\in\left]0,\ell_\sigma\right[\ \ x_2\in\RR\}$, and
+$\overline{U^\sigma_n}$ meets the boundary of this strip only at $s^-$ and $s^+$. Since $\sigma^\circ\subset U^\sigma_n$, \eqref{eq:Omegadec}
+gives $\hat\phi_n\in C^1(\Omega_0\setminus\mathcal V;\RR^3)$. By \eqref{eq:Gbounds} and \eqref{eq:widths}, for
+every $[x_1,x_2]_\sigma\in U^\sigma_n$
+\[
+\vert\Phi^\sigma_n([x_1,x_2]_\sigma)-\psi([x_1,x_2]_\sigma)\vert\le2\beta_\sigma f^\sigma_n(x_1)\le2c\beta_\sigma d_\sigma(x_1),
+\]
+so that $\hat\phi_n$ is continuous at every point of $\mathcal V$.
+
+\smallskip\noindent\emph{Proof of \ref{edge:jac} and \ref{edge:bound}.} Let $n\in\NN^\ast$. For every $i\in I$, $\nabla\hat\phi_n=\xi_i$ and $J_2\hat\phi_n\ge\delta_1$ on $\inte T_i\setminus U_n$. Let
+$\sigma\in\mathcal E$ and $[x_1,x_2]_\sigma\in U^\sigma_n$, and set $r:=\frac{x_2}{f^\sigma_n(x_1)}\in\left]-1,1\right[$. In the
+orthonormal coordinates $(x_1,x_2)$
+\[
+\partial_{x_1}\Phi^\sigma_n=\xi^1+(f^\sigma_n)'(x_1)\big(G_\sigma(r)-rG'_\sigma(r)\big)\quad\text{and}\quad
+\partial_{x_2}\Phi^\sigma_n=G'_\sigma(r).
+\]
+By \eqref{eq:Gbounds} and \eqref{eq:widths}, these derivatives are bounded independently of $n$, and
+\[
+\vert\Phi^\sigma_n-\psi\vert=f^\sigma_n(x_1)\vert G_\sigma(r)-\eta_\sigma(r)\vert\le4c\varepsilon_n\beta_\sigma
+\quad\text{and}\quad\vert U^\sigma_n\vert=2\int_0^{\ell_\sigma}f^\sigma_n(x_1)\,dx_1\le4c\varepsilon_n\ell_\sigma .
+\]
+Moreover
+\[
+\partial_{x_1}\Phi^\sigma_n\land\partial_{x_2}\Phi^\sigma_n=g'(r)\,n^++g'(-r)\,n^-
++(f^\sigma_n)'(x_1)\big(G_\sigma(r)-rG'_\sigma(r)\big)\land G'_\sigma(r),
+\]
+so that, by \eqref{eq:nu}, \eqref{eq:Gbounds}, \eqref{eq:widths} and the choice of $c$
+\begin{equation}\label{eq:bandjac}
+\big\langle\partial_{x_1}\Phi^\sigma_n\land\partial_{x_2}\Phi^\sigma_n,\nu_\sigma\big\rangle
+\ge\p{g'(r)+g'(-r)}\mu_\sigma-2c\beta_\sigma^2\vert\nu_\sigma\vert\ge2e^{-2}\mu_\sigma .
+\end{equation}
+Since $J_2$ does not depend on the orthonormal frame, $J_2\Phi^\sigma_n([x_1,x_2]_\sigma)\ge\frac{2e^{-2}\mu_\sigma}{\vert\nu_\sigma\vert}$.
+
+\smallskip\noindent\emph{Proof of \ref{edge:stat}.} Let $n\in\NN^\ast$, $s\in\mathcal V$ and $\sigma\in\mathcal E_s$.
+Exchanging $s^-$ and $s^+$ replaces $x_1$ by $\ell_\sigma-x_1$ and leaves the construction unchanged. Assume from now on
+that $s=s^-$. For every $[x_1,x_2]_\sigma\in B_{\varepsilon_n}(s)$ with $x_1\in\left]0,\ell_\sigma\right[$, $d_\sigma(x_1)=x_1<\varepsilon_n$,
+and \eqref{eq:widths} gives $f^\sigma_n(x_1)=c\,x_1=f^\sigma_1(x_1)$. By \eqref{eq:eps1}, $B_{\varepsilon_1}(s)\cap R_{\sigma'}=\emptyset$ for every
+$\sigma'\in\mathcal E\setminus\mathcal E_s$. Hence $\hat\phi_n=\hat\phi_1$ on $B_{\varepsilon_n}(s)$. For every $y=y_1e^\sigma_1+y_2e^\sigma_2$ with
+$\vert y\vert<\varepsilon_1$ and $y_1>0$
+\[
+\Phi^\sigma_1(s+y)=\psi(s)+y_1\xi^1+c\,y_1G_\sigma\Big(\frac{y_2}{c\,y_1}\Big),
+\]
+which is positively homogeneous of degree one in $y$, and $U^\sigma_1\cap B_{\varepsilon_1}(s)$ is the intersection of
+$B_{\varepsilon_1}(s)$ with a cone of vertex $s$. Outside the rhombi, $\hat\phi_1=\psi$ is affine on each sector of
+$B_{\varepsilon_1}(s)$ bounded by two consecutive segments of $\mathcal E_s$. This gives the homogeneity.
+
+\smallskip\noindent\emph{Proof of \ref{edge:inj}.} We prove that there exists $c_0\in\left]0,\infty\right[$, depending only on
+$\psi$ and on the mesh, such that \ref{edge:inj} holds whenever $c\in\left]0,c_0\right]$. Let $s\in\mathcal V$. Translating,
+we assume that $s=0$ and $\psi(s)=0$, so that $\mathcal E_0=\mathcal E_s$. Let $r\in\left]0,\varepsilon_1\right[$, and define
+$\Gamma,\hat\Gamma:\SS^1\to\RR^3$ and $\varpi:\RR^3\setminus\{0\}\to\SS^2$ by
+\[
+\Gamma(\omega):=\psi(re(\omega))\quad\hat\Gamma(\omega):=\hat\phi_1(re(\omega))\quad\text{and}\quad\varpi(v):=\frac v{\vert v\vert}.
+\]
+By \ref{edge:stat}, it suffices to prove that $\hat\Gamma(\omega)\ne0$ for every $\omega\in\SS^1$ and that
+$\varpi\circ\hat\Gamma$ is injective. Indeed, two points of $B_{\varepsilon_1}(0)\setminus\{0\}$ with the same image then have
+the same polar angle and, by homogeneity, the same radius, and $0$ is the only point mapped to $0$.
+
+\smallskip
+\emph{(a) Comparison with $\psi$.} Since $\psi$ is injective and positively homogeneous of degree one on
+$B_{\varepsilon_1}(0)$, $\Gamma(\omega)\ne0$ for every $\omega\in\SS^1$ and $\varpi\circ\Gamma$ is injective. Set
+\[
+m_1:=\frac1r\min_{\omega\in\SS^1}\vert\Gamma(\omega)\vert\quad\text{and}\quad C_1:=2\max_{\sigma\in\mathcal E}\beta_\sigma ,
+\]
+which do not depend on $r$ by homogeneity, and $m_1>0$. For every $\sigma\in\mathcal E_0$, let $\omega_\sigma\in\SS^1$ be the
+direction of $\sigma$, and set
+\[
+A:=\left\{\omega\in\SS^1:\ \exists\sigma\in\mathcal E_0\quad\vert\omega-\omega_\sigma\vert_{\SS^1}<\arctan c\right\}.
+\]
+Then $\hat\Gamma=\Gamma$ on $\SS^1\setminus A$. Let $\omega\in A$ and $\sigma\in\mathcal E_0$ with
+$\vert\omega-\omega_\sigma\vert_{\SS^1}<\arctan c$. By \eqref{eq:Gbounds} and $f^\sigma_1(x_1)=cx_1\le cr$
+\[
+\vert\hat\Gamma(\omega)-\Gamma(\omega)\vert=f^\sigma_1\vert G_\sigma-\eta_\sigma\vert\le C_1c\,r .
+\]
+If $C_1c\le\frac{m_1}2$, then for every $\omega\in\SS^1$
+\begin{equation}\label{eq:varpiclose}
+\vert\hat\Gamma(\omega)\vert\ge\frac{m_1r}2\quad\text{and}\quad\vert\varpi(\hat\Gamma(\omega))-\varpi(\Gamma(\omega))\vert\le\frac{2C_1c}{m_1}.
+\end{equation}
+
+\smallskip
+\emph{(b) Windows.} Let $\beta_0\in\left]0,\frac{\alpha_{\min}}3\right[$ and, for every $\sigma\in\mathcal E_0$, set
+$\mathcal W_\sigma:=\{\omega\in\SS^1:\ \vert\omega-\omega_\sigma\vert_{\SS^1}\le\beta_0\}$. Let $\sigma\in\mathcal E_0$ and $i,j\in I$ with
+$i\ne j$ and $\sigma=T_i\cap T_j$. Then $re(\omega)\in T_i\cup T_j$ for every
+$\omega\in\mathcal W_\sigma$. For every map $F:\RR^2\to\RR^3$ positively homogeneous of degree one and of class $C^1$ on
+$\RR^2\setminus\{0\}$, the Euler identity $F(re(\omega))=r\nabla F(re(\omega))e(\omega)$ gives, with
+$\Gamma_F(\omega):=F(re(\omega))$ for every $\omega\in\SS^1$
+\[
+\Gamma_F\land\Gamma'_F=r^2\,(\partial_1F\land\partial_2F)(re(\cdot))\qquad\text{on }\SS^1 .
+\]
+In the frame $(e^\sigma_1,e^\sigma_2)$, $\partial_{x_1}\hat\phi_1\land\partial_{x_2}\hat\phi_1$ equals $n^+$ or $n^-$ outside $U^\sigma_1$,
+and satisfies \eqref{eq:bandjac} in $U^\sigma_1$. Hence $\det(\hat\Gamma,\hat\Gamma',\nu_\sigma)$ does not vanish and has a
+constant sign on $\mathcal W_\sigma$. Let $P:\RR^3\to\RR^3$ be the orthogonal projection onto $\nu_\sigma^\perp$, and
+$w:=P\circ\hat\Gamma$. Then $\det(w,w',\nu_\sigma)=\det(\hat\Gamma,\hat\Gamma',\nu_\sigma)$ on $\mathcal W_\sigma$, so that the polar
+angle of $w$ in the plane $\nu_\sigma^\perp$ is strictly monotone on $\mathcal W_\sigma$. By \eqref{eq:nu}, $P\xi^1=\xi^1$. Set
+$C_2:=\vert\xi^1\vert+\vert\xi^2_i\vert+\vert\xi^2_j\vert$. For every $\omega\in\mathcal W_\sigma$
+\[
+\vert\Gamma(\omega)-r\xi^1\vert\le C_2\beta_0r\quad\text{and}\quad\vert w(\omega)-r\xi^1\vert\le r(C_2\beta_0+C_1c).
+\]
+Choose $\beta_0$, and then $c$, such that $C_2\beta_0+C_1c\le\frac{\vert\xi^1\vert}2$ for every $\sigma\in\mathcal E$. Then $w$
+takes its values in the disk of the plane $\nu_\sigma^\perp$ of centre $r\xi^1$ and radius $\frac r2\vert\xi^1\vert$, which does
+not contain $0$. Hence the polar angle of $w$ varies by less than $\pi$ on $\mathcal W_\sigma$ and is injective there. Let
+$\omega,\omega'\in\mathcal W_\sigma$ with $\varpi(\hat\Gamma(\omega))=\varpi(\hat\Gamma(\omega'))$. Then $w(\omega)$ and $w(\omega')$ are
+positive multiples of each other, so that $\omega=\omega'$.
+
+\smallskip
+\emph{(c) Gluing.} By compactness of $\SS^1$ and injectivity of $\varpi\circ\Gamma$, there exists
+$d_0\in\left]0,\infty\right[$, independent of $r$, such that for all $\omega,\omega'\in\SS^1$ with
+$\vert\omega-\omega'\vert_{\SS^1}\ge\frac{\beta_0}2$
+\[
+\vert\varpi(\Gamma(\omega))-\varpi(\Gamma(\omega'))\vert\ge d_0 .
+\]
+Choose $c$ such that moreover $\frac{4C_1c}{m_1}<d_0$ and $\arctan c<\frac{\beta_0}2$. Let $\omega,\omega'\in\SS^1$ with
+$\omega\ne\omega'$.
+\begin{itemize}
+\item If $\vert\omega-\omega'\vert_{\SS^1}\ge\frac{\beta_0}2$, then, by \eqref{eq:varpiclose},
+$\vert\varpi(\hat\Gamma(\omega))-\varpi(\hat\Gamma(\omega'))\vert\ge d_0-\frac{4C_1c}{m_1}>0$.
+\item If $\vert\omega-\omega'\vert_{\SS^1}<\frac{\beta_0}2$ and $\{\omega,\omega'\}\cap A\ne\emptyset$, there exists $\sigma\in\mathcal E_0$ with
+$\omega,\omega'\in\mathcal W_\sigma$, since $\arctan c+\frac{\beta_0}2<\beta_0$, and (b) applies.
+\item If $\omega,\omega'\in\SS^1\setminus A$, then $\hat\Gamma(\omega)=\Gamma(\omega)$ and $\hat\Gamma(\omega')=\Gamma(\omega')$, and $\varpi\circ\Gamma$ is injective.
+\end{itemize}
+The conditions imposed on $c$ in (a)--(c) depend only on $\psi$ and on the mesh, and there are finitely many of them,
+since $\mathcal V$ and $\mathcal E$ are finite. Hence there exists $c_0\in\left]0,\infty\right[$ such that every
+$c\in\left]0,c_0\right]$ satisfies all of them.
+
+\subsection{Smoothing of the vertices and proof of Theorem~\ref{th:bbb}}\label{subsec:vertices}
+\smallskip\noindent\emph{Step 1.} Conical models. Let $s\in\mathcal V$ and set $\rho_0:=\frac{\varepsilon_1}2$. Define
+$f_s:\RR^2\to\RR^3$ by $f_s(0):=0$ and for every $u\in\RR^2\setminus\{0\}$
+\[
+f_s(u):=\frac{\vert u\vert}{\rho_0}\Big(\hat\phi_1\Big(s+\rho_0\frac u{\vert u\vert}\Big)-\psi(s)\Big).
+\]
+By \ref{edge:stat}, $f_s$ is positively homogeneous of degree one and $f_s(u)=\hat\phi_1(s+u)-\psi(s)$ for every
+$u\in B_{\varepsilon_1}(0)$. By \ref{edge:C1}, \ref{edge:jac} and~\ref{edge:inj}, $f_s$ is of class $C^1$ on
+$B_{\varepsilon_1}(0)\setminus\{0\}$ with $J_2f_s\ge\delta_2$ there, hence on $\RR^2\setminus\{0\}$ by homogeneity, and $f_s$ is
+injective on $B_{\varepsilon_1}(0)$. Theorem~\ref{th:cone} with $R:=\rho_0$ gives $\beta_s\in\left]0,\infty\right[$ and
+$F_s\in C^1(\RR^2;\RR^3)$ such that $F_s=f_s$ on $\{u\in\RR^2:\ \vert u\vert\ge\rho_0\}$, $J_2F_s\ge\beta_s$ on $\RR^2$ and
+$\sup_{u\in\RR^2}\vert\nabla F_s(u)\vert<\infty$.
+
+\smallskip\noindent\emph{Step 2.} Definition of $\phi_n$. For every $n\in\NN^\ast$, define $\phi_n:\Omega_0\to\RR^3$ by
+\[
+\phi_n(x):=\begin{cases}
+\psi(s)+\frac1nF_s\big(n(x-s)\big)&\text{if }x\in B_{\varepsilon_n}(s)\text{ for some }s\in\mathcal V,\\
+\hat\phi_n(x)&\text{otherwise}.
+\end{cases}
+\]
+Let $n\in\NN^\ast$, $s\in\mathcal V$ and $x\in B_{\varepsilon_n}(s)$ with $\vert x-s\vert\ge\frac{\varepsilon_n}2$. Then
+$\vert n(x-s)\vert\ge\rho_0$, and the homogeneity of $f_s$ and \ref{edge:stat} give
+\[
+\psi(s)+\tfrac1nF_s(n(x-s))=\psi(s)+f_s(x-s)=\hat\phi_1(x)=\hat\phi_n(x).
+\]
+Hence $\phi_n=\hat\phi_n$ on a neighbourhood of $\partial B_{\varepsilon_n}(s)$ for every $s\in\mathcal V$, and
+$\phi_n\in C^1(\Omega_0;\RR^3)$.
+
+\smallskip\noindent\emph{Step 3.} We prove that, with
+$\delta:=\min\{\delta_2,\min_{s\in\mathcal V}\beta_s\}>0$, for every $n\in\NN^\ast$, $J_2\phi_n\ge\delta$ on $\Omega_0$, and that
+$\phi_n\to\psi$ in $W^{1,p}(\Omega_0;\RR^3)$. Let $n\in\NN^\ast$. For every $s\in\mathcal V$ and every $x\in B_{\varepsilon_n}(s)$,
+$\nabla\phi_n(x)=\nabla F_s(n(x-s))$, so that $J_2\phi_n(x)\ge\beta_s$. With \ref{edge:jac}, $J_2\phi_n\ge\delta$ on
+$\Omega_0$. By \ref{edge:bound} and Step~1, there exists $C_3\in\left[0,\infty\right[$ such that $\vert\nabla\phi_n(x)\vert\le C_3$ for every
+$n\in\NN^\ast$ and a.e. $x\in\Omega_0$. Moreover, for every $n\in\NN^\ast$, every $s\in\mathcal V$ and every
+$x\in B_{\varepsilon_n}(s)$
+\[
+\vert\phi_n(x)-\psi(x)\vert\le\frac1n\sup_{u\in B_{\varepsilon_1}(0)}\vert F_s(u)\vert+\vert\psi(s)-\psi(x)\vert .
+\]
+Hence $\lim_{n\to\infty}\sup_{x\in\Omega_0}\vert\phi_n(x)-\psi(x)\vert=0$. Moreover, for every $n\in\NN^\ast$, $\nabla\phi_n=\nabla\psi$ a.e. on $\Omega_0\setminus\big(U_n\cup\bigcup_{s\in\mathcal V}B_{\varepsilon_n}(s)\big)$, and
+\[
+\lim_{n\to\infty}\Big\vert U_n\cup\bigcup_{s\in\mathcal V}B_{\varepsilon_n}(s)\Big\vert=0 .
+\]
+Hence $\lim_{n\to\infty}\Vert\nabla\phi_n-\nabla\psi\Vert_{L^p(\Omega_0;\MM^{3\times2})}=0$.
+
+\smallskip\noindent\emph{Step 4.} Definition of $\psi_n$. Let $\chi_0\in C^\infty_c(\Omega_0;[0,1])$ be equal to $1$ on a
+neighbourhood of $\overline S$. For every $n\in\NN^\ast$, define $\psi_n:\RR^2\to\RR^3$ by $\psi_n:=\chi_0\phi_n$ on
+$\Omega_0$ and $\psi_n:=0$ on $\RR^2\setminus\Omega_0$. Then $\psi_n\in C^1(\RR^2;\RR^3)$ has compact support, hence is
+Lipschitz, $\psi_n=\phi_n$ on $S$, and $\nabla\psi_n(\overline S)\subset\MM_\delta$. By Step~3, the sequence
+$\{\psi_{n+1}\}_{n\in\NN}$ satisfies Theorem~\ref{th:bbb}. \qed

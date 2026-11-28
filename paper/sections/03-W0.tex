@@ -1,0 +1,63 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The function \texorpdfstring{$W_0$}{W0}}\label{sec:W0}
+\begin{lemma}\label{lem:W0}
+Let $W:\MM^{3\times3}\to[0,\infty]$ be continuous and satisfy \ref{H1}, \ref{H2} and \ref{H3}.
+\begin{hyproman}
+\item\label{W0:coer} There exists $c\in\left]0,\infty\right[$ such that $W_0(\xi)\ge c\vert\xi\vert^p$ for every
+$\xi\in\MM^{3\times2}$.
+\item\label{W0:cont} The function $W_0$ is continuous.
+\item\label{W0:infty} For every $\xi\in\MM^{3\times2}$, $W_0(\xi)<\infty$ if and only if $\xi\in\MM_\ast$.
+\item\label{W0:growth} For every $\alpha\in\left]0,\infty\right[$, there exists $c_\alpha\in\left]0,\infty\right[$ such that
+for every $\xi\in\MM_\alpha$
+\[
+W_0(\xi)\le c_\alpha\p{1+\vert\xi\vert^p}.
+\]
+\end{hyproman}
+\end{lemma}
+
+\begin{proof}
+Let $C$ be the constant of \ref{H1}.
+
+\ref{W0:coer} Let $\xi\in\MM^{3\times2}$. By \ref{H1} and \eqref{eq:det-join}, for every $\zeta\in\RR^3$
+\[
+W(\xi\mid\zeta)\ge C\vert(\xi\mid\zeta)\vert^p\ge C\vert\xi\vert^p .
+\]
+Taking the infimum over all $\zeta\in\RR^3$ gives \ref{W0:coer} with $c:=C$.
+
+\smallskip
+\ref{W0:cont} For every $\zeta\in\RR^3$, the function $\xi\mapsto W(\xi\mid\zeta)$ is continuous. Hence
+$W_0$ is upper semicontinuous, as an infimum of continuous functions. We prove that $W_0$ is lower
+semicontinuous. Let $\xi\in\MM^{3\times2}$ and $\{\xi_n\}_{n\in\NN}\subset\MM^{3\times2}$ with
+$\lim_{n\to\infty}\xi_n=\xi$. If $\liminf_{n\to\infty}W_0(\xi_n)=\infty$, there is nothing to prove. Assume
+from now on that $L:=\liminf_{n\to\infty}W_0(\xi_n)<\infty$. Up to a subsequence, which we do not
+relabel, $\lim_{n\to\infty}W_0(\xi_n)=L$ and $W_0(\xi_n)<\infty$ for every $n\in\NN$. By the definition of
+$W_0$, for every $n\in\NN$, there exists $\zeta_n\in\RR^3$ such that
+\[
+W(\xi_n\mid\zeta_n)\le W_0(\xi_n)+\frac1{n+1}.
+\]
+By \ref{H1} and \eqref{eq:det-join}, $C\vert\zeta_n\vert^p\le W(\xi_n\mid\zeta_n)$ for every $n\in\NN$, so that
+$\{\zeta_n\}_{n\in\NN}$ is bounded. Up to a subsequence, which we do not relabel,
+$\lim_{n\to\infty}\zeta_n=\zeta$ for some $\zeta\in\RR^3$, and the continuity of $W$ gives
+\[
+W_0(\xi)\le W(\xi\mid\zeta)=\lim_{n\to\infty}W(\xi_n\mid\zeta_n)=L .
+\]
+
+\smallskip
+\ref{W0:infty} Let $\xi\in\MM^{3\times2}$. If $\xi\notin\MM_\ast$, then
+$\det(\xi\mid\zeta)=\langle\xi_1\land\xi_2,\zeta\rangle=0$ for every $\zeta\in\RR^3$, and \ref{H2} gives
+$W_0(\xi)=\infty$. If $\xi\in\MM_\ast$, then $\det(\xi\mid\xi_1\land\xi_2)=\vert\xi_1\land\xi_2\vert^2>0$, and
+\ref{H2} gives $W_0(\xi)\le W(\xi\mid\xi_1\land\xi_2)<\infty$.
+
+\smallskip
+\ref{W0:growth} Let $\alpha\in\left]0,\infty\right[$ and $\xi\in\MM_\alpha$. Set $\nu:=\xi_1\land\xi_2$ and
+$\zeta:=\vert\nu\vert^{-2}\nu$. Then $\det(\xi\mid\zeta)=1$ and $\vert\zeta\vert=\vert\nu\vert^{-1}\le\alpha^{-1}$, and \eqref{eq:det-join} gives
+\[
+\vert(\xi\mid\zeta)\vert^p\le2^p\p{\vert\xi\vert^p+\alpha^{-p}} .
+\]
+Let $\bar c:=c_\delta$ with $\delta=1$ in \ref{H3}. Since $(\xi\mid\zeta)\in\mathds A_1$, \ref{H3} gives
+\[
+W_0(\xi)\le W(\xi\mid\zeta)\le\bar c\p{1+2^p\vert\xi\vert^p+2^p\alpha^{-p}}
+\le\bar c\,2^p\p{1+\alpha^{-p}}\p{1+\vert\xi\vert^p}.
+\]
+Hence \ref{W0:growth} holds with $c_\alpha:=\bar c\,2^p(1+\alpha^{-p})$, which does not depend on $\xi$.
+\end{proof}

@@ -1,0 +1,219 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Notation and main result}\label{sec:statement}
+\subsection{General notation}\label{subsec:notation}
+Throughout the paper $p\in\left]1,\infty\right[$ is fixed and $p':=\frac p{p-1}$. Let
+$N,m\in\{2,3\}$. We denote by $\langle\cdot,\cdot\rangle$ and $\vert\cdot\vert$ the Euclidean scalar
+product and norm of $\RR^N$, by $e_1,\dots,e_N$ its canonical basis, and we set
+$\vert y\vert_\infty:=\max_{i\in\{1,\dots,N\}}\vert y_i\vert$ for every $y\in\RR^N$. For every
+$y\in\RR^N$ and every $r\in\left]0,\infty\right[$, we set $B_r(y):=\{x\in\RR^N:\ \vert x-y\vert<r\}$. We denote by
+$\MM^{m\times N}$ the space of real matrices with $m$ rows and $N$ columns, identified with the
+space of linear maps from $\RR^N$ to $\RR^m$, endowed with the Frobenius norm defined, for every
+$F\in\MM^{m\times N}$, by
+\[
+\vert F\vert:=\p{\sum_{i=1}^m\sum_{j=1}^NF_{ij}^2}^{\frac12}.
+\]
+For every $a\in\RR^N$ and every $b\in\RR^m$, $a\otimes b\in\MM^{m\times N}$ is the matrix defined by
+$(a\otimes b)x:=\langle a,x\rangle b$ for every $x\in\RR^N$. Then $\vert a\otimes b\vert=\vert
+a\vert\,\vert b\vert$, and a matrix $F\in\MM^{m\times N}$ has rank at most one if and only if
+$F=a\otimes b$ for some $a\in\RR^N$ and some $b\in\RR^m$. A
+function $f:\MM^{m\times N}\to[0,\infty]$ is \emph{rank-one convex} if, for every
+$F\in\MM^{m\times N}$, every $a\in\RR^N$ and every $b\in\RR^m$, the function
+$\RR\ni s\mapsto f(F+s\,a\otimes b)$ is convex.
+
+For every $\xi\in\MM^{3\times2}$, we denote by $\xi_1:=\xi e_1$ and $\xi_2:=\xi e_2$ its columns, and
+by $\xi_1\land\xi_2\in\RR^3$ their cross product. For every $\xi\in\MM^{3\times2}$ and every
+$\zeta\in\RR^3$, $(\xi\mid\zeta)\in\MM^{3\times3}$ is the matrix with columns $\xi_1,\xi_2,\zeta$. Then
+\begin{equation}\label{eq:det-join}
+\det(\xi\mid\zeta)=\langle\xi_1\land\xi_2,\zeta\rangle
+\quad\text{and}\quad
+\vert(\xi\mid\zeta)\vert^2=\vert\xi\vert^2+\vert\zeta\vert^2 .
+\end{equation}
+For every $F\in\MM^{3\times3}$, we set $F':=(Fe_1\mid Fe_2)\in\MM^{3\times2}$, so that
+$F=(F'\mid Fe_3)$ and $\vert F'\vert\le\vert F\vert$. The inclusion
+$\iota:\RR^2\to\RR^3$ is defined by $\iota(x_1,x_2):=(x_1,x_2,0)$ for every $(x_1,x_2)\in\RR^2$, so that
+$F'=F\iota$ for every $F\in\MM^{3\times3}$.
+
+We set $\MM_\ast:=\{\xi\in\MM^{3\times2}:\ \xi_1\land\xi_2\ne0\}$ and for every $\alpha\in\left]0,\infty\right[$
+and every $\delta\in\left]0,\infty\right[$
+\[
+\MM_\alpha:=\{\xi\in\MM^{3\times2}:\ \vert\xi_1\land\xi_2\vert\ge\alpha\}
+\quad\text{and}\quad
+\mathds A_\delta:=\{F\in\MM^{3\times3}:\ \det F\ge\delta\}.
+\]
+A matrix $\xi\in\MM^{3\times2}$ belongs to $\MM_\ast$ if and only if it is injective.
+
+We denote by $\dx^N$ the Lebesgue measure on $\RR^N$ and write $\vert E\vert:=\dx^N(E)$ for every
+Lebesgue measurable set $E\subset\RR^N$. The terms ``a.e.'' and ``negligible'' refer to $\dx^N$. For
+every Borel set $E\subset\RR^N$ and every function $f:E\to[0,\infty]$, measurable or not, we set
+\[
+\int_Ef(x)\,dx:=\sup\left\{\int_Eg(x)\,dx:\ g:E\to[0,\infty]\text{ Borel measurable}\ \ g\le f\text{ on }E\right\},
+\]
+which is the usual integral when $f$ is Borel measurable. If $f$ coincides a.e. on $E$ with a
+Borel measurable function $g$, then $\int_Ef\,dx=\int_Eg\,dx$. In the statements below, a
+function is not assumed to be measurable unless this is stated. For every Borel set $E\subset\RR^N$ with
+$0<\vert E\vert<\infty$, we set $\fint_E:=\frac1{\vert E\vert}\int_E$.
+
+Let $\Omega\subset\RR^N$ be open. We denote by $W^{1,p}(\Omega;\RR^m)$ the Sobolev space of the functions
+$u\in L^p(\Omega;\RR^m)$ whose weak gradient $\nabla u$ belongs to $L^p(\Omega;\MM^{m\times N})$. The weak
+convergence in $L^p$ is denoted by $\wto$, and, for every $u\in W^{1,p}(\Omega;\RR^m)$ and every
+$\{u_n\}_{n\in\NN}\subset W^{1,p}(\Omega;\RR^m)$, we write $u_n\wto u$ in $W^{1,p}(\Omega;\RR^m)$ if $u_n\wto u$ in
+$L^p(\Omega;\RR^m)$ and $\nabla u_n\wto\nabla u$ in $L^p(\Omega;\MM^{m\times N})$.
+
+A set $\Omega\subset\RR^N$ is a \emph{Lipschitz domain} if, for every $x\in\partial\Omega$, there exist
+an invertible linear map $A:\RR^N\to\RR^N$, an index $i\in\{1,\dots,N\}$, a Lipschitz function
+$g:\RR^N\to\RR$ and $r,h\in\left]0,\infty\right[$ such that
+\begin{hyproman}
+\item\label{lip:indep} the function $g$ satisfies $g(0)=0$ and $g(y)=g(y^i)$ for every $y\in\RR^N$, where $y^i\in\RR^N$ is obtained
+from $y$ by replacing its $i$-th coordinate with $0$;
+\item\label{lip:small} the inequality $\vert g(y)\vert<\frac h2$ holds for every $y\in\RR^N$ with $\vert y^i\vert_\infty<r$;
+\item\label{lip:graph} for every $z\in\RR^N$ such that $w:=A(z-x)$ satisfies $\vert w^i\vert_\infty<r$
+and $\vert w_i\vert<h$, $z\in\Omega$ if and only if $g(w)<w_i$.
+\end{hyproman}
+If $\Omega$ is a bounded open Lipschitz domain, then $\vert\partial\Omega\vert=0$, the restrictions
+to $\Omega$ of the functions of $C^\infty_c(\RR^N;\RR^m)$ are dense in
+$W^{1,p}(\Omega;\RR^m)$ for the strong topology \cite[Theorem 3.22]{adams-fournier03}, and the
+embedding of $W^{1,p}(\Omega;\RR^m)$ into $L^p(\Omega;\RR^m)$ is compact
+\cite[Theorem 6.3]{adams-fournier03}.
+
+\subsection{Envelopes}\label{subsec:envelopes}
+Let $Y_N:=\left]0,1\right[^N$, and denote by $\Lip(\RR^N;\RR^m)$ the set of Lipschitz maps from $\RR^N$ to $\RR^m$. For
+every bounded open set $U\subset\RR^N$, set
+\[
+W^{1,\infty}_0(U;\RR^m):=\left\{\phi\in\Lip(\RR^N;\RR^m):\ \phi(\RR^N\setminus U)\subset\{0\}\right\}.
+\]
+For every $\phi\in W^{1,\infty}_0(U;\RR^m)$ and every $y\in\RR^N$, $\nabla\phi(y)$ denotes the derivative of $\phi$ at $y$ when
+it exists and $0$ otherwise. By the Rademacher theorem, $\phi$ is differentiable a.e., and
+$\nabla\phi$ is the weak gradient of $\phi$ on $U$.
+
+\begin{definition}\label{def:qc}
+A function $g:\MM^{m\times N}\to[0,\infty]$ is \emph{quasiconvex} if for every
+$F\in\MM^{m\times N}$ and every $\phi\in W^{1,\infty}_0(Y_N;\RR^m)$
+\[
+g(F)\le\int_{Y_N}g(F+\nabla\phi(y))\,dy .
+\]
+For every function $f:\MM^{m\times N}\to[0,\infty]$, the \emph{quasiconvex envelope}
+$\Q f:\MM^{m\times N}\to[0,\infty]$ is defined, for every $F\in\MM^{m\times N}$, by
+\[
+\Q f(F):=\sup\left\{g(F):\ g:\MM^{m\times N}\to[0,\infty]\text{ Borel measurable and quasiconvex}\ \ g\le f\right\}.
+\]
+\end{definition}
+
+Let $U\subset\RR^N$ be a bounded open set. A map $\phi:\RR^N\to\RR^m$ is \emph{piecewise affine on
+$U$} if it is Lipschitz on $U$ and there exist a finite family $\{U_i\}_{i\in I}$ of pairwise
+disjoint open subsets of $U$ and a family $\{\xi_i\}_{i\in I}\subset\MM^{m\times N}$ such that
+$\vert U\setminus\bigcup_{i\in I}U_i\vert=0$ and, for every $i\in I$,
+$\vert U\cap\partial U_i\vert=0$ and $\nabla\phi=\xi_i$ on $U_i$. The sets $U_i$ need not be
+connected. Denoting by $\Aff(U;\RR^m)$ the set of the maps from $\RR^N$ to $\RR^m$ which are
+piecewise affine on $U$, we set
+\[
+\Aff_0(U;\RR^m):=\Aff(U;\RR^m)\cap W^{1,\infty}_0(U;\RR^m).
+\]
+
+Let $\phi:\RR^N\to\RR^m$ be piecewise affine on $U$, let $\{U_i\}_{i\in I}$ and $\{\xi_i\}_{i\in I}$ be
+families as above, and let $f:\MM^{m\times N}\to[0,\infty]$ be a function. For every
+$F\in\MM^{m\times N}$, the function $y\mapsto f(F+\nabla\phi(y))$ coincides a.e. on $U$ with the
+Borel function equal to $f(F+\xi_i)$ on $U_i$ for every $i\in I$. Hence for every $F\in\MM^{m\times N}$
+\begin{equation}\label{eq:aff-integral}
+\int_Uf(F+\nabla\phi(y))\,dy=\sum_{i\in I}\vert U_i\vert\,f(F+\xi_i),
+\end{equation}
+with no measurability assumption on $f$.
+
+\begin{definition}\label{def:Z}
+For every function $f:\MM^{m\times N}\to[0,\infty]$, the function
+$\Z f:\MM^{m\times N}\to[0,\infty]$ is defined, for every $F\in\MM^{m\times N}$, by
+\begin{equation}\label{eq:ZW}
+\Z f(F):=\inf\left\{\int_{Y_N}f(F+\nabla\phi(y))\,dy:\ \phi\in\Aff_0(Y_N;\RR^m)\right\}.
+\end{equation}
+\end{definition}
+
+With $\phi:=0$, \eqref{eq:ZW} gives $\Z f\le f$ for every function $f:\MM^{m\times N}\to[0,\infty]$.
+
+\subsection{Thin domains and \texorpdfstring{$\Gamma(\pi)$}{Gamma(pi)}-convergence}\label{subsec:thin}
+Let $S\subset\RR^2$ be a bounded open set. For every $\eps\in\left]0,\infty\right[$, we set
+\[
+S_\eps:=\left\{y\in\RR^3:\ (y_1,y_2)\in S\ \ \vert y_3\vert<\tfrac\eps2\right\}.
+\]
+Let $W:\MM^{3\times3}\to[0,\infty]$ be a function. For every $\eps\in\left]0,\infty\right[$ and every
+$\phi\in W^{1,p}(S_\eps;\RR^3)$, we set
+\[
+I_\eps(\phi):=\frac1\eps\int_{S_\eps}W(\nabla\phi(y))\,dy
+\]
+and we define $\pi_\eps\phi:S\to\RR^3$ and $\pi_\eps(\nabla'\phi):S\to\MM^{3\times2}$, for every
+$x\in S$, by
+\[
+\pi_\eps\phi(x):=\frac1\eps\int_{-\frac\eps2}^{\frac\eps2}\phi(x,t)\,dt
+\quad\text{and}\quad
+\pi_\eps(\nabla'\phi)(x):=\frac1\eps\int_{-\frac\eps2}^{\frac\eps2}\p{\nabla\phi(x,t)}'\,dt,
+\]
+where $\nabla'\phi:=(\nabla\phi)'$. By the Fubini theorem, for a.e.
+$x\in S$, the functions $t\mapsto\phi(x,t)$ and $t\mapsto\nabla\phi(x,t)$ are integrable on
+$\left]-\frac\eps2,\frac\eps2\right[$. On the remaining negligible set, we set both averages
+equal to $0$. For every function $\Wmem:\MM^{3\times2}\to[0,\infty]$ and every
+$\psi\in W^{1,p}(S;\RR^3)$, we set
+\[
+\Imem(\psi):=\int_S\Wmem(\nabla\psi(x))\,dx .
+\]
+
+\begin{definition}\label{def:gammapi}
+Let $\{\eps_n\}_{n\in\NN}\subset\left]0,\infty\right[$ with $\lim_{n\to\infty}\eps_n=0$ and let
+$\Wmem:\MM^{3\times2}\to[0,\infty]$ be a function. For every $\psi\in W^{1,p}(S;\RR^3)$, set
+\begin{align*}
+\mathcal A(\psi):=\Big\{\{\phi_n\}_{n\in\NN}\in\prod_{n\in\NN}W^{1,p}(S_{\eps_n};\RR^3):\ &\pi_{\eps_n}\phi_n\wto\psi\text{ in }L^p(S;\RR^3)\\
+&\pi_{\eps_n}(\nabla'\phi_n)\wto\nabla\psi\text{ in }L^p(S;\MM^{3\times2})\Big\}.
+\end{align*}
+We say that $\{I_{\eps_n}\}_{n\in\NN}$ \emph{$\Gamma(\pi)$-converges} to $\Imem$ if
+\begin{hypabc}
+\item\label{gp:liminf} for every $\psi\in W^{1,p}(S;\RR^3)$ and every
+$\{\phi_n\}_{n\in\NN}\in\mathcal A(\psi)$
+\[
+\Imem(\psi)\le\liminf_{n\to\infty}I_{\eps_n}(\phi_n);
+\]
+\item\label{gp:limsup} for every $\psi\in W^{1,p}(S;\RR^3)$, there exists
+$\{\phi_n\}_{n\in\NN}\in\mathcal A(\psi)$ such that
+\[
+\limsup_{n\to\infty}I_{\eps_n}(\phi_n)\le\Imem(\psi).
+\]
+\end{hypabc}
+\end{definition}
+
+\subsection{Hypotheses and main result}\label{subsec:main}
+Let $W:\MM^{3\times3}\to[0,\infty]$ be a function. We consider the following hypotheses.
+\begin{hypcond}
+\item\label{H1} There exists $C\in\left]0,\infty\right[$ such that $W(F)\ge C\vert F\vert^p$ for every
+$F\in\MM^{3\times3}$.
+\item\label{H2} For every $F\in\MM^{3\times3}$, $W(F)=+\infty$ if and only if $\det F\le0$.
+\item\label{H3} For every $\delta\in\left]0,\infty\right[$, there exists $c_\delta\in\left]0,\infty\right[$ such that
+for every $F\in\mathds A_\delta$
+\[
+W(F)\le c_\delta\p{1+\vert F\vert^p}.
+\]
+\end{hypcond}
+The function $W_0:\MM^{3\times2}\to[0,\infty]$ is defined, for every $\xi\in\MM^{3\times2}$, by
+\begin{equation}\label{eq:W0}
+W_0(\xi):=\inf_{\zeta\in\RR^3}W(\xi\mid\zeta).
+\end{equation}
+Continuity of $W$ refers to the usual topology of $[0,\infty]$.
+
+\begin{theorem}\label{th:main}
+Let $S\subset\RR^2$ be a nonempty bounded open Lipschitz domain. Let
+$W:\MM^{3\times3}\to[0,\infty]$ be continuous and satisfy \ref{H1}, \ref{H2} and \ref{H3}. Then
+\begin{hyproman}
+\item\label{main:gamma} for every $\{\eps_n\}_{n\in\NN}\subset\left]0,\infty\right[$ with
+$\lim_{n\to\infty}\eps_n=0$, the sequence $\{I_{\eps_n}\}_{n\in\NN}$ $\Gamma(\pi)$-converges to
+$\Imem$ with $\Wmem:=\Q W_0$;
+\item\label{main:formula} the envelopes satisfy $\Q W_0=\Z W_0$.
+\end{hyproman}
+\end{theorem}
+
+The proof of Theorem~\ref{th:main} is given in Section~\ref{subsec:proofmain}. By
+Proposition~\ref{prop:ZW0growth} and Corollary~\ref{cor:ZW0}, $\Q W_0=\Z W_0$ is continuous, and there
+exists $c\in\left]0,\infty\right[$ such that $\Q W_0(\xi)\le c(1+\vert\xi\vert^p)$ for every $\xi\in\MM^{3\times2}$. Hence,
+for every $\psi\in W^{1,p}(S;\RR^3)$, $\Imem(\psi)$ is the usual integral of a Borel function and is finite.
+
+\begin{remark}\label{rem:example}
+Let $W:\MM^{3\times3}\to[0,\infty]$ be continuous and satisfy \ref{H2}. For every $F\in\MM^{3\times3}$ with
+$\det F=0$ and every sequence $\{F_n\}_{n\in\NN}\subset\MM^{3\times3}$ with $\lim_{n\to\infty}F_n=F$,
+$\lim_{n\to\infty}W(F_n)=+\infty$. An example is $W(F):=\vert F\vert^p+h(\det F)$ for every $F\in\MM^{3\times3}$, where
+$h(s):=\frac1s$ for every $s>0$ and $h(s):=+\infty$ for every $s\le0$. It satisfies \ref{H1} with
+$C=1$, \ref{H2}, and \ref{H3} with $c_\delta:=\max\{1,\frac1\delta\}$.
+\end{remark}

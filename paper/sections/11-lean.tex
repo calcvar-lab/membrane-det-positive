@@ -1,0 +1,124 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Correspondence with the Lean formalization}\label{sec:lean}
+The directory \texttt{lean} of the repository contains a Lean~4 project, built on Mathlib, whose
+main declaration is \lean{MembraneDetPos.mainTheorem} in the file
+\lean{MembraneDetPos/Main.lean}. Its statement is the proposition
+\lean{MembraneDetPos.MainStatement} of \lean{MembraneDetPos/Statement.lean}:
+\begin{lstlisting}
+def MainStatement : Prop :=
+  ∀ (p : ℝ) (S : Set (Sp 2)) (W : Mat 3 3 → ℝ≥0∞),
+    GoodDomain S → 1 < p → Continuous W → IsCoercive p W → Cst1 W → Hyp3 p W →
+    GammaPiConverges (ENNReal.ofReal p) S W (QW (W0 W)) ∧ QW (W0 W) = ZW (W0 W)
+\end{lstlisting}
+The command \texttt{lake env lean scripts/CheckAxioms.lean} prints, for \texttt{mainTheorem}, the
+axioms \texttt{propext}, \lean{Classical.choice} and \lean{Quot.sound}, and no other. The command
+\texttt{lake env lean scripts/CheckArticle.lean} prints the same three axioms for each of the declarations
+listed in Subsection~\ref{subsec:leanproof}.
+
+\subsection{The statement}\label{subsec:leanstatement}
+All the objects of the statement are defined in the files \lean{IntroStatement.lean} and
+\lean{MembraneStatement.lean} of the library \texttt{BenBelgacemBennequin}, and in the file
+\lean{Basic.lean} of the library \texttt{Homogenization}. They correspond to the objects of
+Section~\ref{sec:statement} as follows.
+\begin{itemize}
+\item \texttt{Sp N} is $\RR^N$, with the norm $\vert\cdot\vert_\infty$; \texttt{Mat m N} is $\MM^{m\times N}$,
+realized as the space of linear maps from $\RR^N$ to $\RR^m$; \texttt{matrixFrobeniusNorm} is the
+Frobenius norm $\vert\cdot\vert$, which is the norm of \ref{H1} and \ref{H3}. The operator norm
+carried by \texttt{Mat m N} occurs neither in the hypotheses nor in the conclusions.
+\item \texttt{W1p N m p Ω} is $W^{1,p}(\Omega;\RR^m)$ as defined in Subsection~\ref{subsec:notation}:
+a pair formed by a function and a weak gradient, both in $L^p(\Omega)$, with test functions in
+$C^\infty_c(\Omega)$. The integral \texttt{∫⁻} is the integral of
+Subsection~\ref{subsec:notation}, which is defined for functions that need not be measurable.
+\item \texttt{GoodDomain S} means that $S$ is open, bounded and nonempty, and that the condition
+\texttt{IsLipschitzDomainN} holds. This condition is the definition of a Lipschitz domain of
+Subsection~\ref{subsec:notation}, with the same norm $\vert\cdot\vert_\infty$.
+\item \texttt{IsCoercive p W}, \texttt{Cst1 W} and \texttt{Hyp3 p W} are \ref{H1}, \ref{H2} and
+\ref{H3}. \texttt{Continuous W} refers to the topology of $[0,\infty]$.
+\item \texttt{matJoin ξ ζ} is $(\xi\mid\zeta)$ and \texttt{W0 W} is $W_0$.
+\item \texttt{IsQuasiconvex} and \texttt{QW} are the quasiconvexity and the envelope $\Q$ of
+Definition~\ref{def:qc}, with test functions in \texttt{W1inf0 (unitCube N)}, the Lipschitz maps
+vanishing outside $Y_N$, and with the derivative \texttt{fderiv}, which is $0$ at the points of
+non-differentiability. \texttt{ZW} is $\Z$ of Definition~\ref{def:Z}, with \texttt{Aff0} and
+\texttt{IsPWAffine} as in Subsection~\ref{subsec:envelopes}.
+\item \texttt{thinDomain S ε} is $S_\eps$, \texttt{thinEnergy W ε φ} is $I_\eps(\phi)$,
+\texttt{avgFun} and \texttt{avgGrad} are $\pi_\eps\phi$ and $\pi_\eps(\nabla'\phi)$, with the
+convention of Subsection~\ref{subsec:thin} on the negligible set where the integrals do not exist
+(it is the convention of the Bochner integral), and \texttt{membraneEnergy} is $\Imem$.
+\item \texttt{WeakLpTendsto} is the weak convergence of Subsection~\ref{subsec:notation}, tested
+against $L^q$ functions with values in the dual space, $\frac1p+\frac1q=1$, and
+\texttt{AvgWeakTendsto} is the condition defining $\mathcal A(\psi)$ in Definition~\ref{def:gammapi}.
+\item \texttt{GammaPiConverges} is assertion \ref{main:gamma} of Theorem~\ref{th:main}: for every
+sequence $\{\eps_n\}_{n\in\NN}\subset\left]0,\infty\right[$ with $\lim_{n\to\infty}\eps_n=0$, the two
+conditions of Definition~\ref{def:gammapi}.
+\end{itemize}
+The statement \texttt{thMemb2} of the source formalization, proved as
+\lean{MembraneDetPos.thMemb2_proof}, assumes in addition \texttt{IsLipschitzDomain S}, the
+Lipschitz boundary condition of the library \texttt{Homogenization}. The theorem
+\lean{MembraneDetPos.hasLipschitzBoundary_of_isLipschitzDomainN} shows that this condition
+follows from \texttt{GoodDomain S}, so that \texttt{mainTheorem} has exactly the hypotheses of
+Theorem~\ref{th:main}.
+
+\subsection{The numbered statements}\label{subsec:leanproof}
+Every numbered statement of the paper is proved in the formalization. The files of the libraries
+\texttt{BenBelgacemBennequin}, \texttt{Det3D2D} and \texttt{Homogenization} are copied unchanged from the
+formalizations of \cite{oah-jpm-arxiv0901} and \cite{oah-jpm-homog}. The file \lean{MembraneDetPos/Article.lean}
+states in the notation of the paper the results whose formal counterparts are split into several declarations.
+The list below gives, for each statement, the declarations that prove it.
+\begingroup\raggedright
+\begin{itemize}
+\item Lemma~\ref{lem:W0}: \lean{MembraneDetPos.Article.lem_W0}.
+\item Proposition~\ref{prop:Zfacts}: \lean{Homogenization.Zenvelopefacts_i_paper}, \lean{Homogenization.meanZaff},
+\lean{Homogenization.lemmaree}. Lemma~\ref{lem:affapprox}:
+\lean{BenBelgacemBennequin.aff0GradientCompactApproximation_proof}. Proposition~\ref{prop:Z}:
+\lean{MembraneDetPos.Article.prop_Z}. Proposition~\ref{prop:ZW0growth}:
+\lean{BenBelgacemBennequin.thExample_mNplus1_membrane_of_Hyp3}. Corollary~\ref{cor:ZW0}:
+\lean{MembraneDetPos.Article.cor_ZW0}. Theorem~\ref{th:relax}: \lean{Det3D2D.Bridge.citedGeneralThRelax_3x2_proof}.
+\item Theorem~\ref{th:reduced}: \lean{MembraneDetPos.Article.th_reduced}. Propositions~\ref{prop:liminfseq},
+\ref{prop:liminf} and~\ref{prop:Ibar}: \lean{Det3D2D.Sec3.Ibar_le_of_seq}, \lean{Det3D2D.Sec3.Ibar_le_GammaLiminf},
+\lean{Det3D2D.Sec3.Ibar_eq_integral_ZW}.
+\item Theorem~\ref{th:michael}: \lean{Det3D2D.Michael.exists_selection_through}. Theorem~\ref{th:interchange}:
+\lean{Det3D2D.iInf_lintegral_contSelAE_eq_iUnion}. Propositions~\ref{prop:W0interchange}, \ref{prop:immersion}
+and~\ref{prop:limsupdiff}: \lean{Det3D2D.Sec3.lintegral_W0_eq_iInf}, \lean{Det3D2D.Sec3.limsup_energyRed_le_I0},
+\lean{Det3D2D.Sec3.gammaLimsup_energyRed_le_IdiffStar}.
+\item Theorems~\ref{th:bbb} and~\ref{th:density}: \lean{Det3D2D.Bridge.citedBenBelgacemBennequin_proof},
+\lean{Det3D2D.Bridge.citedTh43_of_local_proof}. Lemma~\ref{lem:bbbtransfer} and Proposition~\ref{prop:diffaff}:
+\lean{Det3D2D.Sec3.exists_Cstar_near_of_AffLi}, \lean{Det3D2D.Sec3.IdiffStar_le_IAffLi}.
+Proposition~\ref{prop:RW0}: \lean{Det3D2D.Sec3.Renv_eq_iInf_Rseq}, \lean{Det3D2D.Sec3.upperSemicontinuous_Rseq},
+\lean{Det3D2D.Sec3.Renv_W0_growth_continuous}. Lemmas~\ref{lem:lamdata} and~\ref{lem:lamstep},
+Proposition~\ref{prop:laminate} and Theorem~\ref{th:equality}: \lean{Det3D2D.Sec3.exists_lam_data},
+\lean{Det3D2D.Sec3.exists_lam_step}, \lean{Det3D2D.Sec3.IAffLi_le_Renv}, \lean{Det3D2D.Sec3.Ibar_eq_IdiffStar}. The set $B$ of Lemma~\ref{lem:lamstep}~\ref{lam:grad} is \lean{Det3D2D.Sec3.lamBad}.
+\item Lemma~\ref{lem:rescale}: \lean{Det3D2D.Bridge.thinEnergy_eq_energy3_pushThin_continuous},
+\lean{Det3D2D.Bridge.avgFun_pushThin_eq_avg_ae}, \lean{Det3D2D.Bridge.avgGrad_pushThin_eq_avgW1p_grad_ae}.
+Propositions~\ref{prop:gpliminf} and~\ref{prop:gplimsup}:
+\lean{MembraneDetPos.gpliminf}, \lean{MembraneDetPos.gplimsup}, in the file
+\lean{MembraneDetPos/GammaPiArticle.lean}, which follows the proofs of the paper. The diagonal index of
+Proposition~\ref{prop:gplimsup} is \lean{Det3D2D.Bridge.recoveryStage}.
+\item Definition~\ref{def:typical}: \lean{BenBelgacemBennequin.IsTypical}. Theorem~\ref{th:whitney}:
+\lean{BenBelgacemBennequin.whitneyTypicalDensity_proof}. Lemmas~\ref{lem:stability} and~\ref{lem:cutoff}:
+\lean{BenBelgacemBennequin.immLin_of_close}, \lean{BenBelgacemBennequin.exists_capacity_cutoff}.
+Proposition~\ref{prop:transversal}: \lean{BenBelgacemBennequin.exists_positive_along_kernel}.
+Theorem~\ref{th:GE} and Proposition~\ref{prop:FE}: \lean{BenBelgacemBennequin.gromovEliashbergBis_proof},
+\lean{BenBelgacemBennequin.elementsFinisProp_proof}.
+\item Lemmas~\ref{lem:timesmooth}, \ref{lem:equator} and~\ref{lem:conical}, and Theorem~\ref{th:cone}:
+\lean{BenBelgacemBennequin.exists_temporal_smoothing}, \lean{BenBelgacemBennequin.exists_spherical_regular_homotopy},
+\lean{BenBelgacemBennequin.exists_smoothing_of_spherical_regular_homotopy},
+\lean{BenBelgacemBennequin.exists_vertex_smoothing}.
+\end{itemize}
+\endgroup
+
+\subsection{Conventions}\label{subsec:leanconv}
+\begingroup\raggedright
+The library \texttt{Det3D2D} uses on $\RR^N$ the norm $\vert\cdot\vert_\infty$ and on matrices the associated operator
+norm, and writes \ref{H1}, \ref{H2} and \ref{H3} as \lean{IsCoercive3}, \lean{DetPos} and \lean{GrowthDetPos}. These
+are implied by \ref{H1}, \ref{H2} and \ref{H3} (\lean{MembraneDetPos.isCoercive3_of_membraneCoercive},
+\lean{MembraneDetPos.detPos_of_membraneCst1}, \lean{MembraneDetPos.growthDetPos_of_membraneHyp3}). The statements of
+the paper in which a norm occurs only through a constant, such as ``there exists $c>0$'' or ``there exists
+$\delta>0$'', or through a convergence in $L^p$, are equivalent in the two conventions, and the formal statements of
+Sections~\ref{sec:liminf}--\ref{sec:bbb} use the convention of \texttt{Det3D2D}. The cell $Y_2$ of
+Definition~\ref{def:Z} is $\left]0,1\right[^2$ in \lean{BenBelgacemBennequin.ZW} and the centred cube in
+\lean{Homogenization.Zaff}. The two envelopes coincide (\lean{BenBelgacemBennequin.ZW_eq_Zaff}). In
+Section~\ref{sec:bbb}, maps defined on $[0,1]\times\SS^1$ are represented by maps on $\RR\times(\RR^2\setminus\{0\})$
+which are positively homogeneous of degree $0$ in the second variable. The theorems cited in the paper are proved
+in the formalization in the cases used here. The proofs written in the paper and the formal proofs have the same
+intermediate statements, but may differ in their details.
+\par\endgroup

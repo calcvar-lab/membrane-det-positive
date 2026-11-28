@@ -1,0 +1,121 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% !TEX encoding = UTF-8 Unicode
+\documentclass[a4paper,11pt,twoside,reqno]{amsart}
+\usepackage{esint,dsfont,amssymb,amsmath,amsfonts}
+\usepackage[foot]{amsaddr}
+\usepackage{bbm}
+\usepackage{enumitem,fullpage,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\externaldocument{main}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage{url}
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_\do\.}\makeatother
+\DeclareUnicodeCharacter{211D}{\ensuremath{\mathds{R}}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\DeclareUnicodeCharacter{222B}{\ensuremath{\int}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\varepsilon}}
+\DeclareUnicodeCharacter{03BE}{\ensuremath{\xi}}
+\DeclareUnicodeCharacter{03B6}{\ensuremath{\zeta}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,frame=single,
+  literate={ℝ}{{$\mathds{R}$}}1 {≥}{{$\geq$}}1 {∞}{{$\infty$}}1 {→}{{$\to$}}1 {∀}{{$\forall$}}1
+  {∧}{{$\wedge$}}1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+\DeclareRobustCommand*{\bfseries}{%
+  \not@math@alphabet\bfseries\mathbf
+  \fontseries\bfdefault\selectfont
+  \boldmath
+}
+\makeatother
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\p}[1]{\left(#1\right)}
+%%% Sets and spaces
+\def\RR{\mathds{R}}
+\def\NN{\mathds{N}}
+\def\ZZ{\mathds{Z}}
+\def\MM{\mathds{M}}
+\def\SS{\mathds{S}}
+%%% Calligraphic letters
+\def\L{\mathcal{L}}
+\def\Q{\mathcal{Q}}
+\def\Z{\mathcal{Z}}
+\def\R{\mathcal{R}}
+\def\T{\mathcal{T}}
+\def\I{\mathcal{I}}
+\def\K{\mathcal{K}}
+%%% Operators
+\def\inte{{\rm int}}
+\def\dom{{\rm dom}}
+\def\dist{{\rm dist}}
+\def\diam{{\rm diam}}
+\def\conv{{\rm conv}}
+\def\Lip{{\rm Lip}}
+\def\Aff{{\rm Aff}}
+\def\Affc{{\rm Aff}^{\rm reg}_{\rm c}}
+\def\Affli{{\rm Aff}^{\rm reg}_{\rm li}}
+\def\Ima{{\rm Im}}
+\def\diag{{\rm diag}}
+\def\OO{{\rm O}}
+\def\SO{{\rm SO}}
+\DeclareMathOperator{\rank}{rank}
+%%% Symbols
+\def\eps{\varepsilon}
+\def\ind{{\mathbbm 1}}
+\def\wto{\rightharpoonup}
+\def\dx{\L}
+\def\W{W}
+\def\Wmem{W_{\rm mem}}
+\def\Imem{I_{\rm mem}}
+\def\Sl{S_1}
+\def\Ione{J}
+\renewcommand{\liminf}{\varliminf}
+\renewcommand{\limsup}{\varlimsup}
+\renewcommand{\phi}{\varphi}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newlist{hypcond}{enumerate}{1}
+\setlist[hypcond,1]{label={\rm (${\rm H}_{\arabic*}$)}, leftmargin=*}
+\newlist{hyproman}{enumerate}{1}
+\setlist[hyproman,1]{label={\rm ({\roman*})}, leftmargin=*}
+\newlist{hypabc}{enumerate}{1}
+\setlist[hypabc,1]{label={\rm ({\alph*})}, leftmargin=*}
+\renewcommand{\qedsymbol}{$\blacksquare$}
+% end-of-proof square placed right after the final period, also in displays
+\makeatletter
+\DeclareRobustCommand{\qed}{\ifmmode\mathqed\else\leavevmode\unskip\nobreak\ \hbox{\qedsymbol}\fi}
+\renewcommand{\mathqed}{\ \hbox{\qedsymbol}}
+\renewcommand{\qedhere}{\begingroup\let\qed@elt\setQED@elt\QED@stack\relax\relax\endgroup}
+\makeatother
+\setlength{\emergencystretch}{2em}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\author[Omar Anza Hafsa]{Omar Anza Hafsa}
+\author[Jean-Philippe Mandallena]{Jean-Philippe Mandallena}
+\title{The 3D--2D passage under the constraint $\det\nabla u>0$: correspondence with the Lean formalization}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\maketitle
+\noindent This document accompanies the paper \emph{The 3D--2D passage under the constraint $\det\nabla u>0$}
+(file \texttt{main.pdf}). The numbers of the statements refer to that paper.
+\input{sections/11-lean}
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

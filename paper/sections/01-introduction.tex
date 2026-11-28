@@ -1,0 +1,76 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}\label{sec:intro}
+Let $p\in\left]1,\infty\right[$ and let $S\subset\RR^2$ be a bounded open set. For every $\eps\in\left]0,\infty\right[$,
+set $S_\eps:=S\times\left]-\frac\eps2,\frac\eps2\right[$. A hyperelastic material occupies $S_\eps$ in its reference
+configuration, and its stored energy density is a function $W:\MM^{3\times3}\to[0,\infty]$, where $\MM^{3\times3}$ is
+the space of real $3\times3$ matrices. For every $\eps\in\left]0,\infty\right[$ and every $\phi\in W^{1,p}(S_\eps;\RR^3)$, the
+rescaled elastic energy is
+\begin{equation}\label{eq:Ieps-intro}
+I_\eps(\phi):=\frac1\eps\int_{S_\eps}W(\nabla\phi(y))\,dy .
+\end{equation}
+The 3D--2D passage is the study of the family $\{I_\eps\}_{\eps\in]0,\infty[}$ when $\eps\to0$. The relevant notion
+is the $\Gamma(\pi)$-convergence of Anzellotti, Baldo and Percivale \cite{anzellotti-baldo-percivale94}, in which
+the maps $\phi\in W^{1,p}(S_\eps;\RR^3)$ are compared with their averages $\pi_\eps\phi$ across the thickness. For
+every $\xi\in\MM^{3\times2}$, the space of real $3\times2$ matrices, set
+\[
+W_0(\xi):=\inf_{\zeta\in\RR^3}W(\xi\mid\zeta),
+\]
+where $(\xi\mid\zeta)\in\MM^{3\times3}$ is the matrix whose first two columns are those of $\xi$ and whose third
+column is $\zeta$. The candidate limit is the nonlinear membrane energy defined, for every
+$\psi\in W^{1,p}(S;\RR^3)$, by
+\[
+\Imem(\psi):=\int_S\Q W_0(\nabla\psi(x))\,dx ,
+\]
+where $\Q W_0$ is the quasiconvex envelope of $W_0$ (Definition~\ref{def:qc}). This formula is due to Percivale
+\cite{percivale91}. Le Dret and Raoult \cite[Theorem 2]{ledret-raoult95} proved that $\Imem$ is the
+$\Gamma(\pi)$-limit of $\{I_\eps\}_{\eps\in]0,\infty[}$ when $W$ is continuous and there exist
+$C,c\in\left]0,\infty\right[$ such that $C\vert F\vert^p\le W(F)\le c(1+\vert F\vert^p)$ for every $F\in\MM^{3\times3}$.
+
+This upper bound is incompatible with two requirements of hyperelasticity: the non-interpenetration of matter
+and the preservation of orientation, which force for every $F\in\MM^{3\times3}$
+\begin{equation}\label{eq:Cst-intro}
+W(F)=+\infty\quad\text{if and only if}\quad\det F\le0,
+\end{equation}
+and the fact that an infinite energy is needed to compress a volume into a point, which forces
+$\lim_{n\to\infty}W(F_n)=+\infty$ for every sequence $\{F_n\}_{n\in\NN}\subset\MM^{3\times3}$ converging to a matrix
+with determinant $0$. Ben Belgacem \cite{benbelgacem96,benbelgacem97,benbelgacem00} studied the 3D--2D passage
+under these constraints, with approximation theorems of Sobolev maps by smooth immersions. One of them is due
+to Ben Belgacem and Bennequin \cite[Lemma 8 p.~114]{benbelgacem96}. In \cite{oah-jpm08b} we proved that $\Imem$ is
+still the $\Gamma(\pi)$-limit when $W$ is continuous and satisfies \eqref{eq:Cst-intro}, and there exists
+$C\in\left]0,\infty\right[$ such that $W(F)\ge C\vert F\vert^p$ for every $F\in\MM^{3\times3}$, and, for every
+$\delta\in\left]0,\infty\right[$, there exists $c_\delta\in\left]0,\infty\right[$ such that
+$W(F)\le c_\delta(1+\vert F\vert^p)$ for every $F\in\MM^{3\times3}$ with $\det F\ge\delta$. That proof uses the theorem of
+Ben Belgacem and Bennequin. The proof of this theorem given in \cite[\S4.2]{oah-jpm-arxiv0901} smooths each
+vertex of a locally injective piecewise affine map by assuming that the cone formed by the images of the
+triangles around the vertex is a graph above some plane, which fails in general (Remark~\ref{rem:linkC}).
+
+The present paper gives a complete proof of the result of \cite{oah-jpm08b}, including the approximation theorems.
+Its main result, Theorem~\ref{th:main}, states that, under these hypotheses and for every
+$\{\eps_n\}_{n\in\NN}\subset\left]0,\infty\right[$ with $\lim_{n\to\infty}\eps_n=0$, the sequence $\{I_{\eps_n}\}_{n\in\NN}$
+$\Gamma(\pi)$-converges to $\Imem$, and that $\Q W_0=\Z W_0$, where $\Z W_0$ is the cell formula of
+Definition~\ref{def:Z}, with continuous piecewise affine test functions.
+
+The proof follows \cite{oah-jpm08b}. The thin layer is rescaled to $S\times\left]-\frac12,\frac12\right[$, and the
+energies are replaced by the reduced functionals $\I_\eps$ of Section~\ref{sec:liminf} on $W^{1,p}(S;\RR^3)$, endowed
+with the topology of $L^p(S;\RR^3)$. The $\Gamma$-lower limit of $\{\I_\eps\}_{\eps\in]0,\infty[}$ is bounded from below by
+the relaxation $\overline\I$ of the functional $\psi\mapsto\int_SW_0(\nabla\psi(x))\,dx$, and
+$\overline\I(\psi)=\int_S\Z W_0(\nabla\psi(x))\,dx$ for every $\psi\in W^{1,p}(S;\RR^3)$ by a relaxation theorem of
+\cite{oah-jpm07,oah-jpm08a}, once $\Z W_0$ is known to have $p$-growth (Section~\ref{sec:cell}). For a $C^1$
+immersion $\psi$, the recovery maps are $(x,t)\mapsto\psi(x)+\eps tg(x)$, where $g:\RR^2\to\RR^3$ is a continuous map
+such that $\det(\nabla\psi\mid g)$ is bounded from below by a positive constant on $\overline S$
+(Section~\ref{sec:recovery}). Such maps are obtained from an interchange theorem between infimum and integral,
+based on the selection theorem of Michael. It remains to prove that the relaxation $\overline\I_{\rm diff}$ along
+$C^1$ immersions equals $\overline\I$ (Section~\ref{sec:equality}). If two adjacent triangles of a piecewise affine
+map have opposite normals, no continuous map $g$ satisfies $\det(\nabla\psi\mid g)>0$ on both triangles. The
+theorem of Ben Belgacem and Bennequin (Section~\ref{sec:bbb}) gives the bound for locally injective piecewise
+affine maps. Laminations inside the triangles lower the density to the rank-one convex envelope $\R W_0$ while
+keeping the local injectivity, and the density of locally injective piecewise affine maps in
+$W^{1,p}(S;\RR^3)$ (Section~\ref{sec:density}), which rests on a theorem of Gromov and Eliashberg
+\cite{gromov-eliashberg71}, closes the argument. Section~\ref{sec:proofmain} passes from the reduced functionals to
+the $\Gamma(\pi)$-convergence.
+
+Theorem~\ref{th:main} and every numbered statement of the paper have been formalized in Lean~4 with the library
+Mathlib, with proofs that use no axiom beyond the three standard ones. The cited theorems of Michael, Whitney,
+Hopf, Whitney and Graustein, Acerbi and Fusco, and Dacorogna, and the results quoted from
+\cite{oah-jpm07,oah-jpm08a,oah-jpm03,oah-jpm-homog}, are proved in the formalization as well, in the cases used
+here. The correspondence between the statements of the paper and the Lean declarations is given in a companion document.

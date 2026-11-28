@@ -1,0 +1,20 @@
+% Figure fig:vertex (Subsection 10.3)
+\begin{tikzpicture}[scale=1.05,font=\small]
+\draw[thick] (0:3)--(80:3)--(150:3)--(215:3)--(290:3)--cycle;
+\foreach \a in {0,80,150,215,290}{
+  \begin{scope}[rotate=\a]
+  \fill[blue!20] (0,0)--(0.6,0.15)--(2.4,0.15)--(3,0)--(2.4,-0.15)--(0.6,-0.15)--cycle;
+  \draw[densely dotted] (0,0)--(1.5,0.375)--(3,0)--(1.5,-0.375)--cycle;
+  \draw[thick] (0,0)--(3,0);
+  \end{scope}}
+\draw[dashed] (0,0) circle (0.6);
+\draw[dashed,gray] (0,0) circle (1.2);
+\fill (0,0) circle (0.04) node[below left=-1pt] {$s$};
+\node[fill=white,inner sep=1pt] at (1.95,-0.65) {$R_\sigma$};
+\draw (1.85,-0.5)--(1.6,-0.25);
+\node[fill=white,inner sep=1pt] at (2.3,0.65) {$U^\sigma_n$};
+\draw (2.2,0.5)--(2.0,0.13);
+\node at (3.2,0.05) {$\sigma$};
+\node[fill=white,inner sep=1pt] at (-0.95,-0.15) {$B_{\varepsilon_n}(s)$};
+\node[gray,fill=white,inner sep=1pt] at (-0.75,1.45) {$B_{\varepsilon_1}(s)$};
+\end{tikzpicture}
