@@ -7,6 +7,8 @@ continuous, `p`-coercive, equal to `+∞` exactly on `{det F ≤ 0}` and bounded
 
 Authors: Omar Anza Hafsa, Jean-Philippe Mandallena.
 
+**Visual paper online:** https://calcvar-lab.github.io/membrane-det-positive/visual-paper/
+
 | Folder | Content |
 | --- | --- |
 | [`paper/`](paper/) | The article [`main.pdf`](paper/main.pdf), its sections ([`sections/`](paper/sections/), [`references.bib`](paper/references.bib)) and the companion document on the Lean correspondence |
