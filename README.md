@@ -9,7 +9,7 @@ Authors: Omar Anza Hafsa, Jean-Philippe Mandallena.
 
 | Folder | Content |
 | --- | --- |
-| [`paper/`](paper/) | LaTeX sources ([`main.tex`](paper/main.tex), [`sections/`](paper/sections/), [`references.bib`](paper/references.bib)) and the compiled [`main.pdf`](paper/main.pdf) |
+| [`paper/`](paper/) | The article [`main.pdf`](paper/main.pdf), its sections ([`sections/`](paper/sections/), [`references.bib`](paper/references.bib)) and the companion document on the Lean correspondence |
 | [`lean/`](lean/) | Lean 4 / Mathlib project; main theorem `MembraneDetPos.mainTheorem` ([`Statement.lean`](lean/MembraneDetPos/Statement.lean), [`Main.lean`](lean/MembraneDetPos/Main.lean)) |
 | [`visual-paper/`](visual-paper/) | Visual companion: open [`visual-paper/index.html`](visual-paper/index.html) |
 
