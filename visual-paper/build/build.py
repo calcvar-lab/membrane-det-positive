@@ -82,13 +82,13 @@ MAIN_RESULTS = ["th:main", "th:reduced", "th:equality", "cor:ZW0", "th:density",
 # of a section ("end": its label). Captions and notes are LaTeX with the macros of the paper.
 FIGURES = [
     {"id": "layer", "after": "th:main", "title": "From a thin layer to a membrane",
-     "caption": r"""Schematic cross-section. Left: the reference layer $S_\eps$. Right: the deformation
+     "caption": r"""Schematic cross-section. Left: the reference layer $\Sigma_\eps$. Right: the deformation
 $\phi_\eps(x,t)=\psi(x)+t\,h(x)$ of the proof of Proposition~\ref{prop:immersion}, where $\psi$ is an
 immersion (the dark curve) and $h$ a smooth field (the arrows) with $\det(\nabla\psi\mid h)$ bounded from below by a
 positive constant.
 Its thickness average is $\pi_\eps\phi_\eps=\psi$ for every $\eps$.""",
      "note": r"""The substitution $y_3=\eps t$ turns the energy into an integral on the fixed layer
-$S\times\left]-\frac12,\frac12\right[$ (Lemma~\ref{lem:rescale}). The third column of the gradient is
+$\Sigma\times\left]-\frac12,\frac12\right[$ (Lemma~\ref{lem:rescale}). The third column of the gradient is
 multiplied by $\eps^{-1}$: bounded energies force $\partial_3\hat\phi\to0$, and the third column
 becomes a free variable $\zeta$, over which the infimum defining $W_0$ is taken."""},
     {"id": "det", "after": "lem:W0", "title": "What the constraint $\det>0$ does to $W_0$",
