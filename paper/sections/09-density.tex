@@ -164,13 +164,13 @@ Then $\nabla f_\ast=\nabla f^1$ on $\Sigma$, and $\Vert f_\ast-f\Vert\le\eta$.
 
 \subsection{Approximation by immersions}\label{subsec:GE}
 \begin{theorem}\label{th:GE}
-Let $S\subset\RR^2$ be a bounded open set, $p\in\left[1,\infty\right[$ and $\psi\in C^1(\RR^2;\RR^3)$.
-There exist maps $\psi_n\in C^1(\RR^2;\RR^3)$, $n\in\NN$, which are immersions on $\overline S$ and such
-that $\lim_{n\to\infty}\Vert\psi_n-\psi\Vert_{W^{1,p}(S;\RR^3)}=0$.
+Let $\Sigma\subset\RR^2$ be a bounded open set, $p\in\left[1,\infty\right[$ and $\psi\in C^1(\RR^2;\RR^3)$.
+There exist maps $\psi_n\in C^1(\RR^2;\RR^3)$, $n\in\NN$, which are immersions on $\overline \Sigma$ and such
+that $\lim_{n\to\infty}\Vert\psi_n-\psi\Vert_{W^{1,p}(\Sigma;\RR^3)}=0$.
 \end{theorem}
 
 \begin{proof}
-Let $B\subset\RR^2$ be a closed ball with $\overline S\subset\inte B$, and let $\Vert\cdot\Vert$ be the norm of
+Let $B\subset\RR^2$ be a closed ball with $\overline \Sigma\subset\inte B$, and let $\Vert\cdot\Vert$ be the norm of
 $W^{1,p}(\inte B)$, applied componentwise. Let $\eta\in\left]0,\infty\right[$. By mollification, there exists
 $\psi^0=(\psi_1,\psi_2,\psi_3)\in C^\infty(\RR^2;\RR^3)$ with $\Vert\psi^0-\psi\Vert\le\eta$. We modify the components
 of $\psi^0$ one at a time.
@@ -216,19 +216,19 @@ $z+h\conv\{0,e_1,e_1+e_2\}$ and $z+h\conv\{0,e_2,e_1+e_2\}$, $z\in h\ZZ^2$. Ever
 $\T_h$ is a regular mesh.
 
 \begin{proposition}\label{prop:FE}
-Let $S\subset\RR^2$ be a bounded open set and let $\Psi\in C^1(\RR^2;\RR^3)$ be an immersion on
-$\overline S$. There exist Lipschitz maps $\psi_k\in\Affc(\RR^2;\RR^3)$, $k\in\NN$, locally injective on
-$\overline S$, such that $\lim_{k\to\infty}\Vert\psi_k-\Psi\Vert_{L^\infty(S;\RR^3)}=0$ and
-$\lim_{k\to\infty}\Vert\nabla\psi_k-\nabla\Psi\Vert_{L^\infty(S;\MM^{3\times2})}=0$.
+Let $\Sigma\subset\RR^2$ be a bounded open set and let $\Psi\in C^1(\RR^2;\RR^3)$ be an immersion on
+$\overline \Sigma$. There exist Lipschitz maps $\psi_k\in\Affc(\RR^2;\RR^3)$, $k\in\NN$, locally injective on
+$\overline \Sigma$, such that $\lim_{k\to\infty}\Vert\psi_k-\Psi\Vert_{L^\infty(\Sigma;\RR^3)}=0$ and
+$\lim_{k\to\infty}\Vert\nabla\psi_k-\nabla\Psi\Vert_{L^\infty(\Sigma;\MM^{3\times2})}=0$.
 \end{proposition}
 
 \begin{proof}
-Multiplying $\Psi$ by some $\theta\in C^\infty_c(\RR^2;[0,1])$ equal to $1$ near $\overline S$, we assume that
+Multiplying $\Psi$ by some $\theta\in C^\infty_c(\RR^2;[0,1])$ equal to $1$ near $\overline \Sigma$, we assume that
 $\Psi$ has compact support. Let $Q$ be an open square with sides parallel to the axes and
 $\dist(\mathrm{supp}\,\Psi,\RR^2\setminus Q)>1$, let $\omega$ be a modulus of continuity of $\nabla\Psi$,
 $K:=\sup\vert\nabla\Psi\vert$ and
 \[
-c_0:=\min\{\vert\nabla\Psi(x)v\vert:\ x\in\overline S\ \ \vert v\vert=1\}>0 .
+c_0:=\min\{\vert\nabla\Psi(x)v\vert:\ x\in\overline \Sigma\ \ \vert v\vert=1\}>0 .
 \]
 
 \smallskip\noindent\emph{Step 1.} Interpolation. Let $h\in\left]0,\frac12\right[$ be such that the vertices of $Q$ belong to
@@ -241,8 +241,8 @@ open triangle $T$ of $\T_h$
 \vert I_h\Psi-\Psi\vert\le4Kh .
 \end{equation}
 
-\smallskip\noindent\emph{Step 2.} We prove that $I_h\Psi$ is locally injective on $\overline S$ if
-$\sqrt2\,\omega(\sqrt2h)\le\frac{c_0}4$. Assume that $\sqrt2\,\omega(\sqrt2h)\le\frac{c_0}4$. Let $x_0\in\overline S$ and
+\smallskip\noindent\emph{Step 2.} We prove that $I_h\Psi$ is locally injective on $\overline \Sigma$ if
+$\sqrt2\,\omega(\sqrt2h)\le\frac{c_0}4$. Assume that $\sqrt2\,\omega(\sqrt2h)\le\frac{c_0}4$. Let $x_0\in\overline \Sigma$ and
 $r>0$ with $\vert\nabla\Psi-\nabla\Psi(x_0)\vert\le\frac{c_0}4$ on $B_r(x_0)$. For all $x,y\in B_r(x_0)$, the mean
 value inequality gives
 \[
@@ -256,13 +256,13 @@ Hence $I_h\Psi$ is injective on $B_r(x_0)$, and $\psi_k:=I_{h_k}\Psi$ with $h_k\
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{th:density}}\label{subsec:proofdensity}
-Let $\psi\in W^{1,p}(S;\RR^3)$ and $\eta\in\left]0,\infty\right[$, and write $\Vert\cdot\Vert$ for the norm of $W^{1,p}(S;\RR^3)$.
+Let $\psi\in W^{1,p}(\Sigma;\RR^3)$ and $\eta\in\left]0,\infty\right[$, and write $\Vert\cdot\Vert$ for the norm of $W^{1,p}(\Sigma;\RR^3)$.
 \begin{itemize}
-\item Since $S$ is a bounded open Lipschitz domain, there exists $\psi^1\in C^\infty_c(\RR^2;\RR^3)$ with
+\item Since $\Sigma$ is a bounded open Lipschitz domain, there exists $\psi^1\in C^\infty_c(\RR^2;\RR^3)$ with
 $\Vert\psi^1-\psi\Vert\le\eta$ \cite[Theorem 3.22]{adams-fournier03}.
-\item By Theorem~\ref{th:GE}, there exists $\Psi\in C^1(\RR^2;\RR^3)$, an immersion on $\overline S$, with
+\item By Theorem~\ref{th:GE}, there exists $\Psi\in C^1(\RR^2;\RR^3)$, an immersion on $\overline \Sigma$, with
 $\Vert\Psi-\psi^1\Vert\le\eta$.
-\item By Proposition~\ref{prop:FE} and the boundedness of $S$, there exists $\psi^2\in\Affli(S;\RR^3)$ with
+\item By Proposition~\ref{prop:FE} and the boundedness of $\Sigma$, there exists $\psi^2\in\Affli(\Sigma;\RR^3)$ with
 $\Vert\psi^2-\Psi\Vert\le\eta$.
 \end{itemize}
 Hence $\Vert\psi^2-\psi\Vert\le3\eta$. \qed

@@ -129,46 +129,46 @@ $\Z f:\MM^{m\times N}\to[0,\infty]$ is defined, for every $F\in\MM^{m\times N}$,
 With $\phi:=0$, \eqref{eq:ZW} gives $\Z f\le f$ for every function $f:\MM^{m\times N}\to[0,\infty]$.
 
 \subsection{Thin domains and \texorpdfstring{$\Gamma(\pi)$}{Gamma(pi)}-convergence}\label{subsec:thin}
-Let $S\subset\RR^2$ be a bounded open set. For every $\eps\in\left]0,\infty\right[$, we set
+Let $\Sigma\subset\RR^2$ be a bounded open set. For every $\eps\in\left]0,\infty\right[$, we set
 \[
-S_\eps:=\left\{y\in\RR^3:\ (y_1,y_2)\in S\ \ \vert y_3\vert<\tfrac\eps2\right\}.
+\Sigma_\eps:=\left\{y\in\RR^3:\ (y_1,y_2)\in \Sigma\ \ \vert y_3\vert<\tfrac\eps2\right\}.
 \]
 Let $W:\MM^{3\times3}\to[0,\infty]$ be a function. For every $\eps\in\left]0,\infty\right[$ and every
-$\phi\in W^{1,p}(S_\eps;\RR^3)$, we set
+$\phi\in W^{1,p}(\Sigma_\eps;\RR^3)$, we set
 \[
-I_\eps(\phi):=\frac1\eps\int_{S_\eps}W(\nabla\phi(y))\,dy
+I_\eps(\phi):=\frac1\eps\int_{\Sigma_\eps}W(\nabla\phi(y))\,dy
 \]
-and we define $\pi_\eps\phi:S\to\RR^3$ and $\pi_\eps(\nabla'\phi):S\to\MM^{3\times2}$, for every
-$x\in S$, by
+and we define $\pi_\eps\phi:\Sigma\to\RR^3$ and $\pi_\eps(\nabla'\phi):\Sigma\to\MM^{3\times2}$, for every
+$x\in \Sigma$, by
 \[
 \pi_\eps\phi(x):=\frac1\eps\int_{-\frac\eps2}^{\frac\eps2}\phi(x,t)\,dt
 \quad\text{and}\quad
 \pi_\eps(\nabla'\phi)(x):=\frac1\eps\int_{-\frac\eps2}^{\frac\eps2}\p{\nabla\phi(x,t)}'\,dt,
 \]
 where $\nabla'\phi:=(\nabla\phi)'$. By the Fubini theorem, for a.e.
-$x\in S$, the functions $t\mapsto\phi(x,t)$ and $t\mapsto\nabla\phi(x,t)$ are integrable on
+$x\in \Sigma$, the functions $t\mapsto\phi(x,t)$ and $t\mapsto\nabla\phi(x,t)$ are integrable on
 $\left]-\frac\eps2,\frac\eps2\right[$. On the remaining negligible set, we set both averages
 equal to $0$. For every function $\Wmem:\MM^{3\times2}\to[0,\infty]$ and every
-$\psi\in W^{1,p}(S;\RR^3)$, we set
+$\psi\in W^{1,p}(\Sigma;\RR^3)$, we set
 \[
-\Imem(\psi):=\int_S\Wmem(\nabla\psi(x))\,dx .
+\Imem(\psi):=\int_\Sigma\Wmem(\nabla\psi(x))\,dx .
 \]
 
 \begin{definition}\label{def:gammapi}
 Let $\{\eps_n\}_{n\in\NN}\subset\left]0,\infty\right[$ with $\lim_{n\to\infty}\eps_n=0$ and let
-$\Wmem:\MM^{3\times2}\to[0,\infty]$ be a function. For every $\psi\in W^{1,p}(S;\RR^3)$, set
+$\Wmem:\MM^{3\times2}\to[0,\infty]$ be a function. For every $\psi\in W^{1,p}(\Sigma;\RR^3)$, set
 \begin{align*}
-\mathcal A(\psi):=\Big\{\{\phi_n\}_{n\in\NN}\in\prod_{n\in\NN}W^{1,p}(S_{\eps_n};\RR^3):\ &\pi_{\eps_n}\phi_n\wto\psi\text{ in }L^p(S;\RR^3)\\
-&\pi_{\eps_n}(\nabla'\phi_n)\wto\nabla\psi\text{ in }L^p(S;\MM^{3\times2})\Big\}.
+\mathcal A(\psi):=\Big\{\{\phi_n\}_{n\in\NN}\in\prod_{n\in\NN}W^{1,p}(\Sigma_{\eps_n};\RR^3):\ &\pi_{\eps_n}\phi_n\wto\psi\text{ in }L^p(\Sigma;\RR^3)\\
+&\pi_{\eps_n}(\nabla'\phi_n)\wto\nabla\psi\text{ in }L^p(\Sigma;\MM^{3\times2})\Big\}.
 \end{align*}
 We say that $\{I_{\eps_n}\}_{n\in\NN}$ \emph{$\Gamma(\pi)$-converges} to $\Imem$ if
 \begin{hypabc}
-\item\label{gp:liminf} for every $\psi\in W^{1,p}(S;\RR^3)$ and every
+\item\label{gp:liminf} for every $\psi\in W^{1,p}(\Sigma;\RR^3)$ and every
 $\{\phi_n\}_{n\in\NN}\in\mathcal A(\psi)$
 \[
 \Imem(\psi)\le\liminf_{n\to\infty}I_{\eps_n}(\phi_n);
 \]
-\item\label{gp:limsup} for every $\psi\in W^{1,p}(S;\RR^3)$, there exists
+\item\label{gp:limsup} for every $\psi\in W^{1,p}(\Sigma;\RR^3)$, there exists
 $\{\phi_n\}_{n\in\NN}\in\mathcal A(\psi)$ such that
 \[
 \limsup_{n\to\infty}I_{\eps_n}(\phi_n)\le\Imem(\psi).
@@ -195,7 +195,7 @@ W_0(\xi):=\inf_{\zeta\in\RR^3}W(\xi\mid\zeta).
 Continuity of $W$ refers to the usual topology of $[0,\infty]$.
 
 \begin{theorem}\label{th:main}
-Let $S\subset\RR^2$ be a nonempty bounded open Lipschitz domain. Let
+Let $\Sigma\subset\RR^2$ be a nonempty bounded open Lipschitz domain. Let
 $W:\MM^{3\times3}\to[0,\infty]$ be continuous and satisfy \ref{H1}, \ref{H2} and \ref{H3}. Then
 \begin{hyproman}
 \item\label{main:gamma} for every $\{\eps_n\}_{n\in\NN}\subset\left]0,\infty\right[$ with
@@ -208,7 +208,7 @@ $\Imem$ with $\Wmem:=\Q W_0$;
 The proof of Theorem~\ref{th:main} is given in Section~\ref{subsec:proofmain}. By
 Proposition~\ref{prop:ZW0growth} and Corollary~\ref{cor:ZW0}, $\Q W_0=\Z W_0$ is continuous, and there
 exists $c\in\left]0,\infty\right[$ such that $\Q W_0(\xi)\le c(1+\vert\xi\vert^p)$ for every $\xi\in\MM^{3\times2}$. Hence,
-for every $\psi\in W^{1,p}(S;\RR^3)$, $\Imem(\psi)$ is the usual integral of a Borel function and is finite.
+for every $\psi\in W^{1,p}(\Sigma;\RR^3)$, $\Imem(\psi)$ is the usual integral of a Borel function and is finite.
 
 \begin{remark}\label{rem:example}
 Let $W:\MM^{3\times3}\to[0,\infty]$ be continuous and satisfy \ref{H2}. For every $F\in\MM^{3\times3}$ with

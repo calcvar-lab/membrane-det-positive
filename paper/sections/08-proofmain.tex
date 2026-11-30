@@ -2,31 +2,31 @@
 \section{Proof of Theorem~\ref{th:main}}\label{sec:proofmain}
 \subsection{Rescaling}\label{subsec:rescale}
 \begin{lemma}\label{lem:rescale}
-Let $S\subset\RR^2$ be a bounded open set, let $\eps\in\left]0,\infty\right[$ and $u\in W^{1,p}(\Sl;\RR^3)$, and define
-$\phi:S_\eps\to\RR^3$ by $\phi(x,y_3):=u(x,\frac{y_3}\eps)$ for every $(x,y_3)\in S_\eps$.
+Let $\Sigma\subset\RR^2$ be a bounded open set, let $\eps\in\left]0,\infty\right[$ and $u\in W^{1,p}(\Sl;\RR^3)$, and define
+$\phi:\Sigma_\eps\to\RR^3$ by $\phi(x,y_3):=u(x,\frac{y_3}\eps)$ for every $(x,y_3)\in \Sigma_\eps$.
 \begin{hyproman}
-\item\label{resc:W} the map $\phi$ belongs to $W^{1,p}(S_\eps;\RR^3)$ and for a.e. $(x,y_3)\in S_\eps$
+\item\label{resc:W} the map $\phi$ belongs to $W^{1,p}(\Sigma_\eps;\RR^3)$ and for a.e. $(x,y_3)\in \Sigma_\eps$
 \[
 \nabla\phi(x,y_3)=\Big((\nabla u)'\big(x,\tfrac{y_3}\eps\big)\ \Big|\ \eps^{-1}\nabla u\big(x,\tfrac{y_3}\eps\big)e_3\Big).
 \]
-\item\label{resc:avg} the averages satisfy $\pi_\eps\phi=\pi u$ and $\pi_\eps(\nabla'\phi)=\pi((\nabla u)')$ a.e. in $S$.
+\item\label{resc:avg} the averages satisfy $\pi_\eps\phi=\pi u$ and $\pi_\eps(\nabla'\phi)=\pi((\nabla u)')$ a.e. in $\Sigma$.
 \item\label{resc:en} If $W:\MM^{3\times3}\to[0,\infty]$ is continuous, then $I_\eps(\phi)=J_\eps(u)$.
-\item\label{resc:all} For every $\phi\in W^{1,p}(S_\eps;\RR^3)$, the map $u:\Sl\to\RR^3$ defined by
+\item\label{resc:all} For every $\phi\in W^{1,p}(\Sigma_\eps;\RR^3)$, the map $u:\Sl\to\RR^3$ defined by
 $u(x,t):=\phi(x,\eps t)$ for every $(x,t)\in\Sl$ belongs to $W^{1,p}(\Sl;\RR^3)$, and
-$\phi(x,y_3)=u(x,\frac{y_3}\eps)$ for every $(x,y_3)\in S_\eps$.
+$\phi(x,y_3)=u(x,\frac{y_3}\eps)$ for every $(x,y_3)\in \Sigma_\eps$.
 \end{hyproman}
 \end{lemma}
 
 \begin{proof}
 Define $\Phi_\eps:\RR^3\to\RR^3$ by $\Phi_\eps(x,t):=(x,\eps t)$ for every $(x,t)\in\RR^2\times\RR$. It is a linear
-isomorphism with $\Phi_\eps(\Sl)=S_\eps$ and $\det\Phi_\eps=\eps$, and $\phi=u\circ\Phi_\eps^{-1}$ on $S_\eps$. The chain
+isomorphism with $\Phi_\eps(\Sl)=\Sigma_\eps$ and $\det\Phi_\eps=\eps$, and $\phi=u\circ\Phi_\eps^{-1}$ on $\Sigma_\eps$. The chain
 rule for weak gradients under linear isomorphisms gives \ref{resc:W} and \ref{resc:all}, and \ref{resc:W} reads
 \[
 \nabla\phi(\Phi_\eps(x,t))=(\nabla u)_\eps(x,t)\qquad\text{for a.e. }(x,t)\in\Sl .
 \]
 The change of variables $y_3=\eps t$ gives \ref{resc:avg} and
 \[
-I_\eps(\phi)=\frac1\eps\int_{S_\eps}W(\nabla\phi(y))\,dy=\int_{\Sl}W\big((\nabla u)_\eps(x,t)\big)\,dx\,dt=J_\eps(u).
+I_\eps(\phi)=\frac1\eps\int_{\Sigma_\eps}W(\nabla\phi(y))\,dy=\int_{\Sl}W\big((\nabla u)_\eps(x,t)\big)\,dx\,dt=J_\eps(u).
 \]
 Since $W$ is continuous, $W\circ\nabla\phi$ is a.e. equal to a Borel function for every representative of $\nabla\phi$,
 so that the lower integral of Subsection~\ref{subsec:notation} is the usual integral.
@@ -34,10 +34,10 @@ so that the lower integral of Subsection~\ref{subsec:notation} is the usual inte
 
 \subsection{The lower bound}\label{subsec:gammapiliminf}
 \begin{proposition}\label{prop:gpliminf}
-Let $S$ and $W$ be as in Theorem~\ref{th:main}. Let $\{\eps_n\}_{n\in\NN}\subset\left]0,\infty\right[$ with
-$\lim_{n\to\infty}\eps_n=0$, let $\psi\in W^{1,p}(S;\RR^3)$, and let $\{\phi_n\}_{n\in\NN}\in\mathcal A(\psi)$. Then
+Let $\Sigma$ and $W$ be as in Theorem~\ref{th:main}. Let $\{\eps_n\}_{n\in\NN}\subset\left]0,\infty\right[$ with
+$\lim_{n\to\infty}\eps_n=0$, let $\psi\in W^{1,p}(\Sigma;\RR^3)$, and let $\{\phi_n\}_{n\in\NN}\in\mathcal A(\psi)$. Then
 \[
-\int_S\Z W_0(\nabla\psi(x))\,dx\le\liminf_{n\to\infty}I_{\eps_n}(\phi_n).
+\int_\Sigma\Z W_0(\nabla\psi(x))\,dx\le\liminf_{n\to\infty}I_{\eps_n}(\phi_n).
 \]
 \end{proposition}
 
@@ -58,73 +58,73 @@ J_{\eps_n}(u_n)=I_{\eps_n}(\phi_n),\quad\pi u_n=\pi_{\eps_n}\phi_n\quad\text{and
 \]
 For every $n\in\NN$ and every $G\in\MM^{3\times3}$, $\vert G\vert\le\vert G_{\eps_n}\vert$ since $\eps_n\le1$. Hence \ref{H1}
 gives $\int_{\Sl}\vert\nabla u_n(y)\vert^p\,dy\le\frac{L+1}C$ for every $n\in\NN$, where $C$ is the constant of \ref{H1}.
-Since $\pi_{\eps_n}\phi_n\wto\psi$ in $L^p(S;\RR^3)$, the sequence $\{\pi u_n\}_{n\in\NN}$ is bounded in
-$W^{1,p}(S;\RR^3)$. Since the embedding of $W^{1,p}(S;\RR^3)$ into $L^p(S;\RR^3)$ is compact and every limit point
-of $\{\pi u_n\}_{n\in\NN}$ in $L^p(S;\RR^3)$ is the weak limit $\psi$, $\pi u_n\to\psi$.
+Since $\pi_{\eps_n}\phi_n\wto\psi$ in $L^p(\Sigma;\RR^3)$, the sequence $\{\pi u_n\}_{n\in\NN}$ is bounded in
+$W^{1,p}(\Sigma;\RR^3)$. Since the embedding of $W^{1,p}(\Sigma;\RR^3)$ into $L^p(\Sigma;\RR^3)$ is compact and every limit point
+of $\{\pi u_n\}_{n\in\NN}$ in $L^p(\Sigma;\RR^3)$ is the weak limit $\psi$, $\pi u_n\to\psi$.
 
 \smallskip\noindent\emph{Step 2.} We prove the proposition. Let $\delta\in\left]0,\infty\right[$. There exists $n_\delta\in\NN$
 such that $J_{\eps_n}(u_n)\le L+\delta$ for every $n\ge n_\delta$. Proposition~\ref{prop:liminfseq}, applied to the
 sequences $\{\eps_{n+n_\delta}\}_{n\in\NN}$, $\{\pi u_{n+n_\delta}\}_{n\in\NN}$ and $\{u_{n+n_\delta}\}_{n\in\NN}$ with $B:=L+\delta$,
 and Proposition~\ref{prop:Ibar} give
 \[
-\int_S\Z W_0(\nabla\psi(x))\,dx=\overline\I(\psi)\le L+\delta .
+\int_\Sigma\Z W_0(\nabla\psi(x))\,dx=\overline\I(\psi)\le L+\delta .
 \]
 Letting $\delta\to0$ proves the claim.
 \end{proof}
 
 \subsection{Recovery sequences}\label{subsec:gammapilimsup}
 \begin{proposition}\label{prop:gplimsup}
-Let $S$ and $W$ be as in Theorem~\ref{th:main}. Let $\{\eps_n\}_{n\in\NN}\subset\left]0,\infty\right[$ with
-$\lim_{n\to\infty}\eps_n=0$ and let $\psi\in W^{1,p}(S;\RR^3)$ with $\int_S\Z W_0(\nabla\psi(x))\,dx<\infty$. There exists
+Let $\Sigma$ and $W$ be as in Theorem~\ref{th:main}. Let $\{\eps_n\}_{n\in\NN}\subset\left]0,\infty\right[$ with
+$\lim_{n\to\infty}\eps_n=0$ and let $\psi\in W^{1,p}(\Sigma;\RR^3)$ with $\int_\Sigma\Z W_0(\nabla\psi(x))\,dx<\infty$. There exists
 $\{\phi_n\}_{n\in\NN}\in\mathcal A(\psi)$ such that
 \[
-\limsup_{n\to\infty}I_{\eps_n}(\phi_n)\le\int_S\Z W_0(\nabla\psi(x))\,dx .
+\limsup_{n\to\infty}I_{\eps_n}(\phi_n)\le\int_\Sigma\Z W_0(\nabla\psi(x))\,dx .
 \]
 \end{proposition}
 
 \begin{proof}
-Set $E:=\int_S\Z W_0(\nabla\psi(x))\,dx$.
+Set $E:=\int_\Sigma\Z W_0(\nabla\psi(x))\,dx$.
 
 \smallskip\noindent\emph{Step 1.} We prove that there exists $\{u_n\}_{n\in\NN}\subset W^{1,p}(\Sl;\RR^3)$ such that
 \[
 \pi u_n\to\psi\quad\text{and}\quad\limsup_{n\to\infty}J_{\eps_n}(u_n)\le E .
 \]
 Let $k\in\NN^\ast$. By Theorem~\ref{th:reduced}, $\p{\Gamma\text{-}\limsup_{\eps\to0}\I_\eps}(\psi)\le E$. By the definition
-of this upper limit, there exists $\{v^k_\eps\}_{\eps\in]0,\infty[}\subset W^{1,p}(S;\RR^3)$ with $v^k_\eps\to\psi$ and
+of this upper limit, there exists $\{v^k_\eps\}_{\eps\in]0,\infty[}\subset W^{1,p}(\Sigma;\RR^3)$ with $v^k_\eps\to\psi$ and
 $\limsup_{\eps\to0}\I_\eps(v^k_\eps)<E+\frac1k$. Since $\lim_{n\to\infty}\eps_n=0$, there exists $n_k\in\NN$ such that for
 every $n\ge n_k$
 \[
-\Vert v^k_{\eps_n}-\psi\Vert_{L^p(S;\RR^3)}\le\tfrac1k\quad\text{and}\quad\I_{\eps_n}(v^k_{\eps_n})<E+\tfrac1k .
+\Vert v^k_{\eps_n}-\psi\Vert_{L^p(\Sigma;\RR^3)}\le\tfrac1k\quad\text{and}\quad\I_{\eps_n}(v^k_{\eps_n})<E+\tfrac1k .
 \]
 Replacing $n_k$ by $\max\{k,n_k\}$, we assume that $n_k\ge k$ for every $k\in\NN^\ast$. For every $n\in\NN$ with
 $n\ge n_1$, set $k(n):=\max\{k\in\{1,\dots,n\}:\ n_k\le n\}$. By the definition of $\I_{\eps_n}$, there exists
-$u_n\in W^{1,p}(\Sl;\RR^3)$ with $\pi u_n=v^{k(n)}_{\eps_n}$ a.e. in $S$ and
+$u_n\in W^{1,p}(\Sl;\RR^3)$ with $\pi u_n=v^{k(n)}_{\eps_n}$ a.e. in $\Sigma$ and
 \[
 J_{\eps_n}(u_n)<E+\tfrac1{k(n)} .
 \]
 For every $n\in\NN$ with $n<n_1$, set $u_n(x,t):=\psi(x)$ for every $(x,t)\in\Sl$. Since $\lim_{n\to\infty}k(n)=\infty$, the
 sequence $\{u_n\}_{n\in\NN}$ is suitable.
 
-\smallskip\noindent\emph{Step 2.} We prove the proposition. For every $n\in\NN$, define $\phi_n:S_{\eps_n}\to\RR^3$ by
-$\phi_n(x,y_3):=u_n(x,\frac{y_3}{\eps_n})$ for every $(x,y_3)\in S_{\eps_n}$. By Lemma~\ref{lem:rescale} and Step~1,
-$\phi_n\in W^{1,p}(S_{\eps_n};\RR^3)$ and $\pi_{\eps_n}\phi_n=\pi u_n$ for every $n\in\NN$, $\pi_{\eps_n}\phi_n\to\psi$ and
+\smallskip\noindent\emph{Step 2.} We prove the proposition. For every $n\in\NN$, define $\phi_n:\Sigma_{\eps_n}\to\RR^3$ by
+$\phi_n(x,y_3):=u_n(x,\frac{y_3}{\eps_n})$ for every $(x,y_3)\in \Sigma_{\eps_n}$. By Lemma~\ref{lem:rescale} and Step~1,
+$\phi_n\in W^{1,p}(\Sigma_{\eps_n};\RR^3)$ and $\pi_{\eps_n}\phi_n=\pi u_n$ for every $n\in\NN$, $\pi_{\eps_n}\phi_n\to\psi$ and
 \[
 \limsup_{n\to\infty}I_{\eps_n}(\phi_n)=\limsup_{n\to\infty}J_{\eps_n}(u_n)\le E .
 \]
 As in Step~1 of the proof of Proposition~\ref{prop:gpliminf}, with $E+1$ in place of $L+1$, \ref{H1} shows that
-$\{\pi_{\eps_n}(\nabla'\phi_n)\}_{n\in\NN}=\{\nabla(\pi u_n)\}_{n\in\NN}$ is bounded in $L^p(S;\MM^{3\times2})$, up to finitely
+$\{\pi_{\eps_n}(\nabla'\phi_n)\}_{n\in\NN}=\{\nabla(\pi u_n)\}_{n\in\NN}$ is bounded in $L^p(\Sigma;\MM^{3\times2})$, up to finitely
 many terms. Every weak limit point of this sequence is the weak gradient of $\psi$. Hence
-$\pi_{\eps_n}(\nabla'\phi_n)\wto\nabla\psi$ in $L^p(S;\MM^{3\times2})$, and $\{\phi_n\}_{n\in\NN}\in\mathcal A(\psi)$.
+$\pi_{\eps_n}(\nabla'\phi_n)\wto\nabla\psi$ in $L^p(\Sigma;\MM^{3\times2})$, and $\{\phi_n\}_{n\in\NN}\in\mathcal A(\psi)$.
 \end{proof}
 
 \subsection{Conclusion}\label{subsec:proofmain}
 \begin{proof}[Proof of Theorem~\ref{th:main}]
 Assertion~\ref{main:formula} is Corollary~\ref{cor:ZW0}. Let $\{\eps_n\}_{n\in\NN}\subset\left]0,\infty\right[$ with
-$\lim_{n\to\infty}\eps_n=0$, set $\Wmem:=\Q W_0$, so that $\Wmem=\Z W_0$, and let $\psi\in W^{1,p}(S;\RR^3)$.
+$\lim_{n\to\infty}\eps_n=0$, set $\Wmem:=\Q W_0$, so that $\Wmem=\Z W_0$, and let $\psi\in W^{1,p}(\Sigma;\RR^3)$.
 \begin{itemize}
 \item Condition~\ref{gp:liminf} of Definition~\ref{def:gammapi} is Proposition~\ref{prop:gpliminf}.
 \item Condition~\ref{gp:limsup}: if $\Imem(\psi)<\infty$, it is Proposition~\ref{prop:gplimsup}. If $\Imem(\psi)=\infty$,
-define, for every $n\in\NN$, $\phi_n:S_{\eps_n}\to\RR^3$ by $\phi_n(x,y_3):=\psi(x)$ for every $(x,y_3)\in S_{\eps_n}$.
+define, for every $n\in\NN$, $\phi_n:\Sigma_{\eps_n}\to\RR^3$ by $\phi_n(x,y_3):=\psi(x)$ for every $(x,y_3)\in \Sigma_{\eps_n}$.
 Then $\pi_{\eps_n}\phi_n=\psi$ and $\pi_{\eps_n}(\nabla'\phi_n)=\nabla\psi$ for every $n\in\NN$, so that
 $\{\phi_n\}_{n\in\NN}\in\mathcal A(\psi)$, and the inequality of condition~\ref{gp:limsup} holds since its right-hand
 side is infinite.\qedhere

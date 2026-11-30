@@ -202,25 +202,25 @@ continuous piecewise affine map.
 \end{remark}
 
 \subsection{Reduction}\label{subsec:bbbreduction}
-Let $S\subset\RR^2$ be a bounded open set and $\psi\in\Affli(S;\RR^3)$.
+Let $\Sigma\subset\RR^2$ be a bounded open set and $\psi\in\Affli(\Sigma;\RR^3)$.
 
 \smallskip\noindent\emph{A neighbourhood of injectivity.} For every $x\in\RR^2$ and every $r\in\left]0,\infty\right[$
 such that $\psi$ is injective on $B_r(x)$, $\psi$ is locally injective on $B_{r/2}(x)$. Hence there exists an open set
-$U\subset\RR^2$ with $\overline S\subset U$ such that $\psi$ is locally injective on $U$.
+$U\subset\RR^2$ with $\overline \Sigma\subset U$ such that $\psi$ is locally injective on $U$.
 
 \smallskip\noindent\emph{Refinement of the mesh.} Subdividing every triangle of a regular mesh for $\psi$ into four
 triangles by the midpoints of its edges gives a regular mesh for $\psi$ whose triangles have half the diameter. Since
-$\dist(\overline S,\RR^2\setminus U)>0$, finitely many subdivisions give a regular mesh $\{T_i\}_{i\in I_1}$ for $\psi$ such that,
+$\dist(\overline \Sigma,\RR^2\setminus U)>0$, finitely many subdivisions give a regular mesh $\{T_i\}_{i\in I_1}$ for $\psi$ such that,
 with
 \[
-I:=\{i\in I_1:\ T_i\cap\overline S\ne\emptyset\},
+I:=\{i\in I_1:\ T_i\cap\overline \Sigma\ne\emptyset\},
 \]
 $T_i\subset U$ for every $i\in I$. Set
 \[
 \Omega_0:=\inte\Big(\bigcup_{i\in I}T_i\Big).
 \]
 
-\smallskip\noindent\emph{We prove that $\overline S\subset\Omega_0$.} Let $x\in\overline S$, and let $r\in\left]0,\infty\right[$ be such that
+\smallskip\noindent\emph{We prove that $\overline \Sigma\subset\Omega_0$.} Let $x\in\overline \Sigma$, and let $r\in\left]0,\infty\right[$ be such that
 $\psi$ is injective on $B_r(x)$. Since $\psi=0$ on $\RR^2\setminus\bigcup_{i\in I_1}T_i$, the open set
 $B_r(x)\setminus\bigcup_{i\in I_1}T_i$ is empty, so that $B_r(x)\subset\bigcup_{i\in I_1}T_i$. Since the mesh is finite, there exists
 $r'\in\left]0,r\right]$ such that
@@ -568,7 +568,7 @@ Hence $\lim_{n\to\infty}\sup_{x\in\Omega_0}\vert\phi_n(x)-\psi(x)\vert=0$. Moreo
 Hence $\lim_{n\to\infty}\Vert\nabla\phi_n-\nabla\psi\Vert_{L^p(\Omega_0;\MM^{3\times2})}=0$.
 
 \smallskip\noindent\emph{Step 4.} Definition of $\psi_n$. Let $\chi_0\in C^\infty_c(\Omega_0;[0,1])$ be equal to $1$ on a
-neighbourhood of $\overline S$. For every $n\in\NN^\ast$, define $\psi_n:\RR^2\to\RR^3$ by $\psi_n:=\chi_0\phi_n$ on
+neighbourhood of $\overline \Sigma$. For every $n\in\NN^\ast$, define $\psi_n:\RR^2\to\RR^3$ by $\psi_n:=\chi_0\phi_n$ on
 $\Omega_0$ and $\psi_n:=0$ on $\RR^2\setminus\Omega_0$. Then $\psi_n\in C^1(\RR^2;\RR^3)$ has compact support, hence is
-Lipschitz, $\psi_n=\phi_n$ on $S$, and $\nabla\psi_n(\overline S)\subset\MM_\delta$. By Step~3, the sequence
+Lipschitz, $\psi_n=\phi_n$ on $\Sigma$, and $\nabla\psi_n(\overline \Sigma)\subset\MM_\delta$. By Step~3, the sequence
 $\{\psi_{n+1}\}_{n\in\NN}$ satisfies Theorem~\ref{th:bbb}. \qed

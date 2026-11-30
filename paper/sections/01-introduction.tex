@@ -1,25 +1,25 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Introduction}\label{sec:intro}
-Let $p\in\left]1,\infty\right[$ and let $S\subset\RR^2$ be a bounded open set. For every $\eps\in\left]0,\infty\right[$,
-set $S_\eps:=S\times\left]-\frac\eps2,\frac\eps2\right[$. A hyperelastic material occupies $S_\eps$ in its reference
+Let $p\in\left]1,\infty\right[$ and let $\Sigma\subset\RR^2$ be a bounded open set. For every $\eps\in\left]0,\infty\right[$,
+set $\Sigma_\eps:=\Sigma\times\left]-\frac\eps2,\frac\eps2\right[$. A hyperelastic material occupies $\Sigma_\eps$ in its reference
 configuration, and its stored energy density is a function $W:\MM^{3\times3}\to[0,\infty]$, where $\MM^{3\times3}$ is
-the space of real $3\times3$ matrices. For every $\eps\in\left]0,\infty\right[$ and every $\phi\in W^{1,p}(S_\eps;\RR^3)$, the
+the space of real $3\times3$ matrices. For every $\eps\in\left]0,\infty\right[$ and every $\phi\in W^{1,p}(\Sigma_\eps;\RR^3)$, the
 rescaled elastic energy is
 \begin{equation}\label{eq:Ieps-intro}
-I_\eps(\phi):=\frac1\eps\int_{S_\eps}W(\nabla\phi(y))\,dy .
+I_\eps(\phi):=\frac1\eps\int_{\Sigma_\eps}W(\nabla\phi(y))\,dy .
 \end{equation}
 The 3D--2D passage is the study of the family $\{I_\eps\}_{\eps\in]0,\infty[}$ when $\eps\to0$. The relevant notion
 is the $\Gamma(\pi)$-convergence of Anzellotti, Baldo and Percivale \cite{anzellotti-baldo-percivale94}, in which
-the maps $\phi\in W^{1,p}(S_\eps;\RR^3)$ are compared with their averages $\pi_\eps\phi$ across the thickness. For
+the maps $\phi\in W^{1,p}(\Sigma_\eps;\RR^3)$ are compared with their averages $\pi_\eps\phi$ across the thickness. For
 every $\xi\in\MM^{3\times2}$, the space of real $3\times2$ matrices, set
 \[
 W_0(\xi):=\inf_{\zeta\in\RR^3}W(\xi\mid\zeta),
 \]
 where $(\xi\mid\zeta)\in\MM^{3\times3}$ is the matrix whose first two columns are those of $\xi$ and whose third
 column is $\zeta$. The candidate limit is the nonlinear membrane energy defined, for every
-$\psi\in W^{1,p}(S;\RR^3)$, by
+$\psi\in W^{1,p}(\Sigma;\RR^3)$, by
 \[
-\Imem(\psi):=\int_S\Q W_0(\nabla\psi(x))\,dx ,
+\Imem(\psi):=\int_\Sigma\Q W_0(\nabla\psi(x))\,dx ,
 \]
 where $\Q W_0$ is the quasiconvex envelope of $W_0$ (Definition~\ref{def:qc}). This formula is due to Percivale
 \cite{percivale91}. Le Dret and Raoult \cite[Theorem 2]{ledret-raoult95} proved that $\Imem$ is the
@@ -51,14 +51,14 @@ $\{\eps_n\}_{n\in\NN}\subset\left]0,\infty\right[$ with $\lim_{n\to\infty}\eps_n
 $\Gamma(\pi)$-converges to $\Imem$, and that $\Q W_0=\Z W_0$, where $\Z W_0$ is the cell formula of
 Definition~\ref{def:Z}, with continuous piecewise affine test functions.
 
-The proof follows \cite{oah-jpm08b}. The thin layer is rescaled to $S\times\left]-\frac12,\frac12\right[$, and the
-energies are replaced by the reduced functionals $\I_\eps$ of Section~\ref{sec:liminf} on $W^{1,p}(S;\RR^3)$, endowed
-with the topology of $L^p(S;\RR^3)$. The $\Gamma$-lower limit of $\{\I_\eps\}_{\eps\in]0,\infty[}$ is bounded from below by
+The proof follows \cite{oah-jpm08b}. The thin layer is rescaled to $\Sigma\times\left]-\frac12,\frac12\right[$, and the
+energies are replaced by the reduced functionals $\I_\eps$ of Section~\ref{sec:liminf} on $W^{1,p}(\Sigma;\RR^3)$, endowed
+with the topology of $L^p(\Sigma;\RR^3)$. The $\Gamma$-lower limit of $\{\I_\eps\}_{\eps\in]0,\infty[}$ is bounded from below by
 the relaxation $\overline\I$ of the functional $\psi\mapsto\int_SW_0(\nabla\psi(x))\,dx$, and
-$\overline\I(\psi)=\int_S\Z W_0(\nabla\psi(x))\,dx$ for every $\psi\in W^{1,p}(S;\RR^3)$ by a relaxation theorem of
+$\overline\I(\psi)=\int_\Sigma\Z W_0(\nabla\psi(x))\,dx$ for every $\psi\in W^{1,p}(\Sigma;\RR^3)$ by a relaxation theorem of
 \cite{oah-jpm07,oah-jpm08a}, once $\Z W_0$ is known to have $p$-growth (Section~\ref{sec:cell}). For a $C^1$
 immersion $\psi$, the recovery maps are $(x,t)\mapsto\psi(x)+\eps tg(x)$, where $g:\RR^2\to\RR^3$ is a continuous map
-such that $\det(\nabla\psi\mid g)$ is bounded from below by a positive constant on $\overline S$
+such that $\det(\nabla\psi\mid g)$ is bounded from below by a positive constant on $\overline \Sigma$
 (Section~\ref{sec:recovery}). Such maps are obtained from an interchange theorem between infimum and integral,
 based on the selection theorem of Michael. It remains to prove that the relaxation $\overline\I_{\rm diff}$ along
 $C^1$ immersions equals $\overline\I$ (Section~\ref{sec:equality}). If two adjacent triangles of a piecewise affine
@@ -66,7 +66,7 @@ map have opposite normals, no continuous map $g$ satisfies $\det(\nabla\psi\mid 
 theorem of Ben Belgacem and Bennequin (Section~\ref{sec:bbb}) gives the bound for locally injective piecewise
 affine maps. Laminations inside the triangles lower the density to the rank-one convex envelope $\R W_0$ while
 keeping the local injectivity, and the density of locally injective piecewise affine maps in
-$W^{1,p}(S;\RR^3)$ (Section~\ref{sec:density}), which rests on a theorem of Gromov and Eliashberg
+$W^{1,p}(\Sigma;\RR^3)$ (Section~\ref{sec:density}), which rests on a theorem of Gromov and Eliashberg
 \cite{gromov-eliashberg71}, closes the argument. Section~\ref{sec:proofmain} passes from the reduced functionals to
 the $\Gamma(\pi)$-convergence.
 

@@ -1,68 +1,68 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Reduced functionals and the lower bound}\label{sec:liminf}
 \subsection{Reduced functionals}\label{subsec:reduced}
-In Sections~\ref{sec:liminf}--\ref{sec:equality}, $S\subset\RR^2$ is a bounded open set,
-$I:=\left]-\frac12,\frac12\right[$, $\Sl:=S\times I$, and $W:\MM^{3\times3}\to[0,\infty]$ is a function. For every
+In Sections~\ref{sec:liminf}--\ref{sec:equality}, $\Sigma\subset\RR^2$ is a bounded open set,
+$I:=\left]-\frac12,\frac12\right[$, $\Sl:=\Sigma\times I$, and $W:\MM^{3\times3}\to[0,\infty]$ is a function. For every
 $\eps\in\left]0,\infty\right[$ and every $G\in\MM^{3\times3}$, we set $G_\eps:=(Ge_1\mid Ge_2\mid\eps^{-1}Ge_3)$. For
 every $\eps\in\left]0,\infty\right[$ and every $u\in W^{1,p}(\Sl;\RR^3)$, we set
 \[
 J_\eps(u):=\int_{\Sl}W\big((\nabla u)_\eps(y)\big)\,dy,
 \]
-and we define $\pi u:S\to\RR^3$ by $\pi u(x):=\int_Iu(x,t)\,dt$ for a.e. $x\in S$. For every
-$\eps\in\left]0,\infty\right[$ and every $\psi\in W^{1,p}(S;\RR^3)$, we set
+and we define $\pi u:\Sigma\to\RR^3$ by $\pi u(x):=\int_Iu(x,t)\,dt$ for a.e. $x\in \Sigma$. For every
+$\eps\in\left]0,\infty\right[$ and every $\psi\in W^{1,p}(\Sigma;\RR^3)$, we set
 \begin{align*}
-\I_\eps(\psi)&:=\inf\left\{J_\eps(u):\ u\in W^{1,p}(\Sl;\RR^3)\ \ \vert\{x\in S:\ \pi u(x)\ne\psi(x)\}\vert=0\right\},\\
+\I_\eps(\psi)&:=\inf\left\{J_\eps(u):\ u\in W^{1,p}(\Sl;\RR^3)\ \ \vert\{x\in \Sigma:\ \pi u(x)\ne\psi(x)\}\vert=0\right\},\\
 \I(\psi)&:=\int_SW_0(\nabla\psi(x))\,dx .
 \end{align*}
 
-We endow $W^{1,p}(S;\RR^3)$ with the topology of the convergence of the functions in $L^p(S;\RR^3)$. For
-every $\psi\in W^{1,p}(S;\RR^3)$ and every sequence $\{\psi_n\}_{n\in\NN}\subset W^{1,p}(S;\RR^3)$, we write
-$\psi_n\to\psi$ if $\lim_{n\to\infty}\Vert\psi_n-\psi\Vert_{L^p(S;\RR^3)}=0$, and, for every family
-$\{v_\eps\}_{\eps\in]0,\infty[}\subset W^{1,p}(S;\RR^3)$, we write $v_\eps\to\psi$ if
-$\lim_{\eps\to0}\Vert v_\eps-\psi\Vert_{L^p(S;\RR^3)}=0$, where $\eps\to0$ means $\eps\to0^+$. For every family
-$\{F_\eps\}_{\eps\in]0,\infty[}$ of functions $F_\eps:W^{1,p}(S;\RR^3)\to[0,\infty]$ and every
-$\psi\in W^{1,p}(S;\RR^3)$, we set
+We endow $W^{1,p}(\Sigma;\RR^3)$ with the topology of the convergence of the functions in $L^p(\Sigma;\RR^3)$. For
+every $\psi\in W^{1,p}(\Sigma;\RR^3)$ and every sequence $\{\psi_n\}_{n\in\NN}\subset W^{1,p}(\Sigma;\RR^3)$, we write
+$\psi_n\to\psi$ if $\lim_{n\to\infty}\Vert\psi_n-\psi\Vert_{L^p(\Sigma;\RR^3)}=0$, and, for every family
+$\{v_\eps\}_{\eps\in]0,\infty[}\subset W^{1,p}(\Sigma;\RR^3)$, we write $v_\eps\to\psi$ if
+$\lim_{\eps\to0}\Vert v_\eps-\psi\Vert_{L^p(\Sigma;\RR^3)}=0$, where $\eps\to0$ means $\eps\to0^+$. For every family
+$\{F_\eps\}_{\eps\in]0,\infty[}$ of functions $F_\eps:W^{1,p}(\Sigma;\RR^3)\to[0,\infty]$ and every
+$\psi\in W^{1,p}(\Sigma;\RR^3)$, we set
 \[
 \p{\Gamma\text{-}\liminf_{\eps\to0}F_\eps}(\psi):=\inf\left\{\liminf_{\eps\to0}F_\eps(v_\eps):\
-\{v_\eps\}_{\eps\in]0,\infty[}\subset W^{1,p}(S;\RR^3)\ \ v_\eps\to\psi\right\},
+\{v_\eps\}_{\eps\in]0,\infty[}\subset W^{1,p}(\Sigma;\RR^3)\ \ v_\eps\to\psi\right\},
 \]
 and $\p{\Gamma\text{-}\limsup_{\eps\to0}F_\eps}(\psi)$ is defined in the same way,
 with $\limsup_{\eps\to0}$ in place of $\liminf_{\eps\to0}$.
 
-For every set $\mathcal A\subset W^{1,p}(S;\RR^3)$, every function $F:W^{1,p}(S;\RR^3)\to[0,\infty]$ and
-every $\psi\in W^{1,p}(S;\RR^3)$, we set
+For every set $\mathcal A\subset W^{1,p}(\Sigma;\RR^3)$, every function $F:W^{1,p}(\Sigma;\RR^3)\to[0,\infty]$ and
+every $\psi\in W^{1,p}(\Sigma;\RR^3)$, we set
 \[
 \overline F^{\mathcal A}(\psi):=\inf\left\{\liminf_{n\to\infty}F(\psi_n):\ \{\psi_n\}_{n\in\NN}\subset\mathcal A\ \ 
 \psi_n\to\psi\right\},
 \]
-with $\inf\emptyset:=+\infty$, and we set $\overline\I:=\overline\I^{\,W^{1,p}(S;\RR^3)}$. A diagonal argument gives,
-for every $\mathcal A$ and $F$ as above, every $\psi\in W^{1,p}(S;\RR^3)$ and every sequence
-$\{\psi_n\}_{n\in\NN}\subset W^{1,p}(S;\RR^3)$ with $\psi_n\to\psi$
+with $\inf\emptyset:=+\infty$, and we set $\overline\I:=\overline\I^{\,W^{1,p}(\Sigma;\RR^3)}$. A diagonal argument gives,
+for every $\mathcal A$ and $F$ as above, every $\psi\in W^{1,p}(\Sigma;\RR^3)$ and every sequence
+$\{\psi_n\}_{n\in\NN}\subset W^{1,p}(\Sigma;\RR^3)$ with $\psi_n\to\psi$
 \begin{equation}\label{eq:relaxlsc}
 \overline F^{\mathcal A}(\psi)\le\liminf_{n\to\infty}\overline F^{\mathcal A}(\psi_n).
 \end{equation}
 
 \begin{theorem}\label{th:reduced}
-Let $S\subset\RR^2$ be a nonempty bounded open Lipschitz domain and let
+Let $\Sigma\subset\RR^2$ be a nonempty bounded open Lipschitz domain and let
 $W:\MM^{3\times3}\to[0,\infty]$ be continuous and satisfy \ref{H1}, \ref{H2} and \ref{H3}. For every
-$\psi\in W^{1,p}(S;\RR^3)$
+$\psi\in W^{1,p}(\Sigma;\RR^3)$
 \[
-\p{\Gamma\text{-}\limsup_{\eps\to0}\I_\eps}(\psi)\le\int_S\Z W_0(\nabla\psi(x))\,dx
+\p{\Gamma\text{-}\limsup_{\eps\to0}\I_\eps}(\psi)\le\int_\Sigma\Z W_0(\nabla\psi(x))\,dx
 \le\p{\Gamma\text{-}\liminf_{\eps\to0}\I_\eps}(\psi).
 \]
 \end{theorem}
 
 The proof is given at the end of Section~\ref{sec:equality}. It combines the lower bound
 $\overline\I\le\Gamma\text{-}\liminf_{\eps\to0}\I_\eps$ (Proposition~\ref{prop:liminf}), the identity
-$\overline\I(\psi)=\int_S\Z W_0(\nabla\psi(x))\,dx$ (Proposition~\ref{prop:Ibar}), and the upper bound
+$\overline\I(\psi)=\int_\Sigma\Z W_0(\nabla\psi(x))\,dx$ (Proposition~\ref{prop:Ibar}), and the upper bound
 $\Gamma\text{-}\limsup_{\eps\to0}\I_\eps\le\overline\I$ (Sections~\ref{sec:recovery} and~\ref{sec:equality}).
 
 \subsection{The lower bound}\label{subsec:lower}
 \begin{proposition}\label{prop:liminfseq}
 Let $W:\MM^{3\times3}\to[0,\infty]$ be continuous and satisfy \ref{H1}. Let
-$\{\eps_n\}_{n\in\NN}\subset\left]0,\infty\right[$ with $\lim_{n\to\infty}\eps_n=0$. Let $\psi\in W^{1,p}(S;\RR^3)$ and
-$\{\psi_n\}_{n\in\NN}\subset W^{1,p}(S;\RR^3)$ with $\psi_n\to\psi$. Let $\{u_n\}_{n\in\NN}\subset W^{1,p}(\Sl;\RR^3)$
-be such that $\pi u_n=\psi_n$ a.e. in $S$ for every $n\in\NN$. Let $B\in[0,\infty[$ be such that
+$\{\eps_n\}_{n\in\NN}\subset\left]0,\infty\right[$ with $\lim_{n\to\infty}\eps_n=0$. Let $\psi\in W^{1,p}(\Sigma;\RR^3)$ and
+$\{\psi_n\}_{n\in\NN}\subset W^{1,p}(\Sigma;\RR^3)$ with $\psi_n\to\psi$. Let $\{u_n\}_{n\in\NN}\subset W^{1,p}(\Sl;\RR^3)$
+be such that $\pi u_n=\psi_n$ a.e. in $\Sigma$ for every $n\in\NN$. Let $B\in[0,\infty[$ be such that
 $J_{\eps_n}(u_n)\le B$ for every $n\in\NN$. Then $\overline\I(\psi)\le B$.
 \end{proposition}
 
@@ -80,9 +80,9 @@ gives
 \]
 
 \smallskip\noindent\emph{Step 2.} We prove that, up to a subsequence, for a.e. $t\in I$ and every $n\in\NN$,
-the map $u_n(\cdot,t)$ belongs to $W^{1,p}(S;\RR^3)$ with $\nabla(u_n(\cdot,t))=G_n(\cdot,t)\iota$, and
+the map $u_n(\cdot,t)$ belongs to $W^{1,p}(\Sigma;\RR^3)$ with $\nabla(u_n(\cdot,t))=G_n(\cdot,t)\iota$, and
 \[
-\lim_{n\to\infty}\Vert u_n(\cdot,t)-\psi\Vert_{L^p(S;\RR^3)}=0 .
+\lim_{n\to\infty}\Vert u_n(\cdot,t)-\psi\Vert_{L^p(\Sigma;\RR^3)}=0 .
 \]
 Let $w\in W^{1,p}(\Sl;\RR^3)$. For a.e. $(x,t)\in\Sl$, $w(x,t)-\pi w(x)=\int_I\big(w(x,t)-w(x,s)\big)\,ds$. The
 fundamental theorem of calculus on a.e. vertical segment and the Jensen inequality give
@@ -91,11 +91,11 @@ fundamental theorem of calculus on a.e. vertical segment and the Jensen inequali
 \end{equation}
 By \eqref{eq:poincare} with $w:=u_n$, Step~1 and $\psi_n\to\psi$
 \[
-\lim_{n\to\infty}\int_I\int_S\vert u_n(x,t)-\psi(x)\vert^p\,dx\,dt=0 .
+\lim_{n\to\infty}\int_I\int_\Sigma\vert u_n(x,t)-\psi(x)\vert^p\,dx\,dt=0 .
 \]
-Up to a subsequence, which we do not relabel, $\lim_{n\to\infty}\int_S\vert u_n(x,t)-\psi(x)\vert^p\,dx=0$ for a.e.
+Up to a subsequence, which we do not relabel, $\lim_{n\to\infty}\int_\Sigma\vert u_n(x,t)-\psi(x)\vert^p\,dx=0$ for a.e.
 $t\in I$. The Fubini theorem, applied to the definition of the weak gradient of $u_n$ with the test functions
-$(x,t)\mapsto\theta(x)\chi(t)$, $\theta\in C^\infty_c(S)$ and $\chi\in C^\infty_c(I)$, gives the remaining
+$(x,t)\mapsto\theta(x)\chi(t)$, $\theta\in C^\infty_c(\Sigma)$ and $\chi\in C^\infty_c(I)$, gives the remaining
 assertions.
 
 \smallskip\noindent\emph{Step 3.} We prove that $\overline\I(\psi)\le B$. For every $n\in\NN$, define
@@ -115,19 +115,19 @@ Fatou lemma
 
 \begin{proposition}\label{prop:liminf}
 Let $W:\MM^{3\times3}\to[0,\infty]$ be continuous and satisfy \ref{H1}. For every
-$\psi\in W^{1,p}(S;\RR^3)$
+$\psi\in W^{1,p}(\Sigma;\RR^3)$
 \[
 \overline\I(\psi)\le\p{\Gamma\text{-}\liminf_{\eps\to0}\I_\eps}(\psi).
 \]
 \end{proposition}
 
 \begin{proof}
-Let $\psi\in W^{1,p}(S;\RR^3)$ and $\{v_\eps\}_{\eps\in]0,\infty[}\subset W^{1,p}(S;\RR^3)$ with $v_\eps\to\psi$. Set
+Let $\psi\in W^{1,p}(\Sigma;\RR^3)$ and $\{v_\eps\}_{\eps\in]0,\infty[}\subset W^{1,p}(\Sigma;\RR^3)$ with $v_\eps\to\psi$. Set
 $L:=\liminf_{\eps\to0}\I_\eps(v_\eps)$. If $L=\infty$, there is nothing to prove. Assume from now on that
 $L<\infty$, and let $\delta\in\left]0,\infty\right[$. By the definition of $L$, for every $n\in\NN$, there exists
 $\eps_n\in\left]0,\frac1{n+1}\right[$ such that $\I_{\eps_n}(v_{\eps_n})<L+\delta$. By the definition of
 $\I_{\eps_n}$, for every $n\in\NN$, there exists $u_n\in W^{1,p}(\Sl;\RR^3)$ such that $\pi u_n=v_{\eps_n}$ a.e. in
-$S$ and
+$\Sigma$ and
 \[
 J_{\eps_n}(u_n)<L+\delta .
 \]
@@ -137,10 +137,10 @@ $\overline\I(\psi)\le L+\delta$. Letting $\delta\to0$ proves the claim.
 
 \subsection{Integral representation of \texorpdfstring{$\overline\I$}{the relaxation}}\label{subsec:Ibar}
 \begin{proposition}\label{prop:Ibar}
-Let $S\subset\RR^2$ be a nonempty bounded open Lipschitz domain and let $W:\MM^{3\times3}\to[0,\infty]$
-be continuous and satisfy \ref{H1} and \ref{H3}. For every $\psi\in W^{1,p}(S;\RR^3)$
+Let $\Sigma\subset\RR^2$ be a nonempty bounded open Lipschitz domain and let $W:\MM^{3\times3}\to[0,\infty]$
+be continuous and satisfy \ref{H1} and \ref{H3}. For every $\psi\in W^{1,p}(\Sigma;\RR^3)$
 \[
-\overline\I(\psi)=\int_S\Z W_0(\nabla\psi(x))\,dx .
+\overline\I(\psi)=\int_\Sigma\Z W_0(\nabla\psi(x))\,dx .
 \]
 \end{proposition}
 
@@ -148,28 +148,28 @@ be continuous and satisfy \ref{H1} and \ref{H3}. For every $\psi\in W^{1,p}(S;\R
 By Lemma~\ref{lem:W0}~\ref{W0:coer} and~\ref{W0:cont}, $W_0$ is continuous and there exists
 $c\in\left]0,\infty\right[$ such that $W_0(\xi)\ge c\vert\xi\vert^p$ for every $\xi\in\MM^{3\times2}$. By
 Proposition~\ref{prop:ZW0growth}, $\Z W_0$ satisfies the upper bound of Theorem~\ref{th:relax}.
-Theorem~\ref{th:relax} with $f:=W_0$ gives for every $\psi\in W^{1,p}(S;\RR^3)$
+Theorem~\ref{th:relax} with $f:=W_0$ gives for every $\psi\in W^{1,p}(\Sigma;\RR^3)$
 \[
-\overline I^{\,w}_{W_0}(\psi)=\int_S\Z W_0(\nabla\psi(x))\,dx .
+\overline I^{\,w}_{W_0}(\psi)=\int_\Sigma\Z W_0(\nabla\psi(x))\,dx .
 \]
-It remains to prove that $\overline\I(\psi)=\overline I^{\,w}_{W_0}(\psi)$ for every $\psi\in W^{1,p}(S;\RR^3)$. Let
-$\psi\in W^{1,p}(S;\RR^3)$.
+It remains to prove that $\overline\I(\psi)=\overline I^{\,w}_{W_0}(\psi)$ for every $\psi\in W^{1,p}(\Sigma;\RR^3)$. Let
+$\psi\in W^{1,p}(\Sigma;\RR^3)$.
 
 \smallskip
-We prove that $\overline\I(\psi)\le\overline I^{\,w}_{W_0}(\psi)$. Since $S$ is a bounded open Lipschitz domain,
-the embedding of $W^{1,p}(S;\RR^3)$ into $L^p(S;\RR^3)$ is compact. Hence, for every sequence
-$\{\psi_n\}_{n\in\NN}\subset W^{1,p}(S;\RR^3)$
+We prove that $\overline\I(\psi)\le\overline I^{\,w}_{W_0}(\psi)$. Since $\Sigma$ is a bounded open Lipschitz domain,
+the embedding of $W^{1,p}(\Sigma;\RR^3)$ into $L^p(\Sigma;\RR^3)$ is compact. Hence, for every sequence
+$\{\psi_n\}_{n\in\NN}\subset W^{1,p}(\Sigma;\RR^3)$
 \[
-\psi_n\wto\psi\text{ in }W^{1,p}(S;\RR^3)
+\psi_n\wto\psi\text{ in }W^{1,p}(\Sigma;\RR^3)
 \quad\Longrightarrow\quad\psi_n\to\psi .
 \]
 
 \smallskip
-We prove that $\overline I^{\,w}_{W_0}(\psi)\le\overline\I(\psi)$. Let $\{\psi_n\}_{n\in\NN}\subset W^{1,p}(S;\RR^3)$
+We prove that $\overline I^{\,w}_{W_0}(\psi)\le\overline\I(\psi)$. Let $\{\psi_n\}_{n\in\NN}\subset W^{1,p}(\Sigma;\RR^3)$
 with $\psi_n\to\psi$ and $\liminf_{n\to\infty}\I(\psi_n)<\infty$. Up to a subsequence, which we do not relabel,
 $\{\I(\psi_n)\}_{n\in\NN}$ is bounded and converges to $\liminf_{n\to\infty}\I(\psi_n)$. By the coercivity of
-$W_0$, $\{\nabla\psi_n\}_{n\in\NN}$ is bounded in $L^p(S;\MM^{3\times2})$. Up to a further subsequence,
-$\psi_n\wto\psi$ in $W^{1,p}(S;\RR^3)$, so that
+$W_0$, $\{\nabla\psi_n\}_{n\in\NN}$ is bounded in $L^p(\Sigma;\MM^{3\times2})$. Up to a further subsequence,
+$\psi_n\wto\psi$ in $W^{1,p}(\Sigma;\RR^3)$, so that
 $\overline I^{\,w}_{W_0}(\psi)\le\liminf_{n\to\infty}\I(\psi_n)$. Taking the infimum over all such sequences gives
 the claim.
 \end{proof}
