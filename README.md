@@ -42,6 +42,21 @@ statements of the article. Every numbered statement of the article is proved in 
 [`lean/REGISTRY.md`](lean/REGISTRY.md) and the companion document
 [`paper/lean-correspondence.tex`](paper/lean-correspondence.tex) give the correspondence.
 
+### Independent check with nanoda
+
+The script [`lean/scripts/check_nanoda.sh`](lean/scripts/check_nanoda.sh) exports `MembraneDetPos.mainTheorem`,
+the 45 declarations of the article and all their dependencies (Mathlib included) with
+[lean4export](https://github.com/leanprover/lean4export) (tag `v4.33.0`), and checks the export with the
+external type checker [nanoda](https://github.com/ammkrn/nanoda_lib), allowing only the axioms `propext`,
+`Classical.choice` and `Quot.sound`:
+
+```sh
+cd lean
+scripts/check_nanoda.sh <path to lean4export> <path to nanoda_bin>
+```
+
+It prints the three axioms and `Checked 77536 declarations with no errors`.
+
 ## View the visual paper
 
 Open `visual-paper/index.html` in a browser (no server and no network access are needed). It is a
