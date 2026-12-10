@@ -66,6 +66,13 @@ hypotheses (H1)–(H3) and the Lean status of each result (from [`lean/REGISTRY.
 After recompiling the article, `cd visual-paper/build && python3 -I build.py` regenerates
 `visual-paper/data.js`; see [`visual-paper/README.md`](visual-paper/README.md).
 
+## Use of AI-assisted tools
+
+AI-assisted tools were used to correct the proof of the theorem of Ben Belgacem and Bennequin, and to
+support its verification and its formalization in Lean 4. The resulting formal proof was checked by the
+Lean kernel; see the paragraph *Availability of data and materials* of the article. The authors take
+full responsibility for the content of the article.
+
 ## Licenses
 
 * `paper/`: CC BY 4.0 ([`paper/LICENSE`](paper/LICENSE)).
