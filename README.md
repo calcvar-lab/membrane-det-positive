@@ -11,17 +11,9 @@ Authors: Omar Anza Hafsa, Jean-Philippe Mandallena.
 
 | Folder | Content |
 | --- | --- |
-| [`paper/`](paper/) | The article [`main.pdf`](paper/main.pdf), its sections ([`sections/`](paper/sections/), [`references.bib`](paper/references.bib)) and the companion document on the Lean correspondence |
+| [`paper/`](paper/) | The article [`main.pdf`](paper/main.pdf) and the companion document on the Lean correspondence [`lean-correspondence.pdf`](paper/lean-correspondence.pdf) (PDF) |
 | [`lean/`](lean/) | Lean 4 / Mathlib project; main theorem `MembraneDetPos.mainTheorem` ([`Statement.lean`](lean/MembraneDetPos/Statement.lean), [`Main.lean`](lean/MembraneDetPos/Main.lean)) |
 | [`visual-paper/`](visual-paper/) | Visual companion: open [`visual-paper/index.html`](visual-paper/index.html) |
-
-## Compile the article
-
-```sh
-cd paper
-pdflatex main && bibtex main && pdflatex main && pdflatex main
-pdflatex lean-correspondence && bibtex lean-correspondence && pdflatex lean-correspondence
-```
 
 ## Check the Lean formalization
 
@@ -40,7 +32,7 @@ The last two commands must print only the axioms `propext`, `Classical.choice` a
 for `MembraneDetPos.mainTheorem`, and for each of the 45 declarations that prove the numbered
 statements of the article. Every numbered statement of the article is proved in Lean;
 [`lean/REGISTRY.md`](lean/REGISTRY.md) and the companion document
-[`paper/lean-correspondence.tex`](paper/lean-correspondence.tex) give the correspondence.
+[`paper/lean-correspondence.pdf`](paper/lean-correspondence.pdf) give the correspondence.
 
 ### Independent check with nanoda
 
@@ -63,8 +55,7 @@ Open `visual-paper/index.html` in a browser (no server and no network access are
 reading edition of the article in the format of the other visual papers of the authors: the text
 at three depths, previews of the cross-references, interactive figures, the dependency atlas, the
 hypotheses (H1)–(H3) and the Lean status of each result (from [`lean/REGISTRY.md`](lean/REGISTRY.md)).
-After recompiling the article, `cd visual-paper/build && python3 -I build.py` regenerates
-`visual-paper/data.js`; see [`visual-paper/README.md`](visual-paper/README.md).
+See [`visual-paper/README.md`](visual-paper/README.md).
 
 ## Use of AI-assisted tools
 
